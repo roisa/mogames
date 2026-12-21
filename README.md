@@ -2,9 +2,9 @@
 
 The Mo Games website and the source of the Mo Games iOS app.
 
-- Website: https://babymo.id/mogames/ (GitHub Pages from `main`, see `docs/GITHUB-SETUP.md`)
+- Website: https://babymo.id/mogames/ (copied into babymo.id by the roisa/babymo-web deploy, see `docs/GITHUB-SETUP.md`)
 - iOS app: `ios/` (start with `ios/XCODE.md`)
-- App Store kit (listing text, screenshots, In-App Purchase form, checklist): https://babymo.id/mogames/store-kit/
+- App Store kit (listing text, screenshots, In-App Purchase form, checklist): https://roisa.github.io/mogames/store-kit/ (not copied to babymo.id)
 - App icon: `store/app-icon-1024.png` (+ `-dark`, `-tinted`), source `brand/app-icon.html`
 
 

@@ -1,8 +1,8 @@
 # Mo Games — notes for Claude
 
 ## Where things live
-- This repo is `roisa/mogames`, published by GitHub Pages at https://babymo.id/mogames/ (no CNAME file here: the
-  domain comes from the user site `roisa.github.io`). Use that address in links, never roisa.github.io/app-ayah.
+- This repo is `roisa/mogames`, published at https://babymo.id/mogames/ by the roisa/babymo-web deploy, which copies
+  `main` in (hourly). Never add a CNAME file here. Use that address in links, never roisa.github.io/app-ayah.
 - `ios/` is the iOS app (`ios/XCODE.md`). Its build copies this repo into the app, minus the folders excluded there;
   when you add a folder that must not ship in the app (tools, store art, unfinished games), add it to that exclude list.
 

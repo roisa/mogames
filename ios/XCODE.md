@@ -115,4 +115,4 @@ Show me the list of files you created or changed and anything I still have to cl
 - Run on a real iPhone once: sound with the silent switch on and off, voices, prayer pause (pick a city whose next
   prayer is a few minutes away), play time limit, full screen, both languages.
 - Product → Archive → Distribute App → App Store Connect → Upload.
-- Then follow the checklist on the App Store kit page: https://babymo.id/mogames/store-kit/#checklist
+- Then follow the checklist on the App Store kit page: https://roisa.github.io/mogames/store-kit/#checklist

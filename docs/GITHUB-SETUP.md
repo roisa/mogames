@@ -2,45 +2,30 @@
 
 ## How the address works
 
-GitHub Pages serves a repo named `mogames` at `<your-user-site>/mogames/`. A `CNAME` file can only hold a domain
-(`babymo.id`), never a path (`babymo.id/mogames`). So **this repo has no CNAME file**: it gets `/mogames` from
-its name, and `babymo.id` comes from your user site.
+babymo.id is the GitHub Pages site of **`roisa/babymo-web`** (custom domain `babymo.id`, served from its `gh-pages`
+branch). That repo's deploy copies this repo in at `/mogames/`, the same way BabyMo Craft is copied in at
+`/island-craft/`:
 
-| Piece | Setting |
-|---|---|
-| Repo | `roisa/mogames` (public; Pages on a private repo needs a paid plan) |
-| Pages source | Settings → Pages → Build and deployment → Deploy from a branch → `main` / `(root)` |
-| Custom domain | **Leave empty in this repo.** It is inherited from the user site below |
-| User site repo | `roisa/roisa.github.io`, with Settings → Pages → Custom domain = `babymo.id` (this writes its `CNAME` file) |
-| Result | `https://babymo.id/mogames/` (also every other public Pages repo: `https://babymo.id/<repo>/`) |
+- `babymo-web/.github/workflows/deploy.yml` → step "Add Mo Games at /mogames/" (every deploy of babymo-web)
+- `babymo-web/.github/workflows/sync-mogames.yml` → hourly at minute 47, or Actions → Sync Mo Games → Run workflow
 
-### If babymo.id is NOT already on GitHub Pages
+So a push to `main` here is live on https://babymo.id/mogames/ within the hour. **Never add a CNAME file to this
+repo**: babymo.id belongs to babymo-web, and a second claim would break it.
 
-1. Create the repo `roisa.github.io` (public) with an `index.html` (it becomes the babymo.id home page).
-2. Its Settings → Pages: Deploy from branch `main` / root, Custom domain `babymo.id`, save.
-3. At your domain registrar's DNS for babymo.id:
-   - `A` records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - `AAAA` records for `@` (optional): `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
-   - `CNAME` for `www`: `roisa.github.io`
-4. GitHub → your profile Settings → Pages → Add a verified domain → `babymo.id` (TXT record), so nobody else can claim it.
-5. Wait for the certificate, then tick **Enforce HTTPS** in the user site's Pages settings.
+Left out of babymo.id (to stay under GitHub Pages' 1 GB limit; babymo.id is about 825 MB before Mo Games):
+`ios/`, `docs/`, `tools/`, `store/`, `store-kit/`, `NurConnect/store/`, `NurConnect/store-kit/`, `NurConnect/tools/`,
+`NurConnect/voice/compare/`, `MoFashionShow/`, `MoOceanExplorer/`. When a new folder should stay off the website,
+add it to the exclude list in **both** babymo-web workflows.
 
-### If babymo.id is already a different website (Shopify, WordPress, Netlify…)
+The App Store kit (it needs `store/`) is read on this repo's own Pages address instead:
+https://roisa.github.io/mogames/store-kit/ (Settings → Pages → Deploy from a branch → `main` / root; no custom domain).
 
-Then GitHub cannot serve `/mogames` on that domain. Choose one:
-- a subdomain: put `games.babymo.id` in this repo's Pages custom domain (this repo gets a `CNAME` file) and add DNS
-  `CNAME games → roisa.github.io`. URLs become `https://games.babymo.id/`; or
-- a redirect or reverse proxy on the existing host: `babymo.id/mogames/*` → `https://roisa.github.io/mogames/*`.
-If you change the address, search the repo for `babymo.id/mogames` and update it (store-kit, privacy, canonical links).
+## Checklist
 
-## Repo settings checklist
-
-- [ ] Create `roisa/mogames` (public, no README, no license, no .gitignore: the content is pushed in)
-- [ ] Push the content (branch `main`). The full history of app-ayah's `gh-pages` branch comes with it
-- [ ] Settings → Pages → Deploy from a branch → `main` / `(root)` → Save
-- [ ] Settings → General → Default branch `main`
-- [ ] Settings → Branches → add a rule for `main` (optional): require a pull request before merging
-- [ ] After the first deploy, open https://babymo.id/mogames/, /privacy/, /support/ and /store-kit/
+- [x] `roisa/mogames` created (public) and pushed
+- [ ] This repo: Settings → Pages → Deploy from a branch → `main` / `(root)` (for the App Store kit preview)
+- [ ] babymo-web: merge the `claude/mogames-route` change into `main` (deploys babymo.id with /mogames/)
+- [ ] Open https://babymo.id/mogames/, /privacy/ and /support/ on a phone
 - [ ] Keep `roisa/app-ayah` live until the app is approved, then turn its old pages into redirects to babymo.id/mogames
 
 ## App Store Connect URLs

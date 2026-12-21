@@ -12,7 +12,7 @@ Start with **`XCODE.md`**: project setup and the prompt for Claude in Xcode. Fil
    `MoStore.install(on: configuration)`
 3. Target → Signing & Capabilities → + Capability → In-App Purchase.
 4. In App Store Connect create the Non-Consumable product `id.babymo.mogames.unlockall`
-   (all fields: https://babymo.id/mogames/store-kit/#iap). If you use another ID, change `productID` in the Swift file.
+   (all fields: https://roisa.github.io/mogames/store-kit/#iap). If you use another ID, change `productID` in the Swift file.
 5. The games ask for the purchase only when the handler `moStore` exists, so the website is unchanged.
    Every game opens for free. A game with levels calls `MoStore.paid(level, free)` before it starts a level;
    `free` is how many levels are free in that game (half of them).
