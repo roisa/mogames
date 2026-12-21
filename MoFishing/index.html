@@ -1070,7 +1070,7 @@ function tickPrayer(now){try{
   if(now-lastCheck>5000||lock){if(!lock||!lock.demo){lastCheck=now;const a=activePrayer(now);
     if(a&&!prayedNow()[a.key]){if(!lock||lock.key!==a.key){lock={...a,demo:false};openLock()}}else if(lock)closeLock(false)}}
   if(lock)renderLock(now);renderChip(now)}catch(e){}}
-function openLock(){praying=true;lines.forEach(function(L){L.reel=false});$('lock').classList.add('show');snd([1046,784,1046],.35);renderLock(Date.now())}
+function openLock(){praying=true;lines.forEach(function(L){L.reel=false});$('lock').classList.add('show');/* no bell or voice if the pause opens before the player has touched the page (e.g. opened during prayer time) */if(!navigator.userActivation||navigator.userActivation.hasBeenActive)snd([1046,784,1046],.35);renderLock(Date.now())}
 function renderLock(now){const p=PN[lock.p];$('lockRib').textContent='Time to pray';$('lockTitle').textContent='It is time for '+p;$('lockBody').textContent="Let's stop for a moment and pray "+p+' first, at the masjid or at home. Your fishing trip will wait for you.';
   const ready=lock.demo?lock.readyAt:lock.start+(+PS.wait||10)*60000,rem=ready-now,b=$('bPrayed');b.textContent='✓ I have prayed '+p;
   if(rem>0){b.disabled=true;const s=Math.ceil(rem/1000);$('lockCount').textContent='The button opens in '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}else{b.disabled=false;$('lockCount').textContent='Done praying? Tap the button.'}}

@@ -91,9 +91,11 @@
   }
   function openLock() {
     window.praying = true; OX.Audio.musicOff(); OX.Audio.hush(); OX.emit('prayer:start');
-    $('#lock').classList.add('on'); OX.Audio.sfx.bell();
+    $('#lock').classList.add('on');
+    /* no bell or voice if the pause opens before the player has touched the page (e.g. opened during prayer time) */
+    const loud = (!navigator.userActivation||navigator.userActivation.hasBeenActive); if (loud) OX.Audio.sfx.bell();
     const name = pn(lock.p);
-    setTimeout(() => { if (lock) OX.Audio.say(t('sayPray', { p: name }), true); }, 900);
+    setTimeout(() => { if (lock && loud) OX.Audio.say(t('sayPray', { p: name }), true); }, 900);
     renderLock(Date.now());
   }
   function renderLock(now) {

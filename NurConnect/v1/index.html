@@ -1012,7 +1012,7 @@ function tickPrayer(now){
       if(a&&!prayed[a.key]){if(!lock||lock.key!==a.key){lock={...a,demo:false};openLock()}}else if(lock){closeLock(false)}}}
   if(lock)renderLock(now);
   if(now%1000<260)renderChip(now)}
-function openLock(){$('#ovLock').hidden=false;musicOff();G.sel=null;drag=null;sfx.bell();voice('pray',null,{p:pn(lock.p)},'pray-'+lock.p);renderLock(Date.now())}
+function openLock(){$('#ovLock').hidden=false;musicOff();G.sel=null;drag=null;/* no bell or voice if the pause opens before the player has touched the page (e.g. opened during prayer time) */if(!navigator.userActivation||navigator.userActivation.hasBeenActive){sfx.bell();voice('pray',null,{p:pn(lock.p)},'pray-'+lock.p)}renderLock(Date.now())}
 function renderLock(now){const p=pn(lock.p);$('#lockRib').textContent=t('lockRib');$('#lockTitle').textContent=t('lockT',{p});$('#lockBody').textContent=t('lockB',{p});
   const ready=lock.demo?lock.readyAt:lock.start+S.wait*60000,rem=ready-now,b=$('#bPrayed');b.textContent=t('prayed',{p});
   if(rem>0){b.disabled=true;const s=Math.ceil(rem/1000);$('#lockCount').textContent=t('lockWait',{m:Math.floor(s/60)+':'+String(s%60).padStart(2,'0')})}else{b.disabled=false;$('#lockCount').textContent=t('lockReady')}}

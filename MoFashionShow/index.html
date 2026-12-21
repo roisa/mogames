@@ -1225,7 +1225,7 @@ function tickPrayer(now){
 function bell(){[[1046,0],[784,.35],[1046,.7]].forEach(([f,w])=>{tone(f,1.6,'sine',.16,w);tone(f*2.01,.8,'sine',.04,w)})}
 function openLock(){
   window.praying=true;musicOff();try{speechSynthesis.cancel()}catch(e){}
-  ov('lock',true);bell();const pName=pn(lock.p);setTimeout(()=>{if(lock)say(tf('sayPray',{p:pName}))},900);renderLock(Date.now());
+  ov('lock',true);/* no bell or voice if the pause opens before the player has touched the page (e.g. opened during prayer time) */const loud=(!navigator.userActivation||navigator.userActivation.hasBeenActive);if(loud)bell();const pName=pn(lock.p);setTimeout(()=>{if(lock&&loud)say(tf('sayPray',{p:pName}))},900);renderLock(Date.now());
 }
 function renderLock(now){const p=pn(lock.p);$('#lockRib').textContent=t('pray');$('#lockTitle').textContent=tf('lockT',{p});$('#lockBody').textContent=tf('lockB',{p});
   const ready=lock.demo?lock.readyAt:lock.start+(+PS.wait||10)*60000,rem=ready-now,b=$('#bPrayed');b.textContent='✓ '+tf('prayed',{p});
