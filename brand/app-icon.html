@@ -19,7 +19,7 @@ html,body{margin:0;background:transparent}
   <path d="M930 640l7 17 17 7-17 7-7 17-7-17-17-7 17-7z" opacity=".85"/>
  </g>
  <!-- crescent and star -->
- <g transform="translate(790 200) scale(.92)">
+ <g transform="translate(806 168) scale(.84)">
   <path d="M0-92a92 92 0 1 0 78 140A74 74 0 1 1 0-92z" fill="#fff8ee"/>
   <path d="M62-44l11 23 25 4-18 18 4 25-22-12-22 12 4-25-18-18 25-4z" fill="#ffff01" stroke="#ffd000" stroke-width="3" stroke-linejoin="round"/>
  </g>
@@ -27,27 +27,54 @@ html,body{margin:0;background:transparent}
  <path d="M-40 870C180 770 420 750 620 800S930 890 1080 840" fill="none" stroke="#a6f59a" stroke-width="10" opacity=".55"/>
 </svg>
 <img id="mo" src="../home/mo-present.webp">
-<svg width="430" height="330" viewBox="-215 -165 430 330" style="left:532px;top:352px;width:380px;height:292px;transform:rotate(-10deg);filter:drop-shadow(0 22px 20px rgba(90,20,0,.4))">
+<svg id="pad" width="440" height="300" viewBox="-270 -175 540 370" style="left:528px;top:282px;transform:rotate(-8deg);filter:drop-shadow(0 26px 22px rgba(90,25,0,.42))">
  <defs>
-  <linearGradient id="pb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b06bff"/><stop offset=".55" stop-color="#8a2be2"/><stop offset="1" stop-color="#6a14c4"/></linearGradient>
-  <linearGradient id="yl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffff6a"/><stop offset="1" stop-color="#ffc400"/></linearGradient>
-  <radialGradient id="g1" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B57BFF"/><stop offset=".5" stop-color="#8436F0"/><stop offset="1" stop-color="#5E17C9"/></linearGradient>
+  <linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A0FA8"/><stop offset="1" stop-color="#330879"/></linearGradient>
+  <radialGradient id="sheen" cx="32%" cy="12%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".25" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <radialGradient id="well" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#3B0A8C" stop-opacity=".55"/><stop offset="1" stop-color="#3B0A8C" stop-opacity=".15"/></radialGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF27A"/><stop offset=".55" stop-color="#FFD000"/><stop offset="1" stop-color="#F0A800"/></linearGradient>
+  <radialGradient id="stick" cx="40%" cy="32%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#E9E2F7"/><stop offset="1" stop-color="#B9ABD6"/></radialGradient>
+  <radialGradient id="bR" cx="38%" cy="30%" r="72%"><stop offset="0" stop-color="#FF9A9A"/><stop offset=".55" stop-color="#FF2D3A"/><stop offset="1" stop-color="#C40E1E"/></radialGradient>
+  <radialGradient id="bG" cx="38%" cy="30%" r="72%"><stop offset="0" stop-color="#9DF59A"/><stop offset=".55" stop-color="#1DC93A"/><stop offset="1" stop-color="#0B8F22"/></radialGradient>
+  <radialGradient id="bB" cx="38%" cy="30%" r="72%"><stop offset="0" stop-color="#9ED0FF"/><stop offset=".55" stop-color="#2385FF"/><stop offset="1" stop-color="#0D55C7"/></radialGradient>
+  <radialGradient id="bY" cx="38%" cy="30%" r="72%"><stop offset="0" stop-color="#FFF6A6"/><stop offset=".55" stop-color="#FFC800"/><stop offset="1" stop-color="#D99300"/></radialGradient>
+  <path id="shape" d="M-150-112C-62-130 62-130 150-112C218-99 247-50 259 18C273 96 262 150 219 160C179 170 149 134 119 94C99 67 79 57 49 57H-49C-79 57-99 67-119 94C-149 134-179 170-219 160C-262 150-273 96-259 18C-247-50-218-99-150-112Z"/>
  </defs>
- <!-- shoulder buttons -->
- <rect x="-150" y="-150" width="90" height="50" rx="22" fill="url(#yl)"/>
- <rect x="60" y="-150" width="90" height="50" rx="22" fill="url(#yl)"/>
- <path d="M-110-120h220c70 0 105 55 118 130 12 70-6 135-58 140-40 4-62-26-86-60-16-22-32-30-56-30h-112c-24 0-40 8-56 30-24 34-46 64-86 60-52-5-70-70-58-140 13-75 48-130 118-130z" fill="url(#pb)"/>
- <path d="M-110-104h220c40 0 70 20 88 55" fill="none" stroke="#e3c6ff" stroke-width="12" stroke-linecap="round" opacity=".8"/>
+ <!-- shoulder bumpers -->
+ <path d="M-205-92C-190-128-150-140-110-136L-96-112C-140-114-178-104-205-80Z" fill="url(#gold)"/>
+ <path d="M205-92C190-128 150-140 110-136L96-112C140-114 178-104 205-80Z" fill="url(#gold)"/>
+ <!-- depth, body, light -->
+ <use href="#shape" fill="url(#side)" transform="translate(0 16)"/>
+ <use href="#shape" fill="url(#body)"/>
+ <use href="#shape" fill="url(#sheen)"/>
+ <use href="#shape" fill="none" stroke="url(#rim)" stroke-width="7"/>
  <!-- d-pad -->
- <g transform="translate(-118 2)"><path d="M-18-62h36a6 6 0 0 1 6 6v38h38a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6h-38v38a6 6 0 0 1-6 6h-36a6 6 0 0 1-6-6v-38h-38a6 6 0 0 1-6-6v-36a6 6 0 0 1 6-6h38v-38a6 6 0 0 1 6-6z" fill="url(#yl)" stroke="#e0a000" stroke-width="3"/>
-  <ellipse cx="-10" cy="-30" rx="10" ry="16" fill="#fff" opacity=".55"/></g>
- <!-- buttons -->
- <g>
-  <circle cx="118" cy="-46" r="30" fill="#ff2d2d"/><circle cx="118" cy="-46" r="30" fill="url(#g1)"/>
-  <circle cx="70" cy="2" r="30" fill="#18c418"/><circle cx="70" cy="2" r="30" fill="url(#g1)"/>
-  <circle cx="166" cy="2" r="30" fill="#ffc400"/><circle cx="166" cy="2" r="30" fill="url(#g1)"/>
-  <circle cx="118" cy="50" r="30" fill="#1e7bff"/><circle cx="118" cy="50" r="30" fill="url(#g1)"/>
+ <circle cx="-150" cy="-22" r="66" fill="url(#well)"/>
+ <g transform="translate(-150 -22)">
+  <path d="M-17-50h34a7 7 0 0 1 7 7v26h26a7 7 0 0 1 7 7v34a7 7 0 0 1-7 7h-26v26a7 7 0 0 1-7 7h-34a7 7 0 0 1-7-7v-26h-26a7 7 0 0 1-7-7v-34a7 7 0 0 1 7-7h26v-26a7 7 0 0 1 7-7z" fill="#B07800" transform="translate(0 6)"/>
+  <path d="M-17-50h34a7 7 0 0 1 7 7v26h26a7 7 0 0 1 7 7v34a7 7 0 0 1-7 7h-26v26a7 7 0 0 1-7 7h-34a7 7 0 0 1-7-7v-26h-26a7 7 0 0 1-7-7v-34a7 7 0 0 1 7-7h26v-26a7 7 0 0 1 7-7z" fill="url(#gold)"/>
+  <path d="M-12-44h24M-44-12v14" stroke="#fff" stroke-opacity=".75" stroke-width="5" stroke-linecap="round"/>
+  <circle r="9" fill="#E8A000" opacity=".55"/>
  </g>
- <rect x="-22" y="4" width="44" height="18" rx="9" fill="#f1e2ff"/>
+ <!-- face buttons -->
+ <circle cx="150" cy="-22" r="72" fill="url(#well)"/>
+ <g>
+  <g transform="translate(150 -62)"><circle r="24" fill="#8E0714" transform="translate(0 4)"/><circle r="24" fill="url(#bR)"/><ellipse cx="-7" cy="-9" rx="9" ry="6" fill="#fff" opacity=".7"/></g>
+  <g transform="translate(110 -22)"><circle r="24" fill="#06631A" transform="translate(0 4)"/><circle r="24" fill="url(#bG)"/><ellipse cx="-7" cy="-9" rx="9" ry="6" fill="#fff" opacity=".7"/></g>
+  <g transform="translate(190 -22)"><circle r="24" fill="#A06800" transform="translate(0 4)"/><circle r="24" fill="url(#bY)"/><ellipse cx="-7" cy="-9" rx="9" ry="6" fill="#fff" opacity=".75"/></g>
+  <g transform="translate(150 18)"><circle r="24" fill="#08398C" transform="translate(0 4)"/><circle r="24" fill="url(#bB)"/><ellipse cx="-7" cy="-9" rx="9" ry="6" fill="#fff" opacity=".7"/></g>
+ </g>
+ <!-- analog sticks -->
+ <g transform="translate(-66 40)"><circle r="34" fill="#3B0A8C" opacity=".45"/><circle r="26" fill="#8E7FB0" transform="translate(0 5)"/><circle r="26" fill="url(#stick)"/><circle r="14" fill="none" stroke="#C9BCE6" stroke-width="3"/></g>
+ <g transform="translate(66 40)"><circle r="34" fill="#3B0A8C" opacity=".45"/><circle r="26" fill="#8E7FB0" transform="translate(0 5)"/><circle r="26" fill="url(#stick)"/><circle r="14" fill="none" stroke="#C9BCE6" stroke-width="3"/></g>
+ <!-- centre: crescent emblem + menu pills -->
+ <g transform="translate(0 -62)">
+  <circle r="26" fill="#4B0FA8" opacity=".5"/>
+  <path d="M4-17a17 17 0 1 0 12 28A14 14 0 1 1 4-17z" fill="url(#gold)"/>
+ </g>
+ <rect x="-52" y="-30" width="26" height="11" rx="5.5" fill="#E9DDFF" opacity=".9"/>
+ <rect x="26" y="-30" width="26" height="11" rx="5.5" fill="#E9DDFF" opacity=".9"/>
 </svg>
 </div></body></html>
