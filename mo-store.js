@@ -11,7 +11,8 @@
 (function(){
 'use strict';
 var BASE=((document.currentScript&&document.currentScript.src)||'').replace(/mo-store\.js.*$/,'');
-var PRIVACY=BASE+'privacy/',TERMS='https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
+var PRIVACY=(location.protocol==='mogames:'||window.MoGamesApp)?'https://babymo.id/mogames/privacy/?app=1':BASE+'privacy/',   /* the app opens web links in a Safari sheet */
+    TERMS='https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
 var bridge=null;try{bridge=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.moStore||null}catch(e){}
 var q=new URLSearchParams(location.search),ss={};try{ss=window.sessionStorage}catch(e){}
 try{if(q.get('store')==='demo'){ss.moStoreDemo='1';ss.moStorePrice=q.get('price')||'$4.99';ss.moStoreGate=q.get('gate')==='0'?'0':'1';if(q.get('owned')==='0')localStorage.setItem('moUnlocked','0')}

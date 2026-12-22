@@ -129,6 +129,8 @@ section{max-width:1080px;margin:0 auto;padding:56px 18px 0;scroll-margin-top:0}
 .promise span{color:var(--ink2);font-weight:600;font-size:15.5px}
 .contact{margin-top:18px;padding-top:18px;border-top:2px dashed #f3dcb4;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .contact p{color:var(--ink2)}
+.pgl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.pgl a{flex:1 1 150px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:8px 14px;border-radius:18px;background:#fff3e0;color:#8a4a00;font-weight:800;text-decoration:none;box-shadow:0 3px 0 rgba(150,70,0,.18)}
 footer{text-align:center;color:#fff;font-weight:700;font-size:14px;padding:40px 18px 10px;text-shadow:0 2px 0 rgba(176,92,0,.3)}
 footer a{text-decoration:underline}
 
@@ -529,12 +531,13 @@ html[data-bg=glow] .bgx{inset:-10%}
         <li><i>🕌</i><div><b data-t="p5">Built-in prayer breaks</b><span data-t="p5p">A natural moment to stop, stretch and pray together.</span></div></li>
         <li><i>🇮🇩</i><div><b data-t="p6">English &amp; Bahasa Indonesia</b><span data-t="p6p">Arabic phrases always come with their meaning.</span></div></li>
       </ul>
-      <div class="contact"><p data-t="contact">Questions or ideas? We'd love to hear from you.</p><a class="btn" href="mailto:hello@babymo.id?subject=Mo%20Games">✉️ hello@babymo.id</a></div>
+      <div class="contact"><p data-t="contact">Questions or ideas? We'd love to hear from you.</p><a class="btn" href="mailto:hello@babymo.id?subject=Mo%20Games" data-ext="mail">✉️ hello@babymo.id</a></div>
+      <div class="pgl"><a href="privacy/" data-ext="privacy">🔒 <span data-t="privL">Privacy Policy</span></a><a href="support/" data-ext="support">🛟 <span data-t="supL">Help &amp; Support</span></a></div>
     </div>
   </section>
 </main>
 
-<footer>© 2026 Mo Games by IBRAZ Group · <a href="privacy/" data-t="priv">Privacy</a> · <a href="support/" data-t="sup">Support</a></footer>
+<footer>© 2026 Mo Games by IBRAZ Group · <a href="privacy/" data-ext="privacy" data-t="priv">Privacy</a> · <a href="support/" data-ext="support" data-t="sup">Support</a></footer>
 
 <div class="ds" id="ds" aria-hidden="true"><div class="dsb"></div><div class="dsp" role="dialog" aria-modal="true"><button class="dsx" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <article class="panel game" id="d-nurconnect" hidden>
@@ -706,7 +709,7 @@ v4:'Akhiri dengan Alhamdulillah',v4p:'Setiap menang ditutup dengan syukur kepada
 pH:'Untuk orang tua',pS:'Waktu layar yang bikin tenang',p1:'Tanpa iklan',p1p:'Tidak ada banner, pop-up, atau video yang harus dilewati.',p2:'Tanpa akun, tanpa pengumpulan data',p2p:'Progres tersimpan di perangkat anak.',
 p3:'Tanpa chat, tanpa orang asing',p3p:'Tidak ada fitur sosial atau pemain online.',p4:'Sesuai usia',p4p:'Mode lembut untuk si kecil, tantangan seru untuk anak besar.',
 p5:'Jeda salat bawaan',p5p:'Momen alami untuk berhenti, peregangan, dan salat bersama.',p6:'Bahasa Inggris & Indonesia',p6p:'Kalimat Arab selalu disertai artinya.',
-contact:'Ada pertanyaan atau ide? Kami senang mendengarnya.',bpS:'Geser, penuhi baris, letuskan · Usia 3+',bsS:'Bidik, tembak, letuskan warna yang sama · Usia 3+',bcS:'Hentikan karavan gelembung yang menggelinding · Usia 3+',bcD:'Karavan gelembung menggelinding di jalan gurun menuju tenda. Tembakkan gelembung ke barisannya: 3 warna yang sama meletus, dan untanya mendorong sisanya mundur. Setiap tahap punya jalan baru. Sorakannya dzikir, dan setiap tahap ditutup dengan fakta tentang Islam.',bsD:'Bidik peluncurnya dan tembakkan gelembung. Saat gelembung menyentuh warna yang sama, semuanya meletus! Jelajahi 60 level di 6 dunia (taman, gua permata, lembah dino, kebun buah, laut, dan luar angkasa), masing-masing dengan gelembungnya sendiri, atau main tanpa batas. Sorakannya dzikir, dan setiap level ditutup dengan fakta tentang Islam.',bgS:'Geser balok ke pintunya · Usia 3+',dressup:'Dandan',c6:'Dandan',fsS:'Berdandan dan berjalan di catwalk · Usia 3+',fsD:'Dandani teman-teman lucu dengan baju yang sopan: jilbab, kopiah, gamis, baju koko, kebaya, dan batik. Pilih tema seperti Lebaran, sekolah, atau hari hujan, berjalan di catwalk, dan dapatkan baju baru. Tanpa toko, tanpa iklan. Sorakannya dzikir, dan setiap pentas ditutup dengan fakta tentang Islam.',bgD:'Geser setiap balok warna-warni ke pintu yang warnanya sama, dan bantu semua balok pulang. Level untuk anak Kecil dan Besar, plus teka-teki Tanpa Batas. Sorakannya dzikir, dan setiap level ditutup dengan fakta tentang Islam.',bpD:'Geser balok warna-warni ke papan, penuhi satu baris atau kolom, lalu letuskan! Kumpulkan bulan, bintang, dan lentera di 30 level, atau main tanpa batas. Sorakannya dzikir, dan setiap level ditutup dengan fakta tentang Islam.',priv:'Privasi',sup:'Bantuan',nHome:'Beranda',nGames:'Game',nAbout:'Tentang',nParents:'Orang tua'};
+contact:'Ada pertanyaan atau ide? Kami senang mendengarnya.',bpS:'Geser, penuhi baris, letuskan · Usia 3+',bsS:'Bidik, tembak, letuskan warna yang sama · Usia 3+',bcS:'Hentikan karavan gelembung yang menggelinding · Usia 3+',bcD:'Karavan gelembung menggelinding di jalan gurun menuju tenda. Tembakkan gelembung ke barisannya: 3 warna yang sama meletus, dan untanya mendorong sisanya mundur. Setiap tahap punya jalan baru. Sorakannya dzikir, dan setiap tahap ditutup dengan fakta tentang Islam.',bsD:'Bidik peluncurnya dan tembakkan gelembung. Saat gelembung menyentuh warna yang sama, semuanya meletus! Jelajahi 60 level di 6 dunia (taman, gua permata, lembah dino, kebun buah, laut, dan luar angkasa), masing-masing dengan gelembungnya sendiri, atau main tanpa batas. Sorakannya dzikir, dan setiap level ditutup dengan fakta tentang Islam.',bgS:'Geser balok ke pintunya · Usia 3+',dressup:'Dandan',c6:'Dandan',fsS:'Berdandan dan berjalan di catwalk · Usia 3+',fsD:'Dandani teman-teman lucu dengan baju yang sopan: jilbab, kopiah, gamis, baju koko, kebaya, dan batik. Pilih tema seperti Lebaran, sekolah, atau hari hujan, berjalan di catwalk, dan dapatkan baju baru. Tanpa toko, tanpa iklan. Sorakannya dzikir, dan setiap pentas ditutup dengan fakta tentang Islam.',bgD:'Geser setiap balok warna-warni ke pintu yang warnanya sama, dan bantu semua balok pulang. Level untuk anak Kecil dan Besar, plus teka-teki Tanpa Batas. Sorakannya dzikir, dan setiap level ditutup dengan fakta tentang Islam.',bpD:'Geser balok warna-warni ke papan, penuhi satu baris atau kolom, lalu letuskan! Kumpulkan bulan, bintang, dan lentera di 30 level, atau main tanpa batas. Sorakannya dzikir, dan setiap level ditutup dengan fakta tentang Islam.',priv:'Privasi',privL:'Kebijakan Privasi',supL:'Bantuan',sup:'Bantuan',nHome:'Beranda',nGames:'Game',nAbout:'Tentang',nParents:'Orang tua'};
 const els=[...document.querySelectorAll('[data-t]')];els.forEach(e=>e.dataset.en=e.innerHTML);
 let L='en';
 function setLang(l){L=l;document.documentElement.lang=l;els.forEach(e=>{const v=l==='id'?ID[e.dataset.t]:e.dataset.en;if(v!=null)e.innerHTML=v});
@@ -902,6 +905,13 @@ function moFit(){const m=document.getElementById('mo');if(matchMedia('(min-width
   m.style.minHeight='0';m.style.height=Math.round(ht)+'px'}
 addEventListener('resize',()=>setTimeout(moFit,60));
 cfLay();bgApply();blurApply();chApply();calmApply();setTimeout(moFit,350);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>setTimeout(moFit,50));window.stReady=1;stSync();
+
+/* Links that leave the games (privacy, support, email). In the app they open only after the parent question, and the two
+   pages open from babymo.id (the app shows web links in a Safari sheet), with ?app=1 so they hide the links back into the site. */
+(()=>{const inApp=location.protocol==='mogames:'||!!window.MoGamesApp;if(!inApp)return;
+  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-ext]');if(!a)return;e.preventDefault();
+    const k=a.dataset.ext,url=k==='mail'?a.href:'https://babymo.id/mogames/'+k+'/?app=1&lang='+L,go=()=>{location.href=url};
+    if(window.MoTime&&MoTime.gate)MoTime.gate(go,L==='id'?'Untuk orang tua':'For parents',L==='id'?'Jawab soal ini untuk membuka halaman ini.':'Answer the question to open this page.');else go()},true)})();
 </script>
 </body>
 </html>
