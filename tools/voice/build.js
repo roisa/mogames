@@ -8,7 +8,7 @@
    pool.json: an index of existing Algenib clips from the Baby Mo app and Island Craft (key -> {file}); a clip found
    there is copied into voice/ instead of being made again. Ids: mo-<sha1(key)[:8]>, files voice/<id>.mp3. */
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
-const { norm, trKey, AR } = require('./voicekey.js');
+const { norm, trKey, AR, pieces } = require('./voicekey.js');
 const ROOT = path.join(__dirname, '..', '..'), VOICE = path.join(ROOT, 'voice'), BATCH = 150;
 const lines = JSON.parse(fs.readFileSync(path.join(__dirname, 'lines.json'), 'utf8'));
 const pool = process.argv[2] ? JSON.parse(fs.readFileSync(process.argv[2], 'utf8')) : {};
@@ -16,8 +16,12 @@ const pool = process.argv[2] ? JSON.parse(fs.readFileSync(process.argv[2], 'utf8
 const ARABIC = {
   bismillah: 'بِسْمِ اللهِ', alhamdulillah: 'الْحَمْدُ لِلَّهِ', masyaallah: 'مَا شَاءَ اللهُ', mashaallah: 'مَا شَاءَ اللهُ',
   subhanallah: 'سُبْحَانَ اللهِ', allahuakbar: 'اللهُ أَكْبَرُ', barakallah: 'بَارَكَ اللهُ', barakallahufiikum: 'بَارَكَ اللهُ فِيكُمْ',
-  taqabbalallahuminnawaminkum: 'تَقَبَّلَ اللهُ مِنَّا وَمِنْكُمْ', astaghfirullah: 'أَسْتَغْفِرُ اللهَ', insyaallah: 'إِنْ شَاءَ اللهُ',
-  assalamualaikum: 'السَّلَامُ عَلَيْكُمْ',
+  taqabbalallahuminnawaminkum: 'تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ', astaghfirullah: 'أَسْتَغْفِرُ اللهَ', insyaallah: 'إِنْ شَاءَ اللهُ',
+  assalamualaikum: 'السَّلَامُ عَلَيْكُمْ', barakallahufik: 'بَارَكَ اللَّهُ فِيكَ', barakallahufiik: 'بَارَكَ اللَّهُ فِيكَ',
+  barakallahufeek: 'بَارَكَ اللَّهُ فِيكَ', barakallahufeekum: 'بَارَكَ اللَّهُ فِيكُمْ', tawakkaltualallah: 'تَوَكَّلْتُ عَلَى اللَّهِ',
+  shallallahualaihiwasallam: 'صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ', sallallahualaihiwasallam: 'صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ',
+  inshaallah: 'إِنْ شَاءَ اللهُ', astagfirullah: 'أَسْتَغْفِرُ اللهَ', subhaanallah: 'سُبْحَانَ اللهِ', aamiin: 'آمِينَ', amin: 'آمِينَ',
+  jazakallahkhairan: 'جَزَاكَ اللَّهُ خَيْرًا',
 };
 const keyOf = (t, l) => { const lang = AR.test(t) ? 'ar' : l; return lang + '|' + norm(t, lang); };
 const idOf = k => 'mo-' + crypto.createHash('sha1').update(k).digest('hex').slice(0, 8);
@@ -27,7 +31,9 @@ const man = {}, miss = new Map(); let reused = 0;
 // make sure key k has a clip: already here, copy from the pool, or add to the missing list (unless dry)
 function need(k, text, lang, games, dry) {
   const id = idOf(k), f = path.join(VOICE, id + '.mp3');
-  if (!fs.existsSync(f) && pool[k]) { fs.copyFileSync(pool[k].file, f); reused++; }
+  // a Baby Mo clip for the same text; for an Arabic phrase (tr|…) also the Baby Mo clip of its Arabic text
+  const pk = pool[k] || (k.startsWith('tr|') && pool['ar|' + norm(text, 'ar')]);
+  if (!fs.existsSync(f) && pk) { fs.copyFileSync(pk.file, f); reused++; }
   if (fs.existsSync(f)) { man[k] = id + '.mp3?v=algenib'; return true; }
   if (dry) return false;
   const m = miss.get(k) || { id, key: k, lang, text, games: [] }; games.forEach(g => m.games.includes(g) || m.games.push(g)); miss.set(k, m);
@@ -43,6 +49,13 @@ function sentence(s, lang, games) {
 let n = 0;
 for (const x of lines) {
   const k = keyOf(x.text, x.lang); if (!k.split('|')[1]) continue; n++;
+  // a line with an Arabic phrase: the phrase by the Arabic voice, the rest by the line's language (whole-line clip kept as fallback)
+  const ps = pieces(x.text, s => !!ARABIC[trKey(s).slice(3)]);
+  if (ps) {
+    need(k, x.text, x.lang, [x.game], true);
+    for (const p of ps) { const tk = trKey(p); if (ARABIC[tk.slice(3)]) need(tk, ARABIC[tk.slice(3)], 'ar', [x.game], false); else sentence(p, x.lang, [x.game]); }
+    continue;
+  }
   if (need(k, x.text, x.lang, [x.game], true)) continue;                 // the whole line is recorded
   const parts = sentences(x.text);
   if (parts.length < 2) { sentence(x.text, x.lang, [x.game]); continue; }

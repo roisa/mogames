@@ -79,6 +79,19 @@
     if (!noAlias && k.slice(0, 3) !== "ar|") { var t = trKey(text); if (t.length > 3 && ix[t]) return ix[t]; }
     return null;
   }
+  function pieces(text, isAr) {
+    var sents = (String(text).match(/[^.!?…؟]+[.!?…؟]*/g) || []).filter(function (p) { return norm(p, "id"); });
+    var out = [], any = false;
+    sents.forEach(function (s) {
+      var segs = s.match(/[^,،]+[,،]?/g) || [s];
+      var flags = segs.map(function (x, i) { return i === 0 && !!norm(x, "id") && isAr(x); });
+      if (flags.indexOf(true) < 0) { out.push(s.trim()); return; }
+      any = true; var buf = "";
+      segs.forEach(function (x, i) { if (flags[i]) { if (norm(buf, "id")) out.push(buf.trim()); buf = ""; out.push(x.trim()); } else buf += x; });
+      if (norm(buf, "id")) out.push(buf.trim());
+    });
+    return any ? out : null;
+  }
   // the clips for one utterance: the whole text, or every sentence of it ("Alhamdulillah! Masya Allah!")
   function plan(u) {
     var text = u && u.text, lang = u && u.lang, noAlias = !!(u && u.bmRaw);
@@ -86,6 +99,17 @@
     // bm-i18n loaded first: Indonesian text is translated by its wrapper only after us
     if (window.BM_LANG === "en" && /^(id|ms)/i.test(lang || "") && !AR.test(text) && typeof window.BM_T === "function") {
       var tx = window.BM_T(text); if (tx && tx !== text) { text = tx; lang = "en-US"; }
+    }
+    // an Arabic phrase in Latin letters ("Barakallahu fik!", "MasyaAllah, great playing!"): the phrase by the Arabic
+    // voice, the rest by the line's language, like the Baby Mo app (tools/voice/voicekey.js pieces: the same rules)
+    if (!noAlias) {
+      var ix = index(), isAr = function (s) { var t = trKey(s); return t.length > 3 && !!ix[t]; };
+      var ps = pieces(text, isAr);
+      if (ps) {
+        var urls = [];
+        for (var j = 0; j < ps.length; j++) { var x0 = isAr(ps[j]) ? ix[trKey(ps[j])] : urlFor(ps[j], lang, true); if (!x0) { urls = null; break; } urls.push(x0); }
+        if (urls) return urls;
+      }
     }
     var one = urlFor(text, lang, noAlias);
     if (one) return [one];

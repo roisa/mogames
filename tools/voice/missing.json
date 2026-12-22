@@ -1,5 +1,145 @@
 [
  {
+  "id": "mo-8f65a49b",
+  "key": "en|great playing",
+  "lang": "en",
+  "text": "great playing!",
+  "games": [
+   "MoBlockPop"
+  ],
+  "batch": 7
+ },
+ {
+  "id": "mo-cf28d473",
+  "key": "id|hebat sekali mainnya",
+  "lang": "id",
+  "text": "hebat sekali mainnya!",
+  "games": [
+   "MoBlockPop"
+  ],
+  "batch": 7
+ },
+ {
+  "id": "mo-f9085260",
+  "key": "en|a happy look",
+  "lang": "en",
+  "text": "a happy look!",
+  "games": [
+   "MoFashionShow"
+  ],
+  "batch": 7
+ },
+ {
+  "id": "mo-0df7c29d",
+  "key": "en|great choices",
+  "lang": "en",
+  "text": "great choices!",
+  "games": [
+   "MoFashionShow"
+  ],
+  "batch": 7
+ },
+ {
+  "id": "mo-937d498a",
+  "key": "en|so lovely",
+  "lang": "en",
+  "text": "so lovely!",
+  "games": [
+   "MoFashionShow"
+  ],
+  "batch": 7
+ },
+ {
+  "id": "mo-b88f0556",
+  "key": "en|well done for trying",
+  "lang": "en",
+  "text": "well done for trying!",
+  "games": [
+   "MoFashionShow"
+  ],
+  "batch": 7
+ },
+ {
+  "id": "mo-aa6d93ff",
+  "key": "en|what a nice look",
+  "lang": "en",
+  "text": "what a nice look!",
+  "games": [
+   "MoFashionShow"
+  ],
+  "batch": 7
+ },
+ {
+  "id": "mo-0362f44c",
+  "key": "en|what a nice try",
+  "lang": "en",
+  "text": "what a nice try!",
+  "games": [
+   "MoFashionShow"
+  ],
+  "batch": 7
+ },
+ {
+  "id": "mo-5230eccc",
+  "key": "id|cantik sekali",
+  "lang": "id",
+  "text": "cantik sekali!",
+  "games": [
+   "MoFashionShow"
+  ],
+  "batch": 7
+ },
+ {
+  "id": "mo-53b80f54",
+  "key": "id|gayanya ceria",
+  "lang": "id",
+  "text": "gayanya ceria!",
+  "games": [
+   "MoFashionShow"
+  ],
+  "batch": 7
+ },
+ {
+  "id": "mo-7d385f1d",
+  "key": "id|gayanya keren",
+  "lang": "id",
+  "text": "gayanya keren!",
+  "games": [
+   "MoFashionShow"
+  ],
+  "batch": 7
+ },
+ {
+  "id": "mo-b8a521ce",
+  "key": "id|hebat sudah berusaha",
+  "lang": "id",
+  "text": "hebat sudah berusaha!",
+  "games": [
+   "MoFashionShow"
+  ],
+  "batch": 7
+ },
+ {
+  "id": "mo-9481d85c",
+  "key": "id|pilihannya bagus",
+  "lang": "id",
+  "text": "pilihannya bagus!",
+  "games": [
+   "MoFashionShow"
+  ],
+  "batch": 7
+ },
+ {
+  "id": "mo-80370cbe",
+  "key": "id|sudah mencoba",
+  "lang": "id",
+  "text": "sudah mencoba!",
+  "games": [
+   "MoFashionShow"
+  ],
+  "batch": 7
+ },
+ {
   "id": "mo-41b9bc64",
   "key": "id|hore",
   "lang": "id",
@@ -88,16 +228,6 @@
    "SnakesAndLadders"
   ],
   "batch": 5
- },
- {
-  "id": "mo-fc1d6867",
-  "key": "en|alhamdulillah, yeay",
-  "lang": "en",
-  "text": "Alhamdulillah, yeay!",
-  "games": [
-   "SnakesAndLadders"
-  ],
-  "batch": 1
  },
  {
   "id": "mo-da99cd4a",
@@ -200,6 +330,16 @@
   "batch": 1
  },
  {
+  "id": "mo-5d31b7b0",
+  "key": "en|yeay",
+  "lang": "en",
+  "text": "yeay!",
+  "games": [
+   "SnakesAndLadders"
+  ],
+  "batch": 7
+ },
+ {
   "id": "mo-a9a0ca63",
   "key": "en|your turn",
   "lang": "en",
@@ -218,16 +358,6 @@
    "SnakesAndLadders"
   ],
   "batch": 4
- },
- {
-  "id": "mo-2846ff1a",
-  "key": "id|alhamdulillah, yeay",
-  "lang": "id",
-  "text": "Alhamdulillah, yeay!",
-  "games": [
-   "SnakesAndLadders"
-  ],
-  "batch": 1
  },
  {
   "id": "mo-36ab743a",

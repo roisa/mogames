@@ -26,4 +26,21 @@ function trKey(t) {
   try { s = s.normalize('NFD'); } catch (e) {}
   return 'tr|' + s.replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 }
-module.exports = { norm, trKey, speakable, AR };
+/* A line that says an Arabic phrase in Latin letters ("Barakallahu fik!", "MasyaAllah, great playing!") is played in
+   pieces, like the Baby Mo app: each Arabic phrase by the Arabic voice, the rest by the line's own language.
+   Sentences first, then a phrase that opens a sentence before a comma (a phrase in the middle stays in its sentence). isAr(piece) says whether a piece is an Arabic phrase.
+   Returns the pieces, or null when the line has no Arabic phrase. Same code in mo-voice.js (pieces). */
+function pieces(text, isAr) {
+  const sents = (String(text).match(/[^.!?…؟]+[.!?…؟]*/g) || []).filter(p => norm(p, 'id'));
+  const out = []; let any = false;
+  for (const s of sents) {
+    const segs = s.match(/[^,،]+[,،]?/g) || [s];
+    const flags = segs.map((x, i) => i === 0 && !!norm(x, 'id') && isAr(x));   // only a phrase that opens the sentence
+    if (!flags.some(Boolean)) { out.push(s.trim()); continue; }
+    any = true; let buf = '';
+    segs.forEach((x, i) => { if (flags[i]) { if (norm(buf, 'id')) out.push(buf.trim()); buf = ''; out.push(x.trim()); } else buf += x; });
+    if (norm(buf, 'id')) out.push(buf.trim());
+  }
+  return any ? out : null;
+}
+module.exports = { norm, trKey, speakable, AR, pieces };
