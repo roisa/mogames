@@ -162,7 +162,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "# Copies the Mo Games website (the repo root, two folders up) into the app as Web/.\nset -eu\nREPO=\"$SRCROOT/../..\"\nDEST=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/Web/\"\nmkdir -p \"$DEST\"\nrsync -a --delete --delete-excluded \\\n  --exclude '.git' --exclude '.github' --exclude 'ios/' --exclude 'docs/' --exclude 'tools/' \\\n  --exclude 'store/' --exclude 'store-kit/' --exclude 'brand/app-icon.html' \\\n  --exclude 'NurConnect/store/' --exclude 'NurConnect/store-kit/' --exclude 'NurConnect/tools/' \\\n  --exclude 'NurConnect/about/' --exclude 'NurConnect/voice/compare/' --exclude 'NurConnect/voice/compare.html' \\\n  --exclude 'NurConnect/voice/rekam.html' --exclude 'about/' --exclude 'v1/' \\\n  --exclude 'MoFashionShow/' --exclude 'MoOceanExplorer/' \\\n  --exclude '*.md' --exclude 'CNAME' --exclude '.nojekyll' --exclude '.DS_Store' \\\n  \"$REPO/\" \"$DEST\"\nif [ ! -f \"${DEST}index.html\" ]; then\n  echo \"error: Copy Web Files: ${DEST}index.html is missing. Is the repo at \\$SRCROOT/../.. ?\"\n  exit 1\nfi\n";
+			shellScript = "# Copies the Mo Games website (the repo root, two folders up) into the app as Web/.\nset -eu\nREPO=\"$SRCROOT/../..\"\nDEST=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/Web/\"\nmkdir -p \"$DEST\"\nrsync -a --delete --delete-excluded \\\n  --exclude '.git' --exclude '.github' --exclude '/ios/' --exclude '/docs/' --exclude '/tools/' \\\n  --exclude '/store/' --exclude '/store-kit/' --exclude '/brand/app-icon.html' \\\n  --exclude 'NurConnect/ios/' --exclude 'NurConnect/store/' --exclude 'NurConnect/store-kit/' --exclude 'NurConnect/tools/' \\\n  --exclude 'NurConnect/about/' --exclude 'NurConnect/voice/compare/' --exclude 'NurConnect/voice/compare.html' \\\n  --exclude 'NurConnect/voice/rekam.html' --exclude '/about/' --exclude '/v1/' --exclude 'NurConnect/v1/' \\\n  --exclude '/MoFashionShow/' --exclude '/MoOceanExplorer/' \\\n  --exclude '*.md' --exclude 'CNAME' --exclude '.nojekyll' --exclude '.DS_Store' \\\n  \"$REPO/\" \"$DEST\"\n# the copy must keep game folders such as MoColorAndDraw/tools/ and leave out the repo's own ios/ and NurConnect/v1/\nif [ ! -f \"${DEST}MoColorAndDraw/tools/brush.webp\" ] || [ -d \"${DEST}ios\" ] || [ -d \"${DEST}NurConnect/v1\" ]; then\n  echo \"error: Copy Web Files: the rsync excludes did not work as expected (check the --exclude list)\"\n  exit 1\nfi\nif [ ! -f \"${DEST}index.html\" ]; then\n  echo \"error: Copy Web Files: ${DEST}index.html is missing. Is the repo at \\$SRCROOT/../.. ?\"\n  exit 1\nfi\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -250,7 +250,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -276,7 +276,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;

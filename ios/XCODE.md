@@ -51,12 +51,12 @@ existing "Unlock all levels" In-App Purchase working through ios/MoStore.swift. 
 Use rsync to copy the repo root into "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/Web/":
   REPO="$SRCROOT/../.."
   rsync -a --delete --delete-excluded \
-    --exclude '.git' --exclude '.github' --exclude 'ios/' --exclude 'docs/' --exclude 'tools/' \
-    --exclude 'store/' --exclude 'store-kit/' --exclude 'brand/app-icon.html' \
-    --exclude 'NurConnect/store/' --exclude 'NurConnect/store-kit/' --exclude 'NurConnect/tools/' \
+    --exclude '.git' --exclude '.github' --exclude '/ios/' --exclude '/docs/' --exclude '/tools/' \
+    --exclude '/store/' --exclude '/store-kit/' --exclude '/brand/app-icon.html' \
+    --exclude 'NurConnect/ios/' --exclude 'NurConnect/store/' --exclude 'NurConnect/store-kit/' --exclude 'NurConnect/tools/' \
     --exclude 'NurConnect/about/' --exclude 'NurConnect/voice/compare/' --exclude 'NurConnect/voice/compare.html' \
-    --exclude 'NurConnect/voice/rekam.html' --exclude 'about/' --exclude 'v1/' \
-    --exclude 'MoFashionShow/' --exclude 'MoOceanExplorer/' \
+    --exclude 'NurConnect/voice/rekam.html' --exclude '/about/' --exclude '/v1/' --exclude 'NurConnect/v1/' \
+    --exclude '/MoFashionShow/' --exclude '/MoOceanExplorer/' \
     --exclude '*.md' --exclude 'CNAME' --exclude '.nojekyll' --exclude '.DS_Store' \
     "$REPO/" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/Web/"
 Turn off "Based on dependency analysis" so it runs every build. Fail the build if Web/index.html is missing.
