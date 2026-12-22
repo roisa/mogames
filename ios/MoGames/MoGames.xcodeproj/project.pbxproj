@@ -1,0 +1,392 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1B85DC9F402D9E2BD2F8F0BE /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 4184D5010C3FE231633279A5 /* PrivacyInfo.xcprivacy */; };
+		701B9C5F3D1150524094E31C /* GameWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97AAD297B0F87A04A412E033 /* GameWebView.swift */; };
+		73423D10A74305E9ED33C27C /* WebSchemeHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46842585A7DCB1399AFF166D /* WebSchemeHandler.swift */; };
+		8EC2D6C9AB746BF1DDF89FB6 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D02523EF97018FD13D512049 /* ContentView.swift */; };
+		B127C2DCD24751C6748DDBE7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CFF88C20731CB51C5740FC87 /* Assets.xcassets */; };
+		D5C753DC3CF88455CC2A891D /* MoGamesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3384DB559BA6C045B7935CE /* MoGamesApp.swift */; };
+		E6B45BBF761F3CA332082365 /* MoStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7683916A541A3D74D8482A5B /* MoStore.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		4184D5010C3FE231633279A5 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		46842585A7DCB1399AFF166D /* WebSchemeHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebSchemeHandler.swift; sourceTree = "<group>"; };
+		5C4E0D13166A5BCF05441AFF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		6F272FB4EF2766051ED0060F /* MoGames.storekit */ = {isa = PBXFileReference; path = MoGames.storekit; sourceTree = "<group>"; };
+		7683916A541A3D74D8482A5B /* MoStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoStore.swift; sourceTree = "<group>"; };
+		79FA998DE864DD51210D5128 /* MoGames.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MoGames.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		97AAD297B0F87A04A412E033 /* GameWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameWebView.swift; sourceTree = "<group>"; };
+		A3384DB559BA6C045B7935CE /* MoGamesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoGamesApp.swift; sourceTree = "<group>"; };
+		CFF88C20731CB51C5740FC87 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D02523EF97018FD13D512049 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		65A36FCAA077D4C1C647453B = {
+			isa = PBXGroup;
+			children = (
+				BA024BB66B49AA6B8B276DDF /* ios */,
+				7D8FA1C000F2374C720B7174 /* MoGames */,
+				7BF0DD567394E7A16A1C90A8 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7BF0DD567394E7A16A1C90A8 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				79FA998DE864DD51210D5128 /* MoGames.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		7D8FA1C000F2374C720B7174 /* MoGames */ = {
+			isa = PBXGroup;
+			children = (
+				CFF88C20731CB51C5740FC87 /* Assets.xcassets */,
+				D02523EF97018FD13D512049 /* ContentView.swift */,
+				97AAD297B0F87A04A412E033 /* GameWebView.swift */,
+				5C4E0D13166A5BCF05441AFF /* Info.plist */,
+				A3384DB559BA6C045B7935CE /* MoGamesApp.swift */,
+				46842585A7DCB1399AFF166D /* WebSchemeHandler.swift */,
+			);
+			path = MoGames;
+			sourceTree = "<group>";
+		};
+		BA024BB66B49AA6B8B276DDF /* ios */ = {
+			isa = PBXGroup;
+			children = (
+				6F272FB4EF2766051ED0060F /* MoGames.storekit */,
+				7683916A541A3D74D8482A5B /* MoStore.swift */,
+				4184D5010C3FE231633279A5 /* PrivacyInfo.xcprivacy */,
+			);
+			name = ios;
+			path = ..;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		280745471B6A91FFDF928FFC /* MoGames */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 870CCE460187915C49B0C244 /* Build configuration list for PBXNativeTarget "MoGames" */;
+			buildPhases = (
+				141938FEC961E77EFB828C00 /* Sources */,
+				433FAB40960DE97FB8D62DDB /* Resources */,
+				D861B52188B9B3E69AE43121 /* Copy Web Files */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MoGames;
+			packageProductDependencies = (
+			);
+			productName = MoGames;
+			productReference = 79FA998DE864DD51210D5128 /* MoGames.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		3A1794E6DB72253C10EF1397 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					280745471B6A91FFDF928FFC = {
+						DevelopmentTeam = 7VJR9VXX6A;
+						ProvisioningStyle = Automatic;
+						SystemCapabilities = {
+							com.apple.InAppPurchase = {
+								enabled = 1;
+							};
+						};
+					};
+				};
+			};
+			buildConfigurationList = 004E24148C302145B0BB22B4 /* Build configuration list for PBXProject "MoGames" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 65A36FCAA077D4C1C647453B;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 7BF0DD567394E7A16A1C90A8 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				280745471B6A91FFDF928FFC /* MoGames */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		433FAB40960DE97FB8D62DDB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B127C2DCD24751C6748DDBE7 /* Assets.xcassets in Resources */,
+				1B85DC9F402D9E2BD2F8F0BE /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		D861B52188B9B3E69AE43121 /* Copy Web Files */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Copy Web Files";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Copies the Mo Games website (the repo root, two folders up) into the app as Web/.\nset -eu\nREPO=\"$SRCROOT/../..\"\nDEST=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/Web/\"\nmkdir -p \"$DEST\"\nrsync -a --delete --delete-excluded \\\n  --exclude '.git' --exclude '.github' --exclude 'ios/' --exclude 'docs/' --exclude 'tools/' \\\n  --exclude 'store/' --exclude 'store-kit/' --exclude 'brand/app-icon.html' \\\n  --exclude 'NurConnect/store/' --exclude 'NurConnect/store-kit/' --exclude 'NurConnect/tools/' \\\n  --exclude 'NurConnect/about/' --exclude 'NurConnect/voice/compare/' --exclude 'NurConnect/voice/compare.html' \\\n  --exclude 'NurConnect/voice/rekam.html' --exclude 'about/' --exclude 'v1/' \\\n  --exclude 'MoFashionShow/' --exclude 'MoOceanExplorer/' \\\n  --exclude '*.md' --exclude 'CNAME' --exclude '.nojekyll' --exclude '.DS_Store' \\\n  \"$REPO/\" \"$DEST\"\nif [ ! -f \"${DEST}index.html\" ]; then\n  echo \"error: Copy Web Files: ${DEST}index.html is missing. Is the repo at \\$SRCROOT/../.. ?\"\n  exit 1\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		141938FEC961E77EFB828C00 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8EC2D6C9AB746BF1DDF89FB6 /* ContentView.swift in Sources */,
+				701B9C5F3D1150524094E31C /* GameWebView.swift in Sources */,
+				D5C753DC3CF88455CC2A891D /* MoGamesApp.swift in Sources */,
+				E6B45BBF761F3CA332082365 /* MoStore.swift in Sources */,
+				73423D10A74305E9ED33C27C /* WebSchemeHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		2C46C188191266E21465DD2E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 7VJR9VXX6A;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		501EA42C6F2170EDD55E25EF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 2;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MoGames/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = id.babymo.mogames;
+				PRODUCT_NAME = MoGames;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		58B45662F6BEF0C2CB1C9593 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 2;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MoGames/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = id.babymo.mogames;
+				PRODUCT_NAME = MoGames;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C4FAB31BE5AE799C51BD2D36 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 7VJR9VXX6A;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		004E24148C302145B0BB22B4 /* Build configuration list for PBXProject "MoGames" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C4FAB31BE5AE799C51BD2D36 /* Debug */,
+				2C46C188191266E21465DD2E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		870CCE460187915C49B0C244 /* Build configuration list for PBXNativeTarget "MoGames" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				58B45662F6BEF0C2CB1C9593 /* Debug */,
+				501EA42C6F2170EDD55E25EF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 3A1794E6DB72253C10EF1397 /* Project object */;
+}
