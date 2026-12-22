@@ -1,5 +1,75 @@
 [
  {
+  "id": "mo-41b9bc64",
+  "key": "id|hore",
+  "lang": "id",
+  "text": "Hore!",
+  "games": [
+   "MoPuzzle"
+  ],
+  "batch": 6
+ },
+ {
+  "id": "mo-a2d2c502",
+  "key": "en|be careful",
+  "lang": "en",
+  "text": "Be careful!",
+  "games": [
+   "MoSnake"
+  ],
+  "batch": 6
+ },
+ {
+  "id": "mo-efa90d55",
+  "key": "en|careful",
+  "lang": "en",
+  "text": "Careful!",
+  "games": [
+   "MoSnake"
+  ],
+  "batch": 6
+ },
+ {
+  "id": "mo-af7f4096",
+  "key": "en|watch out",
+  "lang": "en",
+  "text": "Watch out!",
+  "games": [
+   "MoSnake"
+  ],
+  "batch": 6
+ },
+ {
+  "id": "mo-69b222d4",
+  "key": "id|awas",
+  "lang": "id",
+  "text": "Awas!",
+  "games": [
+   "MoSnake"
+  ],
+  "batch": 6
+ },
+ {
+  "id": "mo-e4062dfd",
+  "key": "id|awas, hati-hati",
+  "lang": "id",
+  "text": "Awas, hati-hati!",
+  "games": [
+   "MoSnake"
+  ],
+  "batch": 6
+ },
+ {
+  "id": "mo-a0541252",
+  "key": "id|hati-hati",
+  "lang": "id",
+  "text": "Hati-hati!",
+  "games": [
+   "MoSnake"
+  ],
+  "batch": 6
+ },
+ {
   "id": "mo-9a573164",
   "key": "en|adam",
   "lang": "en",
@@ -124,26 +194,6 @@
   "key": "en|six",
   "lang": "en",
   "text": "Six",
-  "games": [
-   "SnakesAndLadders"
-  ],
-  "batch": 1
- },
- {
-  "id": "mo-af56e89d",
-  "key": "en|three",
-  "lang": "en",
-  "text": "Three",
-  "games": [
-   "SnakesAndLadders"
-  ],
-  "batch": 1
- },
- {
-  "id": "mo-fae2c765",
-  "key": "en|two",
-  "lang": "en",
-  "text": "Two",
   "games": [
    "SnakesAndLadders"
   ],
@@ -314,16 +364,6 @@
   "key": "id|tiga",
   "lang": "id",
   "text": "Tiga",
-  "games": [
-   "SnakesAndLadders"
-  ],
-  "batch": 1
- },
- {
-  "id": "mo-dd5dedd7",
-  "key": "tr|astaghfirullah",
-  "lang": "ar",
-  "text": "أَسْتَغْفِرُ اللهَ",
   "games": [
    "SnakesAndLadders"
   ],

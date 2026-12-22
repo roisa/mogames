@@ -1,7 +1,7 @@
 // Baby Mo Music: offline support. Bump VERSION when files change.
-const VERSION='bmm-v10';
+const VERSION='bmm-v11';
 const ASSETS=[
-  './','index.html','game.js','game.js?v=10','manifest.webmanifest','art/a-1.webp','art/a-2.webp','art/a-3.webp','art/a-4.webp','art/a-5.webp','art/a-6.webp',
+  './','index.html','game.js','game.js?v=11','manifest.webmanifest','art/a-1.webp','art/a-2.webp','art/a-3.webp','art/a-4.webp','art/a-5.webp','art/a-6.webp',
   'art/a-7.webp','art/a-8.webp','art/b-1.webp','art/b-2.webp','art/b-3.webp','art/b-4.webp','art/b-5.webp','art/b-6.webp','art/b-7.webp','art/b-8.webp','art/b-close.webp',
   'art/b-play.webp','art/b-star.webp','art/bg-land.webp','art/bg-port.webp','art/btn-green.webp','art/btn-yellow.webp','art/d-blue.webp','art/d-cymbal.webp',
   'art/d-green.webp','art/d-marawis.webp','art/d-orange.webp','art/d-purple.webp','art/d-rebana.webp','art/d-red.webp','art/i-glock.webp','art/i-guitar.webp',

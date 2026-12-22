@@ -146,7 +146,7 @@ let vSrc=null;
 function voice(key,text){const id=(lang==='id'?'id':'en')+'/'+key,a=ac();
   const play=buf=>{try{if(vSrc)vSrc.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}try{const s=a.createBufferSource(),g=a.createGain();g.gain.value=1.1;s.buffer=buf;s.connect(g);g.connect(master);s.start();vSrc=s}catch(e){}};
   if(a&&VBUF[id]){play(VBUF[id]);return}
-  let done=false;setTimeout(()=>{if(!done){done=true;if(text)say(text)}},700);
+  let done=false;setTimeout(()=>{if(!done){done=true;if(text)say(text)}},3000);  /* a slow first clip: wait, the phone's voice only if it never comes */
   vbuf(id).then(b=>{if(done)return;done=true;if(b&&a)play(b);else if(text)say(text)})}
 
 /* =================================================================

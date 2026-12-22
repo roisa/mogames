@@ -978,7 +978,8 @@ function stopVoice(){++vSeq;try{TTS&&speechSynthesis.cancel()}catch(e){}if(clip)
 let vSeq=0;  /* a newer line (or stopVoice) cancels one still waiting for its clip */
 function voice(k,text,vars,key2,waited){if(!S.voice)return;
   const vid=S.lang+'/'+(key2||k),buf=VBUF[vid];
-  if(!buf&&!waited&&VPEND[vid]){const my=++vSeq;Promise.race([VPEND[vid],new Promise(r=>setTimeout(()=>r(false),1500))]).then(()=>{if(my===vSeq)voice(k,text,vars,key2,true)});return}
+  if(!buf&&!waited&&!VPEND[vid]&&ac)loadClips();  /* the clips start decoding at the latest here, so the first line waits for its clip */
+  if(!buf&&!waited&&VPEND[vid]){const my=++vSeq;Promise.race([VPEND[vid],new Promise(r=>setTimeout(()=>r(false),4000))]).then(()=>{if(my===vSeq)voice(k,text,vars,key2,true)});return}
   if(!waited)++vSeq;
   if(buf&&ac){stopVoice();setTimeout(()=>{try{vSrc=ac.createBufferSource();vSrc.buffer=buf;const g=ac.createGain();g.gain.value=1;vSrc.connect(g);g.connect(ac.destination);vSrc.start()}catch(e){}},150);return}
   if(text==null){text=VO[S.lang][k]||'';if(vars)for(const x in vars)text=text.replace('{'+x+'}',vars[x])}

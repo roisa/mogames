@@ -243,7 +243,7 @@ let vSrc=null;
 function voice(key,text){if(!soundOn)return;const id=(lang==='id'?'id':'en')+'/'+key,a=ac();
   const play=buf=>{try{if(vSrc)vSrc.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}try{const s2=a.createBufferSource();s2.buffer=buf;s2.connect(a.destination);s2.start();vSrc=s2}catch(e){}};
   if(a&&VBUF[id]){play(VBUF[id]);return}
-  let done=false;const t0=setTimeout(()=>{if(!done){done=true;if(text)say(text)}},700);
+  let done=false;const t0=setTimeout(()=>{if(!done){done=true;if(text)say(text)}},3000);
   vbuf(id).then(b=>{if(done)return;done=true;clearTimeout(t0);if(b&&a)play(b);else if(text)say(text)})}
 /* decode the clips once the audio is unlocked by the first tap */
 document.addEventListener('pointerdown',function f(){if(ac()){VKEYS.forEach(k=>vbuf((lang==='id'?'id':'en')+'/'+k));document.removeEventListener('pointerdown',f,true)}},true);
