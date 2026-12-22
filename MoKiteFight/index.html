@@ -331,6 +331,8 @@ GAMES.push((()=>{const W=1600,H=900,GY=H-40;let ks,t,cl,tk=0;
 window.__t={GAMES,open,begin,get G(){return G},get run(){return run},step(n,dt){for(let i=0;i<n&&run;i++)G.update(dt||1/60)}};
 open(GAMES[0]);requestAnimationFrame(frame);
 </script>
+<style>/* Phones in landscape: the prayer card was taller than the screen, so "I have prayed" sat below it. Make it wide and compact. */
+@media (orientation:landscape) and (max-height:500px){#mpLock{padding:8px!important}#mpLock .card{max-width:min(600px,92vw)!important;width:auto;max-height:calc(100dvh - 16px);overflow-y:auto;padding:10px 22px!important;gap:4px}#mpLock .card>div[style]{font-size:30px!important}#mpLock h2{margin:2px 0!important;font-size:21px!important}#mpLock p{margin:2px 0!important;font-size:14px!important;line-height:1.3!important}#mpLock button{margin-top:4px!important}}</style>
 <script src="../mo-time.js?v=1" defer></script>
 <script src="../mo-full.js?v=1" defer></script>
 <script src="../mo-nav.js?v=1" defer></script>

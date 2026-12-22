@@ -362,6 +362,30 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
 #gate .hb .ring{inset:-8px}
 #toast{position:fixed;left:50%;bottom:calc(40px + var(--safeB));transform:translate(-50%,20px);background:var(--ink);color:#fff;font-weight:800;border-radius:999px;padding:10px 20px;opacity:0;transition:.25s;z-index:40;pointer-events:none;white-space:nowrap}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+/* Phones in landscape: popups (prayer pause, win, lose) are taller than the screen, so the painted frame
+   lets the text spill out and pushes the button off screen. Make them wider and more compact so they fit. */
+@media (orientation:landscape) and (max-height:500px){
+.ov{padding:6px 12px}
+.ov .box{max-width:min(680px,92vw);max-height:calc(100dvh - 12px);overflow-y:auto;border-width:22px 24px 22px;border-image-width:22px 24px 22px;padding:6px 10px 6px}
+.ov.lockov .box{border-width:22px 24px 22px;border-image-width:22px 24px 22px}
+.lrib{font-size:15px;padding:4px 16px}
+#lock .lmasjid{width:auto!important;height:62px!important;margin-top:2px} /* beats the inline height:120px set by script */
+.ov .box .mo{height:56px}
+.box .arb{font-size:26px;line-height:1.2}
+.box h3{font-size:24px;margin:2px 0}
+.box p{font-size:14px;line-height:1.3;margin:2px 0}
+.lcount{margin-top:4px;font-size:14px}
+.ov .btns .bigbtn,.ov .box>.bigbtn{font-size:18px;padding:8px 4px 11px;margin-top:6px}
+.ov .box .rb{width:38px;height:38px} /* plus the painted 10px ring = 58px */
+.ov .box .fact b{font-size:14px}
+.ov .box .mo{height:48px}
+#win .box .mo{display:none} /* decorative; the win card needs the room for its buttons */
+.ov .box .stars3 i{width:34px;height:34px}
+.ov .box .stars3 i:nth-child(2){width:40px;height:40px}
+.ov .box .fact{margin-top:4px;padding:4px 10px}
+.ov .box .fact p{font-size:12.5px}
+.ov .btns{margin-top:4px}
+}
 </style>
 <script src="../voice/manifest.js"></script><script src="../mo-voice.js"></script><!-- one recorded voice (Baby Mo / Algenib) for every spoken line -->
 </head>

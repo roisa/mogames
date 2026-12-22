@@ -23,7 +23,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Mo Bubble Caravan","alternateName":"Mo Bubble Caravan – Karavan Gelembung Islami","url":"https://babymo.id/mogames/MoBubbleCaravan/","applicationCategory":"GameApplication","operatingSystem":"Any (web browser)","inLanguage":["en","id"],"description":"Islamic bubble game for kids aged 3+. No ads, no data collected.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"IBRAZ Group (Mo Games)"}}
 </script>
-<style>
+<style>/* TEMP (2026-12-22): Caravan art that was never committed (backgrounds, skins, badges, level-map UI) is borrowed from ../MoBubbleShot/art/. Search "../MoBubbleShot/" and point it back to art/ once Caravan's own art is added. */
 :root{--or:#ffa51f;--ink:#3a2410;--ink2:#7a5a3a;--yel:#ffc928;--yel2:#f5a800;--pink:#ff5fa8;--grn:#22c08d;--brown:#4a2c14;
   --shadow:0 6px 0 rgba(176,92,0,.25),0 14px 30px rgba(140,70,0,.18);--safeB:env(safe-area-inset-bottom,0px);--safeT:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -113,8 +113,8 @@ img{-webkit-user-drag:none}
 
 /* ---------- game ---------- */
 /* the garden scene behind every screen */
-.scene{position:fixed;inset:0;z-index:-3;background:#7cc8ff url(art/bg-portrait.webp) center bottom/cover no-repeat}
-@media (orientation:landscape){.scene{background-image:url(art/bg-landscape.webp)}}
+.scene{position:fixed;inset:0;z-index:-3;background:#7cc8ff url(../MoBubbleShot/art/bg-portrait.webp) center bottom/cover no-repeat}
+@media (orientation:landscape){.scene{background-image:url(../MoBubbleShot/art/bg-landscape.webp)}}
 .deco{position:fixed;pointer-events:none;z-index:-1;filter:drop-shadow(0 4px 6px rgba(0,60,0,.25))}
 .deco.bl{left:-14px;bottom:-10px;width:min(30vw,230px)}.deco.br{right:-14px;bottom:-10px;width:min(30vw,230px);transform:scaleX(-1)}
 .deco.vl{left:-8px;top:-8px;width:min(22vw,150px)}.deco.vr{right:-8px;top:-8px;width:min(22vw,150px)}
@@ -170,7 +170,7 @@ img{-webkit-user-drag:none}
 .htips{display:flex;flex-direction:column;gap:8px;padding-bottom:6px}
 .htip{display:flex;align-items:center;gap:6px;height:50px;padding:0 18px 0 6px;background:center/100% 100% no-repeat;font:400 clamp(16px,4vw,19px)/1 "Lilita One",sans-serif;color:#fff;-webkit-text-stroke:1px rgba(74,44,20,.6);paint-order:stroke fill;text-shadow:0 2px 0 rgba(0,0,0,.25);white-space:nowrap}
 .htip img{width:42px;height:42px;object-fit:contain;flex:none}
-.htip.p{background-image:url(art/badge-purple.webp)}.htip.g{background-image:url(art/badge-green.webp)}.htip.o{background-image:url(art/badge-orange.webp)}
+.htip.p{background-image:url(../MoBubbleShot/art/badge-purple.webp)}.htip.g{background-image:url(../MoBubbleShot/art/badge-green.webp)}.htip.o{background-image:url(../MoBubbleShot/art/badge-orange.webp)}
 #game{background:none}
 /* world backgrounds (until the owner's art for each world arrives) */
 .scene.sk-jewel,.world.sk-jewel{background:radial-gradient(120% 80% at 50% 10%,#9a7bff 0%,#5236c4 45%,#1e1260 100%)}
@@ -197,17 +197,17 @@ img{-webkit-user-drag:none}
 .wlock img{width:44px;height:44px;display:block;margin:0 auto 4px}
 /* ===== the owner's UI kit (art/ui) ===== */
 /* world backgrounds behind the board */
-.scene.sk-jewel{background:#4a2fb8 url(art/skins/jewel/bg-portrait.webp) center bottom/cover no-repeat}
-.scene.sk-dino{background:#9bd06a url(art/skins/dino/bg-portrait.webp) center bottom/cover no-repeat}
-.scene.sk-fruit{background:#8ed06a url(art/skins/fruit/bg-portrait.webp) center bottom/cover no-repeat}
-.scene.sk-ocean{background:#2ea8e8 url(art/skins/ocean/bg-portrait.webp) center bottom/cover no-repeat}
-.scene.sk-space{background:#241c78 url(art/skins/space/bg-portrait.webp) center bottom/cover no-repeat}
-@media (orientation:landscape){.scene.sk-jewel{background-image:url(art/skins/jewel/bg-landscape.webp)}.scene.sk-dino{background-image:url(art/skins/dino/bg-landscape.webp)}
- .scene.sk-fruit{background-image:url(art/skins/fruit/bg-landscape.webp)}.scene.sk-ocean{background-image:url(art/skins/ocean/bg-landscape.webp)}.scene.sk-space{background-image:url(art/skins/space/bg-landscape.webp)}}
+.scene.sk-jewel{background:#4a2fb8 url(../MoBubbleShot/art/skins/jewel/bg-portrait.webp) center bottom/cover no-repeat}
+.scene.sk-dino{background:#9bd06a url(../MoBubbleShot/art/skins/dino/bg-portrait.webp) center bottom/cover no-repeat}
+.scene.sk-fruit{background:#8ed06a url(../MoBubbleShot/art/skins/fruit/bg-portrait.webp) center bottom/cover no-repeat}
+.scene.sk-ocean{background:#2ea8e8 url(../MoBubbleShot/art/skins/ocean/bg-portrait.webp) center bottom/cover no-repeat}
+.scene.sk-space{background:#241c78 url(../MoBubbleShot/art/skins/space/bg-portrait.webp) center bottom/cover no-repeat}
+@media (orientation:landscape){.scene.sk-jewel{background-image:url(../MoBubbleShot/art/skins/jewel/bg-landscape.webp)}.scene.sk-dino{background-image:url(../MoBubbleShot/art/skins/dino/bg-landscape.webp)}
+ .scene.sk-fruit{background-image:url(../MoBubbleShot/art/skins/fruit/bg-landscape.webp)}.scene.sk-ocean{background-image:url(../MoBubbleShot/art/skins/ocean/bg-landscape.webp)}.scene.sk-space{background-image:url(../MoBubbleShot/art/skins/space/bg-landscape.webp)}}
 /* world map: one painted map per world, level buttons on its stepping stones */
 #worlds{max-width:520px;padding:6px 12px calc(30px + var(--safeB))}
 .world{background:none!important;box-shadow:none;padding:0;border-radius:0;overflow:visible;margin:0 0 26px}
-.wban{position:relative;width:94%;margin:0 auto;aspect-ratio:700/188;background:url(art/ui/banner.webp) center/100% 100% no-repeat;z-index:3;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+.wban{position:relative;width:94%;margin:0 auto;aspect-ratio:700/188;background:url(../MoBubbleShot/art/ui/banner.webp) center/100% 100% no-repeat;z-index:3;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
 .wban b{font:400 clamp(20px,5.6vw,30px)/1 "Lilita One",sans-serif;color:#fff;-webkit-text-stroke:2px #8a1c1c;paint-order:stroke fill;text-shadow:0 3px 0 #8a1c1c;margin-top:-4%;padding:0 24%;text-align:center}
 .wban img.em{position:absolute;left:-3%;top:50%;transform:translateY(-58%);width:24%;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
 .wban .ws{position:absolute;right:-2%;top:50%;transform:translateY(-60%);background:#fff;border-radius:999px;padding:3px 10px 3px 4px;font:400 16px "Lilita One",sans-serif;color:#d07a00;box-shadow:0 4px 0 rgba(0,0,0,.18);display:flex;align-items:center;gap:2px}
@@ -218,17 +218,17 @@ img{-webkit-user-drag:none}
 .lvn{position:absolute;width:15.5%;aspect-ratio:200/209;transform:translate(-50%,-66%);background:center/contain no-repeat;display:grid;place-items:center;padding-bottom:4%;
   font:400 clamp(20px,5.4vw,30px)/1 "Lilita One",sans-serif;color:#fff;-webkit-text-stroke:2px rgba(74,44,20,.85);paint-order:stroke fill;text-shadow:0 3px 0 rgba(74,44,20,.6);transition:transform .15s}
 .lvn:active{transform:translate(-50%,-66%) scale(.9)}
-.lvn.open{background-image:url(art/ui/lv-open.webp)}.lvn.done{background-image:url(art/ui/lv-done.webp)}.lvn.lock{background-image:url(art/ui/lv-lock.webp);color:transparent;-webkit-text-stroke:0;text-shadow:none}
-.lvn.cur{background-image:url(art/ui/lv-cur.webp);animation:curGlow 1.4s ease-in-out infinite}
+.lvn.open{background-image:url(../MoBubbleShot/art/ui/lv-open.webp)}.lvn.done{background-image:url(../MoBubbleShot/art/ui/lv-done.webp)}.lvn.lock{background-image:url(../MoBubbleShot/art/ui/lv-lock.webp);color:transparent;-webkit-text-stroke:0;text-shadow:none}
+.lvn.cur{background-image:url(../MoBubbleShot/art/ui/lv-cur.webp);animation:curGlow 1.4s ease-in-out infinite}
 @keyframes curGlow{0%,100%{filter:drop-shadow(0 0 4px #fff7a0) drop-shadow(0 0 10px #c8ff5a)}50%{filter:drop-shadow(0 0 10px #fff7a0) drop-shadow(0 0 22px #9dff3a)}}
 .lvn .st{position:absolute;left:50%;bottom:-24%;transform:translateX(-50%);display:flex;gap:0}
-.lvn .st i{width:clamp(14px,4vw,20px);aspect-ratio:1;background:url(art/ui/star-s-empty.webp) center/contain no-repeat}
+.lvn .st i{width:clamp(14px,4vw,20px);aspect-ratio:1;background:url(../MoBubbleShot/art/ui/star-s-empty.webp) center/contain no-repeat}
 .lvn .st i:nth-child(2){margin-top:4px}
-.lvn .st i.on{background-image:url(art/ui/star-s.webp)}
-.lvn .pin{position:absolute;left:50%;bottom:92%;width:60%;aspect-ratio:200/253;background:url(art/ui/lv-pin.webp) center/contain no-repeat;transform:translateX(-50%);animation:pin 1s ease-in-out infinite;pointer-events:none}
+.lvn .st i.on{background-image:url(../MoBubbleShot/art/ui/star-s.webp)}
+.lvn .pin{position:absolute;left:50%;bottom:92%;width:60%;aspect-ratio:200/253;background:url(../MoBubbleShot/art/ui/lv-pin.webp) center/contain no-repeat;transform:translateX(-50%);animation:pin 1s ease-in-out infinite;pointer-events:none}
 @keyframes pin{50%{transform:translate(-50%,-22%)}}
 .wlock{z-index:4;background:none;border:solid transparent;border-width:22px 20px;border-image:url(art/ui/panel.webp) 82 76 76 fill / 22px 20px stretch;border-radius:0;box-shadow:none;padding:2px 6px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}
-.padeco{position:absolute;width:9%;aspect-ratio:1;transform:translate(-50%,-62%);background:url(art/crescent.webp) center/contain no-repeat;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3));pointer-events:none}
+.padeco{position:absolute;width:9%;aspect-ratio:1;transform:translate(-50%,-62%);background:url(../MoBubbleShot/art/crescent.webp) center/contain no-repeat;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3));pointer-events:none}
 /* popups fit on small phones */
 .ov .btns{flex-wrap:nowrap;gap:8px}
 #winMap,#winAgain,#overHome{width:58px;height:58px;flex:none}
@@ -237,10 +237,10 @@ img{-webkit-user-drag:none}
 @media (max-height:760px){.ov .box .mo{height:70px}.ov .box .fact{margin-top:8px;padding:6px 10px}.ov .box .fact p{font-size:13px}.box .stars3 i{width:50px;height:50px}.box .stars3 i:nth-child(2){width:58px;height:58px}}
 /* skin cards: the painted card with the bubbles on it, the name underneath */
 .sk{background:none!important;padding:0}
-.sk .skc{display:block;aspect-ratio:260/254;background:url(art/ui/card.webp) center/100% 100% no-repeat;padding:13%;position:relative}
+.sk .skc{display:block;aspect-ratio:260/254;background:url(../MoBubbleShot/art/ui/card.webp) center/100% 100% no-repeat;padding:13%;position:relative}
 .sk .skc canvas{width:100%;margin:0}
-.sk.on .skc{background-image:url(art/ui/card-on.webp)}
-.sk.lock .skc{background-image:url(art/ui/card-lock.webp)}
+.sk.on .skc{background-image:url(../MoBubbleShot/art/ui/card-on.webp)}
+.sk.lock .skc{background-image:url(../MoBubbleShot/art/ui/card-lock.webp)}
 .sk b{margin-top:4px}
 .sk.on::after{right:-4%;top:-6%;width:30%}
 /* popups: the painted panel, stretched like a picture frame */
@@ -251,19 +251,19 @@ button.bigbtn{background:none;box-shadow:none;border:solid transparent;border-wi
 button.bigbtn.y{background:none;box-shadow:none;border-image-source:url(art/ui/pill-yellow.webp);color:#6b3a00;text-shadow:0 1px 0 rgba(255,255,255,.5)}
 button.bigbtn.sm{border-width:0 24px;border-image-width:0 24px;padding:12px 6px 15px}
 #winMap,#winAgain,#overHome{width:68px;height:68px;border-radius:0;box-shadow:none;background:center/contain no-repeat}
-#winMap{background-image:url(art/ui/btn-map.webp)}#winAgain{background-image:url(art/ui/btn-again.webp)}#overHome{background-image:url(art/ui/btn-home.webp)}
+#winMap{background-image:url(../MoBubbleShot/art/ui/btn-map.webp)}#winAgain{background-image:url(art/ui/btn-again.webp)}#overHome{background-image:url(art/ui/btn-home.webp)}
 #winMap>*,#winAgain>*,#overHome>*{display:none}
 .box .stars3 i{background-image:url(art/ui/star-b-empty.webp);filter:none;opacity:.85}
 .box .stars3 i.on{background-image:url(art/ui/star-b.webp);opacity:1}
 /* bubble skins */
 .skins{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
-.sk{border-radius:0;background:url(art/ui/card.webp) center/100% 100% no-repeat;padding:12% 6% 10%;box-shadow:none;position:relative;transition:transform .15s}
+.sk{border-radius:0;background:url(../MoBubbleShot/art/ui/card.webp) center/100% 100% no-repeat;padding:12% 6% 10%;box-shadow:none;position:relative;transition:transform .15s}
 .sk:active{transform:scale(.95)}
 .sk canvas{width:84%;aspect-ratio:1;display:block;margin:0 auto}
 .sk b{display:block;font:400 15px/1.1 "Lilita One",sans-serif;color:var(--ink)}
-.sk.on{background-image:url(art/ui/card-on.webp)}
-.sk.on::after{content:"";position:absolute;right:-6%;top:-8%;width:34%;aspect-ratio:1;background:url(art/ui/check.webp) center/contain no-repeat}
-.sk.lock{background-image:url(art/ui/card-lock.webp)}
+.sk.on{background-image:url(../MoBubbleShot/art/ui/card-on.webp)}
+.sk.on::after{content:"";position:absolute;right:-6%;top:-8%;width:34%;aspect-ratio:1;background:url(../MoBubbleShot/art/ui/check.webp) center/contain no-repeat}
+.sk.lock{background-image:url(../MoBubbleShot/art/ui/card-lock.webp)}
 .sk.lock canvas{opacity:0}
 .sk .lk{position:absolute;inset:0;display:grid;place-items:center;align-content:center}
 .sk .lk img{display:none}
@@ -291,7 +291,7 @@ button.bigbtn.sm{border-width:0 24px;border-image-width:0 24px;padding:12px 6px 
 .goal.done{background:#d6f7ea;color:#0e9a6f}
 .goal.done b::before{content:"✓"}
 .goal.done b span{display:none}
-#bwrap{position:relative;flex:none;background:url(art/frame.webp) 0 0/100% 100% no-repeat;filter:drop-shadow(0 10px 12px rgba(0,40,0,.35))}
+#bwrap{position:relative;flex:none;background:url(../MoBubbleShot/art/frame.webp) 0 0/100% 100% no-repeat;filter:drop-shadow(0 10px 12px rgba(0,40,0,.35))}
 #bc{position:absolute;display:block;touch-action:none}
 #moBox{position:absolute;pointer-events:none}
 .gmo{height:100%;width:auto;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));transform-origin:50% 100%}
@@ -405,6 +405,30 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
  #home .scroll{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"hero card" "age card" "foot foot";align-content:center;align-items:center;column-gap:12px}
  #home .hero{grid-area:hero}#home .modes{grid-area:card;padding:4px 8px}#home .age{grid-area:age}#home .homeFoot{grid-area:foot}
  .mode.z{width:min(40vw,62vh)}.mode.z .lbl{font-size:clamp(18px,3vw,24px);white-space:nowrap;padding-top:6px}.ctitle span{font-size:clamp(30px,5vw,44px)}.ctitle small{font-size:22px}#home .htop .hmo{height:min(30vh,130px)}}
+/* Phones in landscape: popups (prayer pause, win, lose) are taller than the screen, so the painted frame
+   lets the text spill out and pushes the button off screen. Make them wider and more compact so they fit. */
+@media (orientation:landscape) and (max-height:500px){
+.ov{padding:6px 12px}
+.ov .box{max-width:min(680px,92vw);max-height:calc(100dvh - 12px);overflow-y:auto;border-width:22px 24px 22px;border-image-width:22px 24px 22px;padding:6px 10px 6px}
+.ov.lockov .box{border-width:22px 24px 22px;border-image-width:22px 24px 22px}
+.lrib{font-size:15px;padding:4px 16px}
+#lock .lmasjid{width:auto!important;height:62px!important;margin-top:2px} /* beats the inline height:120px set by script */
+.ov .box .mo{height:56px}
+.box .arb{font-size:26px;line-height:1.2}
+.box h3{font-size:24px;margin:2px 0}
+.box p{font-size:14px;line-height:1.3;margin:2px 0}
+.lcount{margin-top:4px;font-size:14px}
+.ov .btns .bigbtn,.ov .box>.bigbtn{font-size:18px;padding:8px 4px 11px;margin-top:6px}
+.ov .box .rb{width:38px;height:38px} /* plus the painted 10px ring = 58px */
+.ov .box .fact b{font-size:14px}
+.ov .box .mo{height:48px}
+#win .box .mo{display:none} /* decorative; the win card needs the room for its buttons */
+.ov .box .stars3 i{width:34px;height:34px}
+.ov .box .stars3 i:nth-child(2){width:40px;height:40px}
+.ov .box .fact{margin-top:4px;padding:4px 10px}
+.ov .box .fact p{font-size:12.5px}
+.ov .btns{margin-top:4px}
+}
 </style>
 <script src="../voice/manifest.js"></script><script src="../mo-voice.js"></script><!-- one recorded voice (Baby Mo / Algenib) for every spoken line -->
 </head>
@@ -718,12 +742,13 @@ const ART={};['b0','b1','b2','b3','b4','b5','b-rainbow'].forEach(k=>{const i=new
 const artB=col=>{const i=ART[col===RB?'b-rainbow':'b'+col];return i&&i.ok?i:null};
 /* ---------- worlds and bubble skins ----------
    Each world of 10 levels has its own skin. The classic skin uses the owner's art; the others are drawn
-   in code until their art arrives (add the skin id to SKIN_ART and put b0..b5.webp in art/skins/<id>/). */
+   in code until their art arrives (add the skin id to SKIN_ART and put b0..b5.webp in art/skins/<id>/).
+   TEMP: until Caravan's own skin art is committed, skinB() and the .sk-* backgrounds load it from ../MoBubbleShot/art/skins/. */
 const SKINS=['classic','jewel','dino','fruit','ocean','space'];
-const SKIN_ART={jewel:1,dino:1,fruit:1,ocean:1,space:1};   // the owner's bubble art in art/skins/<id>/b0..b5.webp
+const SKIN_ART={jewel:1,dino:1,fruit:1,ocean:1,space:1};   // the owner's bubble art in art/skins/<id>/b0..b5.webp (TEMP: borrowed from Mo Bubble Shot, see above)
 const skinImg={};
 function skinB(sk,col){if(col===RB||sk==='classic')return artB(col);if(!SKIN_ART[sk])return null;
-  const k=sk+col;let i=skinImg[k];if(!i){i=new Image();i.onload=()=>{i.ok=1;sprites.clear()};i.src='art/skins/'+sk+'/b'+col+'.webp';skinImg[k]=i}return i.ok?i:null}
+  const k=sk+col;let i=skinImg[k];if(!i){i=new Image();i.onload=()=>{i.ok=1;sprites.clear()};i.src='../MoBubbleShot/art/skins/'+sk+'/b'+col+'.webp';skinImg[k]=i}return i.ok?i:null}
 let skin='classic';
 function setScene(sk){const sc=document.querySelector('.scene');SKINS.forEach(k=>sc.classList.toggle('sk-'+k,k===sk));sc.classList.toggle('sk-caravan',sk==='caravan')}
 const sprites=new Map();

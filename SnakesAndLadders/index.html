@@ -56,6 +56,8 @@ button{font-family:inherit;cursor:pointer;border:0}
 #set .mpwait{display:flex;gap:6px;flex-wrap:wrap}#set button{font:inherit;font-weight:800;border:0;border-radius:12px;padding:8px 12px;background:#efe6d2;color:#0b3a17}
 #set .mpwait .on{background:#00aa0c;color:#fff}#set #mpPrev{margin-top:10px;background:#ff6a00;color:#fff}#set .mpll{display:flex;gap:6px;margin-top:6px}#set .mpll input{width:50%}
 #mpLock .card{min-width:0;box-shadow:none}#mpLock .card p{font-weight:400}
+/* Phones in landscape: the prayer card was taller than the screen and its "I have prayed" button sat below it. */
+@media (orientation:landscape) and (max-height:500px){#mpLock{padding:8px}#mpLock .card{max-width:560px;max-height:calc(100dvh - 16px);overflow-y:auto;gap:4px;padding:12px 22px}#mpLock .card>div[style]{font-size:30px!important}#mpLock h2{margin:2px 0}#mpLock p{margin:2px 0}#mpLock button{margin-top:4px}}
 .top button{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);font-size:18px;font-weight:700;box-shadow:0 3px 8px rgba(0,0,0,.25)}
 </style>
 <a class="mh" href="../" aria-label="Mo Games">‹ Mo Games</a>

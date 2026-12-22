@@ -1,8 +1,8 @@
 /* Mo Games info pages (privacy/, support/): the home page's look, bright and kid friendly.
    Fonts are files in this repo (no outside fonts). Brand colours: green #00aa0c, orange #ff6a00, yellow #ffff01, white #fff8ee. */
-@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(NurConnect/v1/fonts/fredoka-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url(NurConnect/v1/fonts/fredoka-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(NurConnect/v1/fonts/fredoka-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(NurConnect/fonts/fredoka-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url(NurConnect/fonts/fredoka-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(NurConnect/fonts/fredoka-latin-500-normal.woff2) format("woff2")}
 :root{--moG:#00aa0c;--moO:#ff6a00;--moY:#ffff01;--moW:#fff8ee;--ink:#3a2410;--soft:#7a5a38;--card:#fff;--line:#f3e3cc}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
