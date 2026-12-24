@@ -75,7 +75,7 @@ Create WebSchemeHandler.swift: a WKURLSchemeHandler for the scheme "mogames" wit
 5. THE WEB VIEW (GameWebView.swift, a UIViewRepresentable, plus ContentView that shows it edge to edge)
 - WKWebViewConfiguration: setURLSchemeHandler(WebSchemeHandler(), forURLScheme: "mogames");
   allowsInlineMediaPlayback = true; mediaTypesRequiringUserActionForPlayback = []; websiteDataStore = .default()
-  (so localStorage progress persists); preferences.isElementFullscreenEnabled = true;
+  (so localStorage progress persists); preferences.isElementFullscreenEnabled = false (the app is already full screen);
   call MoStore.install(on: configuration) BEFORE creating the WKWebView.
 - Add a WKUserScript at document start, all frames, that:
   (a) sets window.MoGamesApp = { platform: "ios", version: "<CFBundleShortVersionString>" };

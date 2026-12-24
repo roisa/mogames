@@ -18,7 +18,8 @@ struct GameWebView: UIViewRepresentable {
         configuration.allowsInlineMediaPlayback = true
         configuration.mediaTypesRequiringUserActionForPlayback = []
         configuration.websiteDataStore = .default() // keeps localStorage (game progress) between launches
-        configuration.preferences.isElementFullscreenEnabled = true
+        // The app is already full screen. Web full screen on iPad adds a system X button and a "typing while in full screen" warning.
+        configuration.preferences.isElementFullscreenEnabled = false
 
         let contentController = configuration.userContentController
         contentController.addUserScript(WKUserScript(

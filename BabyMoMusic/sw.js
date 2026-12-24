@@ -1,5 +1,5 @@
 // Baby Mo Music: offline support. Bump VERSION when files change.
-const VERSION='bmm-v11';
+const VERSION='bmm-v12';
 const ASSETS=[
   './','index.html','game.js','game.js?v=11','manifest.webmanifest','art/a-1.webp','art/a-2.webp','art/a-3.webp','art/a-4.webp','art/a-5.webp','art/a-6.webp',
   'art/a-7.webp','art/a-8.webp','art/b-1.webp','art/b-2.webp','art/b-3.webp','art/b-4.webp','art/b-5.webp','art/b-6.webp','art/b-7.webp','art/b-8.webp','art/b-close.webp',

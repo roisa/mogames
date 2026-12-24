@@ -375,7 +375,7 @@ function drawNext() {
   g.translate(36, 39); paintFruit(g, nextT, 17.5);
 }
 function drawLadder() {
-  const lw = W * scale, c = $('ladder');
+  const lw = (innerWidth > innerHeight && innerHeight <= 500) ? Math.min(W * scale, 250) : W * scale, c = $('ladder');
   c.width = lw * dpr; c.height = 38 * dpr; c.style.width = lw + 'px'; c.style.height = '38px';
   const g = c.getContext('2d'); g.scale(dpr, dpr);
   const stp = lw / T.length, r = Math.min(11, stp * .36);
@@ -383,8 +383,10 @@ function drawLadder() {
 }
 function resize() {
   dpr = Math.min(window.devicePixelRatio || 1, 3);
-  const availW = Math.min($('app').clientWidth, 480) - 22;
-  const availH = window.innerHeight - (stage.getBoundingClientRect().top + 64);
+  // phones on their side: the jar sits beside the score and tools (see the landscape style), so it can use the full height
+  const side = innerWidth > innerHeight && innerHeight <= 500;
+  const availW = side ? innerWidth - 300 : Math.min($('app').clientWidth, 480) - 22;
+  const availH = side ? innerHeight - 24 : window.innerHeight - (stage.getBoundingClientRect().top + 64);
   scale = Math.max(.4, Math.min(availW / W, availH / H));
   cv.style.width = W * scale + 'px'; cv.style.height = H * scale + 'px';
   cv.width = Math.round(W * scale * dpr); cv.height = Math.round(H * scale * dpr);
@@ -729,6 +731,9 @@ reset(); resize(); drawNext(); requestAnimationFrame(frame);
 window.__fm = {drop, startLevel, startClassic, menu, setX: x => { holdX = x; }, get balls() { return balls; }, get score() { return score; }, get state() { return {mode, lvl, movesLeft, goals: goals.map(g => g.left), ended, counts}; }};
 })();
 </script>
+<style>/* Phones on their side: score and tools on the left, the jar on the right using the full height */
+@media (orientation:landscape) and (max-height:500px){#app{max-width:none;display:grid;grid-template-columns:minmax(0,250px) auto;grid-template-rows:auto auto 1fr;column-gap:16px;row-gap:8px;justify-content:center;align-content:center;align-items:start}#app>.hud{grid-column:1;grid-row:1}#app>.tools{grid-column:1;grid-row:2;flex-wrap:wrap}#app>.ladder{grid-column:1;grid-row:3;align-self:start;max-width:250px;overflow:hidden}#app>.stage{grid-column:2;grid-row:1/4}}
+</style>
 <script src="../mo-time.js?v=1" defer></script>
 <script src="../mo-full.js?v=1" defer></script>
 <script src="../mo-nav.js?v=1" defer></script>

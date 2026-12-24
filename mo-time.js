@@ -72,20 +72,26 @@ var CSS='.mot,.mot *{box-sizing:border-box}'+
 '.mot-quiz b{display:block;margin:2px 0 10px;font-size:25px;font-weight:800}'+
 '.mot-quiz .msg{min-height:1.3em;margin:8px 0 0;font-size:14.5px;font-weight:800;color:#c23a00}'+
 '.mot-row{display:flex;gap:10px;justify-content:center;align-items:stretch}'+
-'.mot-quiz input{width:118px;min-width:0;padding:8px;border-radius:18px;border:3px solid #c9b79e;background:#fff8ee;font:inherit;font-size:27px;font-weight:800;text-align:center;color:#2e1c0a;-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}'+
-'.mot-quiz input:focus{outline:0;border-color:#00aa0c;background:#fff}'+
-'.mot-quiz input[disabled]{opacity:.45}'+
-'.mot-quiz .mot-btn.g{min-width:86px;font-size:19px}'+
-'.kb>.mot-card{margin-top:max(8px,env(safe-area-inset-top,0px))}.kb>.mot-card svg.big,.kb>.mot-card>p{display:none}'+
-'.mot-btn{appearance:none;-webkit-appearance:none;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:17px;padding:12px 18px;border-radius:999px;background:#ff6a00;color:#fff;box-shadow:0 4px 0 #b94a00;min-height:50px}'+
-'.mot-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #b94a00}'+
-'.mot-btn.q{margin-top:12px;background:#fff;color:#3d2a12;box-shadow:0 0 0 2px rgba(90,55,15,.25);font-size:15.5px;min-height:44px;padding:9px 18px}'+
-'.mot-btn.g{background:#00aa0c;box-shadow:0 4px 0 #00700a}'+
+'.mot-ans{width:150px;margin:0 auto 10px;padding:4px 10px;border-radius:18px;border:3px solid #00aa0c;background:#fff8ee;font-size:30px;font-weight:800;line-height:1.3;color:#2e1c0a;letter-spacing:.06em}'+
+'.mot-ans.e{color:#c9b79e;border-color:#e2d4bf}'+
+'.mot-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:270px;margin:0 auto}'+
+'.mot-pad.off{opacity:.45;pointer-events:none}'+
+'.mot-key{appearance:none;-webkit-appearance:none;border:0;cursor:pointer;font:inherit;font-size:24px;font-weight:800;color:#5a3300;min-height:52px;border-radius:18px;background:linear-gradient(#fffdf8,#ffe9c7);box-shadow:inset 0 -2px 0 rgba(255,255,255,.7),0 4px 0 #e0b77c;touch-action:manipulation}'+
+'.mot-key:focus{outline:0}.mot-key:focus-visible{outline:3px solid #ff6a00;outline-offset:2px}.mot-pad{width:100%}'+
+'.mot-key:active{transform:translateY(3px);box-shadow:0 1px 0 #e0b77c}'+
+'.mot-key svg{width:28px;height:28px;vertical-align:middle}'+
+'.mot-key.del{color:#c23a00}'+
+'.mot-key.ok{font-size:19px;color:#fff;background:linear-gradient(#45dc50,#00aa0c 62%,#009c0b);box-shadow:inset 0 3px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.1),0 5px 0 #00700a,0 9px 14px rgba(0,70,0,.22);text-shadow:0 2px 0 rgba(0,70,0,.3)}'+
+'.mot-key.ok:active{box-shadow:inset 0 3px 0 rgba(255,255,255,.45),0 2px 0 #00700a}'+
+'.mot-btn{appearance:none;-webkit-appearance:none;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:17px;padding:12px 22px;border-radius:999px;color:#fff;background:linear-gradient(#ffaa45,#ff6a00 62%,#f45f00);box-shadow:inset 0 3px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.1),0 5px 0 #b84a00,0 9px 14px rgba(120,50,0,.22);text-shadow:0 2px 0 rgba(120,40,0,.3);min-height:52px}'+
+'.mot-btn:active{transform:translateY(3px);box-shadow:inset 0 3px 0 rgba(255,255,255,.45),0 2px 0 #b84a00}'+
+'.mot-btn.q{margin-top:14px;background:linear-gradient(#fff,#fff1dc);color:#6b3d00;box-shadow:inset 0 -2px 0 rgba(224,183,124,.35),0 4px 0 #e0b77c,0 8px 12px rgba(120,60,0,.15);text-shadow:none;font-size:15.5px;min-height:44px;padding:9px 22px}.mot-btn.q:active{box-shadow:0 1px 0 #e0b77c}'+
+'.mot-btn.g{background:linear-gradient(#45dc50,#00aa0c 62%,#009c0b);box-shadow:inset 0 3px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.1),0 5px 0 #00700a,0 9px 14px rgba(0,70,0,.22);text-shadow:0 2px 0 rgba(0,70,0,.3)}.mot-btn.g:active{box-shadow:inset 0 3px 0 rgba(255,255,255,.45),0 2px 0 #00700a}'+
 '.mot-btn[disabled]{opacity:.45;pointer-events:none}'+
 '.mot-col{display:flex;flex-direction:column;gap:10px}'+
 '.mot-card.bad{animation:motShake .35s}'+
 '@keyframes motShake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}'+
-'@media (max-height:520px){.mot-card{width:min(100%,560px);padding:12px 16px 12px}.mot-card svg.big{display:none}.mot-card h2{font-size:21px;margin-bottom:2px}.mot-card p{font-size:14.5px;margin-bottom:8px}.mot-quiz b{font-size:21px;margin-bottom:6px}.mot-quiz{padding:8px 10px 10px}.mot-col{flex-direction:row}.mot-col .mot-btn{flex:1;padding:10px 6px;font-size:15.5px}}';
+'@media (max-height:520px){.mot-card{width:min(100%,560px);padding:12px 16px 12px}.mot-card svg.big{display:none}.mot-card h2{font-size:21px;margin-bottom:2px}.mot-card p{font-size:14.5px;margin-bottom:8px}.mot-quiz b{font-size:21px;margin-bottom:6px}.mot-quiz{padding:8px 10px 10px}.mot-col{flex-direction:row}.mot-col .mot-btn{flex:1;padding:10px 6px;font-size:15.5px}.mot-quiz{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-items:center}.mot-quiz>small,.mot-quiz>b,.mot-quiz>.mot-ans,.mot-quiz>.msg{grid-column:1}.mot-quiz>.mot-pad{grid-column:2;grid-row:1/5;gap:6px}.mot-key{min-height:40px;font-size:20px;border-radius:14px}.mot-ans{margin-bottom:0;font-size:26px}}';
 var cssDone=false;
 function css(){if(cssDone)return;cssDone=true;var e=document.createElement('style');e.textContent=CSS;(document.head||document.documentElement).appendChild(e)}
 var CLOCK='<circle cx="32" cy="34" r="24" fill="#fff" stroke="#ff6a00" stroke-width="6"/><path d="M32 20v15l9 6" fill="none" stroke="#00aa0c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 13l8-7M53 13l-8-7" stroke="#ff6a00" stroke-width="6" stroke-linecap="round"/>';
@@ -110,26 +116,30 @@ function toast(min){css();if(toastEl)toastEl.remove();
   requestAnimationFrame(function(){requestAnimationFrame(function(){if(toastEl)toastEl.classList.add('on')})});
   chime();clearTimeout(toastT);toastT=setTimeout(function(){if(!toastEl)return;toastEl.classList.remove('on');var e=toastEl;setTimeout(function(){e.remove();if(toastEl===e)toastEl=null},600)},7000)}
 
-/* ---------- the parent question: one multiplication sum (NQ in a row), answered by typing ----------
-   There is nothing to tap, so a child cannot guess. A wrong answer starts again from the first
-   question with new sums after a short wait. */
-function quiz(card,done){var box=el('div','mot-quiz'),n=0,busy=false,lastQ='',c=0;
-  var cnt=el('small'),q=el('b'),row=el('div','mot-row'),msg=el('div','msg');
-  var inp=el('input');inp.type='text';inp.inputMode='numeric';inp.pattern='[0-9]*';inp.autocomplete='off';inp.maxLength=3;inp.enterKeyHint='done';
-  var ok=el('button','mot-btn g',t('ok'));ok.type='button';
-  row.appendChild(inp);row.appendChild(ok);box.appendChild(cnt);box.appendChild(q);box.appendChild(row);box.appendChild(msg);
+/* ---------- the parent question: one multiplication sum (NQ in a row), answered on a number pad ----------
+   The answer has two or three digits, so tapping at random does not get through. A wrong answer starts
+   again from the first question with new sums after a short wait. The pad is part of the card: no system
+   keyboard is needed (in the iOS app the keyboard only opens on a direct tap), so the card stays centred.
+   A computer keyboard still works. */
+function quiz(card,done){var box=el('div','mot-quiz'),n=0,busy=false,lastQ='',c=0,val='';
+  var cnt=el('small'),q=el('b'),scr=el('div','mot-ans'),msg=el('div','msg'),pad=el('div','mot-pad');
+  scr.setAttribute('role','status');scr.setAttribute('aria-live','polite');
+  box.appendChild(cnt);box.appendChild(q);box.appendChild(scr);box.appendChild(pad);box.appendChild(msg);
+  function show(){scr.textContent=val||'?';scr.classList.toggle('e',!val)}
+  function key(k){if(busy)return;if(k==='del')val=val.slice(0,-1);else if(k==='ok'){check();return}else if(val.length<3)val+=k;show()}
+  ['1','2','3','4','5','6','7','8','9','del','0','ok'].forEach(function(k){
+    var b=el('button','mot-key'+(k==='ok'?' ok':k==='del'?' del':''),k==='del'?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6-7z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>':k==='ok'?t('ok'):k);
+    b.type='button';if(k==='del')b.setAttribute('aria-label','Delete');b.addEventListener('click',function(){key(k)});pad.appendChild(b)});
   /* a two-digit number times a one-digit number, such as 15 x 6 */
   function ask(){var a,b;do{a=12+Math.floor(Math.random()*8);b=3+Math.floor(Math.random()*7)}while(a+'x'+b===lastQ);lastQ=a+'x'+b;c=a*b;
-    cnt.textContent=NQ>1?t('qN').replace('{i}',n+1).replace('{n}',NQ):t('gL');q.textContent=t('gQ').replace('{a}',a).replace('{b}',b);
-    inp.value='';inp.setAttribute('aria-label',q.textContent)}
-  function check(){if(busy)return;var v=inp.value.replace(/\D/g,'');if(!v){inp.focus();return}
-    if(parseInt(v,10)===c){n++;msg.textContent='';if(n>=NQ){inp.blur();done()}else{ask();inp.focus()}}
-    else{busy=true;n=0;msg.textContent=t('bad');card.classList.remove('bad');void card.offsetWidth;card.classList.add('bad');inp.disabled=ok.disabled=true;
-      setTimeout(function(){busy=false;msg.textContent='';inp.disabled=ok.disabled=false;ask();inp.focus()},4000)}}
-  ok.onclick=check;inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();check()}});
-  inp.addEventListener('input',function(){var v=inp.value.replace(/\D/g,'');if(v!==inp.value)inp.value=v});
-  /* once the keyboard is up, the card moves to the top and drops its picture so the sum stays in view */
-  inp.addEventListener('focus',function(){var w=card.parentNode;if(w)w.classList.add('kb');setTimeout(function(){try{box.scrollIntoView({block:'nearest'})}catch(e){}},350)});
+    cnt.textContent=NQ>1?t('qN').replace('{i}',n+1).replace('{n}',NQ):t('gL');q.textContent=t('gQ').replace('{a}',a).replace('{b}',b);val='';show()}
+  function check(){if(busy||!val)return;
+    if(parseInt(val,10)===c){n++;msg.textContent='';if(n>=NQ){document.removeEventListener('keydown',kb,true);done()}else ask()}
+    else{busy=true;n=0;msg.textContent=t('bad');card.classList.remove('bad');void card.offsetWidth;card.classList.add('bad');pad.classList.add('off');
+      setTimeout(function(){busy=false;msg.textContent='';pad.classList.remove('off');ask()},4000)}}
+  function kb(e){if(!box.isConnected){document.removeEventListener('keydown',kb,true);return}
+    if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('del');else if(e.key==='Enter')key('ok');else return;e.preventDefault()}
+  document.addEventListener('keydown',kb,true);
   ask();return box}
 /* a pop-up version, for changing the setting on the home page */
 function gate(done,title,text){css();var p=el('div','mot mot-gate');shield(p);

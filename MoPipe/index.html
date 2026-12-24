@@ -20,7 +20,10 @@
 :root{--moG:#00aa0c;--moO:#ff6a00;--moY:#ffff01;--moW:#fff8ee;--ink:#0b3a17}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%;background:var(--moG);font-family:'Baloo 2',system-ui,sans-serif;color:var(--ink)}
-body{background:repeating-linear-gradient(90deg,#00aa0c 0 60px,#00a00b 60px 120px)}
+body{background:none}
+/* the garden picture stays behind the page while it scrolls (a fixed layer: iOS ignores fixed backgrounds) */body::before{content:"";position:fixed;inset:0;z-index:-1;background:#00aa0c url(../home/bg-garden-p.webp) center/cover no-repeat}
+@media (orientation:landscape){body::before{background-image:url(../home/bg-garden.webp)}}
+/* white text sits on the picture: keep it readable */.sub,.bis{text-shadow:0 2px 0 #066b0c,0 0 10px rgba(0,60,0,.6)}.chip{background:rgba(0,60,10,.45)}
 main{max-width:440px;margin:0 auto;padding:18px 16px 40px}
 .top{display:flex;align-items:center;justify-content:space-between}
 .top a{color:var(--moW);font-weight:800;text-decoration:none;background:rgba(0,0,0,.18);border-radius:99px;padding:6px 14px}

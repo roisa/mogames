@@ -1452,6 +1452,9 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 window.__mbs={get G(){return G},trace,cellXY,shooter,get U(){return U},get C(){return C},get ROWS(){return ROWS},genLevel,group,floating,
   aimAt(a){G.aim=clampA(a);G.tr=trace(G.aim)},shoot,pushRow,lowestRow};
 </script>
+<style>/* Phones on their side: the logo row was so tall that the game cards started below the screen. Smaller logo and cards, so they show without scrolling. */
+@media (orientation:landscape) and (max-height:500px){#home .hero{padding-top:0!important;margin-top:-6px}#home .mo,#home .hmo{height:58px!important}#home h1.logo img,#home img.logo{height:64px!important;max-height:64px!important;width:auto!important}#home h1.fun,#home .htop h1{font-size:28px!important}#home .tag{display:none}#home .pchip{margin:2px auto!important}.modes{padding-top:4px!important}.mode{width:min(23vw,175px)!important}}
+</style>
 <script src="../mo-time.js?v=1" defer></script>
 <script src="../mo-full.js?v=1" defer></script>
 <script src="../mo-nav.js?v=1" defer></script>

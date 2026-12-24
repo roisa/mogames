@@ -29,7 +29,8 @@
   const Worlds = {
     render() {
       const total = MF.WORLDS.reduce((a, w) => a + MF.Save.totalStars(w.id), 0);
-      $('#wlist').innerHTML = MF.WORLDS.map((w, i) => {
+      // the app lists only factories that are ready (App Review: no coming-soon content); the website shows them all
+      $('#wlist').innerHTML = MF.WORLDS.filter(w => w.ready || !window.MoGamesApp).map((w, i) => {
         const sv = MF.Save.world(w.id), done = Object.keys(sv.stars).length, stars = MF.Save.totalStars(w.id);
         const open = w.ready && total >= w.need;
         const status = !w.ready ? `<span class="wsoon">${t('soon')}</span>` : !open ? `<span class="wsoon">${t('needStars', { n: w.need })}</span>`

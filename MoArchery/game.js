@@ -1510,7 +1510,7 @@ $('#mkTabs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');i
 $('#goVil').onclick=e=>pickMode(e.currentTarget,()=>{renderStickers();ov('stkOv',true)});
 
 /* ---------- add to home screen + full screen ---------- */
-const isApp=()=>matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isApp=()=>!!window.MoGamesApp||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 let instEv=null;
 function showInst(){const b=$('#goInst');if(b)b.hidden=isApp()}

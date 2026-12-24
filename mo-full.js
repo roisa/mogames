@@ -1,14 +1,14 @@
 /* Mo Games: every game, and every sub game inside a game, plays full screen on phones and tablets.
    A browser only lets a page go full screen in answer to a touch, and it leaves full screen whenever
    a new page loads, so this asks again on the first touch of each page and after the player has
-   dropped out of full screen. Nothing happens on a computer with a mouse, in an installed app (it
-   already has no browser bars), or in a browser without full screen for pages (Safari on iPhone). */
+   dropped out of full screen. Nothing happens on a computer with a mouse, in the Mo Games app or an installed app (they
+   already have no browser bars; in the iOS app, web full screen adds a system X button and a typing warning), or in a browser without full screen for pages (Safari on iPhone). */
 (function(){
 'use strict';
 if(window.MoFull)return;window.MoFull=true;
 var d=document,el=d.documentElement;
 function isFull(){return !!(d.fullscreenElement||d.webkitFullscreenElement)}
-function isApp(){try{return navigator.standalone===true||matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches}catch(e){return false}}
+function isApp(){try{return !!window.MoGamesApp||navigator.standalone===true||matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches}catch(e){return false}}
 function isTouch(){try{return matchMedia('(pointer:coarse)').matches}catch(e){return false}}
 function go(e){
   if(isFull()||isApp()||!isTouch())return;

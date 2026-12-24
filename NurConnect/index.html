@@ -1421,7 +1421,7 @@ function renderWorlds(){const g=$('#worlds');
     return open?`<button class="wb${i===worldIdx?' cur':''}" data-i="${i}" style="--i:${i}"><img src="assets/badges/${w.id}.webp" alt="">${done>=lpw()?'<span class="lv cup">🏆</span>':`<span class="lv">${moPaidW(i)?'🔒':cur}</span>`}<b>${w.name[S.lang]}</b>
       <span class="wprog"><i style="width:${done/lpw()*100}%"></i></span><small class="wnum">${done}/${lpw()}</small></button>`
      :`<button class="wb soon" data-lock="${i}" style="--i:${i}"><img src="assets/badges/${w.id}.webp" alt=""><b>${w.name[S.lang]}</b><small class="soontag">${t('lockedS')}</small></button>`}).join('')+
-    SOON.map((w,k)=>`<button class="wb soon" data-soon="1" style="--i:${WORLDS.length+k}"><img src="assets/badges/${w.id}.webp" alt=""><b>${w.name[S.lang]}</b><small class="soontag">${t('locked')}</small></button>`).join('');
+    /* the app shows only worlds that can be played (App Review: no coming-soon content) */(window.MoGamesApp?[]:SOON).map((w,k)=>`<button class="wb soon" data-soon="1" style="--i:${WORLDS.length+k}"><img src="assets/badges/${w.id}.webp" alt=""><b>${w.name[S.lang]}</b><small class="soontag">${t('locked')}</small></button>`).join('');
   $('#tChoose').textContent=t('choose');
   const o=owned(),tot=WORLDS.reduce((s,w)=>s+ICONSETS[w.set].length,0);
   $('#tDaily').textContent=t('daily');$('#tDailyS').textContent=dailyDone()?t('dailyDoneS'):t('dailyS');$('#bDaily').classList.toggle('done',dailyDone());
