@@ -159,14 +159,21 @@ function dir(){let x=0,y=0;const k=inp.keys;if(k.ArrowLeft||k.a)x--;if(k.ArrowRi
 cv.addEventListener('pointerdown',e=>{e.preventDefault();if(!G||!run)return;if(G.pointer){G.pointer('down',e.clientX,e.clientY);return}
  if(inp.on)return;inp.on=true;inp.id=e.pointerId;inp.ox=inp.px=e.clientX;inp.oy=inp.py=e.clientY});
 cv.addEventListener('pointermove',e=>{if(!G||!run)return;if(G.pointer){G.pointer('move',e.clientX,e.clientY);return}
- if(inp.on&&e.pointerId===inp.id){inp.px=e.clientX;inp.py=e.clientY;const dx=inp.px-inp.ox,dy=inp.py-inp.oy,m=Math.hypot(dx,dy);if(m>60){inp.ox=inp.px-dx/m*60;inp.oy=inp.py-dy/m*60}}});
+ if(inp.on&&e.pointerId===inp.id){inp.px=e.clientX;inp.py=e.clientY;if(Math.hypot(inp.px-inp.ox,inp.py-inp.oy)>20)steered=true;const dx=inp.px-inp.ox,dy=inp.py-inp.oy,m=Math.hypot(dx,dy);if(m>60){inp.ox=inp.px-dx/m*60;inp.oy=inp.py-dy/m*60}}});
 function pup(e){if(G&&run&&G.pointer){G.pointer('up',e.clientX,e.clientY);return}if(e.pointerId===inp.id)inp.on=false}
 cv.addEventListener('pointerup',pup);cv.addEventListener('pointercancel',pup);
-addEventListener('keydown',e=>{inp.keys[e.key]=true});addEventListener('keyup',e=>{inp.keys[e.key]=false});
+addEventListener('keydown',e=>{inp.keys[e.key]=true;if(/^Arrow|^[wasd]$/.test(e.key))steered=true});addEventListener('keyup',e=>{inp.keys[e.key]=false});
 addEventListener('contextmenu',e=>e.preventDefault());
+/* touch screens: until the first drag, a pulsing stick in the corner shows where and how to steer */
+const TOUCH=navigator.maxTouchPoints>0||'ontouchstart' in window;let steered=false,hintTxt=null;
+function ghost(){if(steered||!TOUCH)return;if(hintTxt===null){let id=false;try{id=localStorage.getItem('moLang')==='id'}catch(e){}hintTxt=id?'Geser untuk bergerak':'Drag to move'}
+ screen();const x=Math.min(130,cw*.22),y=ch-Math.min(140,ch*.24),p=(Math.sin(T*3)+1)/2,a=T*1.8;
+ ctx.globalAlpha=.6+.35*p;ctx.fillStyle='rgba(255,255,255,.16)';ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,56,0,TAU);ctx.fill();ctx.stroke();
+ circ(x+Math.cos(a)*24,y+Math.sin(a)*24,24,'#fff');ctx.globalAlpha=1;
+ ctx.font='700 17px Fredoka,ui-rounded,sans-serif';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=4;ctx.fillText(hintTxt,x,y-72);ctx.shadowBlur=0}
 function drawJoy(){screen();const vg=ctx.createRadialGradient(cw/2,ch/2,Math.min(cw,ch)*.45,cw/2,ch/2,Math.max(cw,ch)*.72);vg.addColorStop(0,'rgba(0,10,30,0)');vg.addColorStop(1,'rgba(0,10,30,.32)');ctx.fillStyle=vg;ctx.fillRect(0,0,cw,ch);
  if(cd>0||goT>0){const n=cd>0?Math.ceil(cd):'GO!',f=cd>0?cd%1:goT/.6;ctx.globalAlpha=Math.min(1,f*3);label(''+n,cw/2,ch/2+40,(cd>0?110:90)*(1.35-f*.35),cd>0?'#fff':'#ffe14d');ctx.globalAlpha=1}
- confDraw();if(!inp.on||G.pointer||cd>0)return;screen();ctx.fillStyle='rgba(255,255,255,.18)';ctx.strokeStyle='rgba(255,255,255,.6)';ctx.lineWidth=3;
+ confDraw();if(!inp.on&&!G.pointer&&cd<=0)ghost();if(!inp.on||G.pointer||cd>0)return;screen();ctx.fillStyle='rgba(255,255,255,.18)';ctx.strokeStyle='rgba(255,255,255,.6)';ctx.lineWidth=3;
  ctx.beginPath();ctx.arc(inp.ox,inp.oy,56,0,TAU);ctx.fill();ctx.stroke();const dx=inp.px-inp.ox,dy=inp.py-inp.oy,m=Math.hypot(dx,dy)||1,k=Math.min(56,m);circ(inp.ox+dx/m*k,inp.oy+dy/m*k,24,'#fff')}
 /* tiny sounds */
 /* ---------- sound effects: all made in code (tones + filtered noise), no audio files ---------- */

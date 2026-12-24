@@ -395,17 +395,20 @@ function drawLB(live){let h='';const esc=t=>t.replace(/[<&]/g,'');
 
 /* ---------- input ---------- */
 const inp={joy:null,boostId:null,mouse:false,mx:0,my:0,keys:{}};
+/* iPad and iPhone send a pretend mouse move after a tap (for example on the Play button): on a touch screen only a real mouse click turns on mouse steering */
+const TOUCH=navigator.maxTouchPoints>0||'ontouchstart' in window;
 function steerPlayer(s){
  if(inp.joy&&inp.joy.mag>10)s.ta=inp.joy.ang;
  else if(inp.mouse)s.ta=Math.atan2(inp.my-innerHeight/2,inp.mx-innerWidth/2);
  if(inp.keys.ArrowLeft||inp.keys.a)s.ta=s.a-1;if(inp.keys.ArrowRight||inp.keys.d)s.ta=s.a+1;
  s.boost=inp.boostId!==null||!!inp.keys[' ']||!!inp.keys.ArrowUp||!!inp.keys.w||inp.mdown}
 cv.addEventListener('pointerdown',e=>{e.preventDefault();audio();
+ if(e.pointerType!=='mouse')inp.mouse=false;
  if(e.pointerType==='mouse'){inp.mouse=true;inp.mx=e.clientX;inp.my=e.clientY;inp.mdown=true;return}
  if(e.clientX<innerWidth*.5&&!inp.joy)inp.joy={id:e.pointerId,ox:e.clientX,oy:e.clientY,x:e.clientX,y:e.clientY,mag:0,ang:0};
  else if(inp.boostId===null)inp.boostId=e.pointerId});
 cv.addEventListener('pointermove',e=>{
- if(e.pointerType==='mouse'){inp.mouse=true;inp.mx=e.clientX;inp.my=e.clientY;return}
+ if(e.pointerType==='mouse'){if(TOUCH&&!inp.mouse)return;inp.mouse=true;inp.mx=e.clientX;inp.my=e.clientY;return}
  const j=inp.joy;if(j&&j.id===e.pointerId){j.x=e.clientX;j.y=e.clientY;let dx=j.x-j.ox,dy=j.y-j.oy;j.mag=Math.hypot(dx,dy);j.ang=Math.atan2(dy,dx);
   if(j.mag>60){j.ox=j.x-dx/j.mag*60;j.oy=j.y-dy/j.mag*60}}});       // the base follows the thumb
 function up(e){if(e.pointerType==='mouse'){inp.mdown=false;return}if(inp.joy&&inp.joy.id===e.pointerId)inp.joy=null;if(inp.boostId===e.pointerId)inp.boostId=null}
