@@ -183,18 +183,21 @@ function draw(){const {w,h,sx,cols,T,cell:c,gx,gy}=L;
   const slot=art('slot');
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const px=gx+x*c,py=gy+y*c;
     if(slot){g.globalAlpha=(x+y)%2?.75:1;g.drawImage(slot,px+1,py+1,c-2,c-2);g.globalAlpha=1}else{g.fillStyle='rgba(255,255,255,'+((x+y)%2?.07:.11)+')';rr(px+2,py+2,c-4,c-4,8);g.fill()}}
-  // leaks: a lively spray, drawn behind the pipes and kept inside the board
+  // leaks: a lively spray; inside the board it is drawn behind the pipes (edge leaks are drawn last, on top)
   flood+=((leaks.length&&!ended?Math.min(c*.3,5+leaks.length*3.5):0)-flood)*.04;
   g.save();g.beginPath();g.rect(gx,gy,w*c,h*c);g.clip();
   if(flood>1)for(const [al,sp,of] of [[.2,2.2,0],[.28,-1.6,3]]){g.fillStyle='rgba(89,212,255,'+al+')';g.beginPath();g.moveTo(gx,gy+h*c);
     for(let x=0;x<=w*c;x+=8)g.lineTo(gx+x,gy+h*c-flood+of+Math.sin(x*.07+now*sp)*3);g.lineTo(gx+w*c,gy+h*c);g.fill()}
-  leaks.forEach((l,j)=>{const d=l[2],ux=DX[d],uy=DY[d],lx=gx+l[0]*c+c/2+ux*c*.5,ly=gy+l[1]*c+c/2+uy*c*.5,A=Math.atan2(uy,ux),N2=32,pu=.84+.16*Math.sin(now*22+j*2);
-    g.save();g.translate(lx-ux*c*.08,ly-uy*c*.08);g.rotate(A);const gr=g.createLinearGradient(0,0,c*.64,0);
+  const edge=l=>{const nx=l[0]+DX[l[2]],ny=l[1]+DY[l[2]];return l[1]>=0&&(nx<0||nx>=w||ny<0||ny>=h)};
+  /* k: spray length; edge leaks use a short spray whose drops fall down the border, so it stays on screen */
+  const spray=(l,j,k=1)=>{const d=l[2],ux=DX[d],uy=DY[d],lx=gx+l[0]*c+c/2+ux*c*.5,ly=gy+l[1]*c+c/2+uy*c*.5,A=k<1&&ux?Math.PI/2+ux*.35:Math.atan2(uy,ux),N2=32,pu=.84+.16*Math.sin(now*22+j*2);
+    g.save();g.translate(lx-ux*c*.08,ly-uy*c*.08);g.rotate(A);const gr=g.createLinearGradient(0,0,c*.64*k,0);
     if(gr&&gr.addColorStop){gr.addColorStop(0,'rgba(225,248,255,.95)');gr.addColorStop(.45,'rgba(89,212,255,.78)');gr.addColorStop(1,'rgba(89,212,255,0)');g.fillStyle=gr}else g.fillStyle='rgba(89,212,255,.6)';
-    g.beginPath();g.moveTo(0,-c*.16);g.quadraticCurveTo(c*.4*pu,-c*.31*pu,c*.64*pu,0);g.quadraticCurveTo(c*.4*pu,c*.31*pu,0,c*.16);g.fill();g.restore();
-    for(let i=0;i<N2;i++){const h1=(Math.sin(i*12.9898+j*4.1)*43758.5453)%1,h2=Math.abs((Math.sin(i*78.233+j*1.7)*12543.1)%1),ph=(now*(1.15+h2*.65)+i/N2)%1,a=A+h1*.75,v=c*(.85+h2*1.25);
-      g.fillStyle='rgba('+(i%4?'89,212,255,':'225,248,255,')+(1-ph*ph).toFixed(2)+')';g.beginPath();g.arc(lx+Math.cos(a)*v*ph,ly+Math.sin(a)*v*ph+c*1.3*ph*ph,Math.max(1.4,c*(.09-.045*ph)*(.7+h2*.65)),0,7);g.fill()}
-    g.fillStyle='rgba(255,255,255,.85)';g.beginPath();g.arc(lx,ly,c*.09*pu,0,7);g.fill()});
+    g.beginPath();g.moveTo(0,-c*.16);g.quadraticCurveTo(c*.4*pu*k,-c*.31*pu,c*.64*pu*k,0);g.quadraticCurveTo(c*.4*pu*k,c*.31*pu,0,c*.16);g.fill();g.restore();
+    for(let i=0;i<N2;i++){const h1=(Math.sin(i*12.9898+j*4.1)*43758.5453)%1,h2=Math.abs((Math.sin(i*78.233+j*1.7)*12543.1)%1),ph=(now*(1.15+h2*.65)+i/N2)%1,a=A+h1*.75,v=c*(.85+h2*1.25)*k;
+      g.fillStyle='rgba('+(i%4?'89,212,255,':'225,248,255,')+(1-ph*ph).toFixed(2)+')';g.beginPath();g.arc(lx+Math.cos(a)*v*ph,ly+Math.sin(a)*v*ph+c*1.3*ph*ph*(k<1?1.6:1),Math.max(1.4,c*(.09-.045*ph)*(.7+h2*.65)),0,7);g.fill()}
+    g.fillStyle='rgba(255,255,255,.85)';g.beginPath();g.arc(lx,ly,c*.09*pu,0,7);g.fill()};
+  leaks.forEach((l,j)=>{if(!edge(l))spray(l,j)});
   g.restore();
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const k=y*w+x,t=T[k],px=gx+x*c,py=gy+y*c;
     if(!t)continue;let pop=0;if(t.a){const p=Math.min(1,(now-t.at)/.26),q=p-1,e=1+2.6*q*q*q+1.6*q*q;t.a=p>=1?0:-Math.PI/2*(1-e);pop=Math.sin(p*Math.PI)*.1}
@@ -207,6 +210,8 @@ function draw(){const {w,h,sx,cols,T,cell:c,gx,gy}=L;
       if(t.fixed&&isWet){g.fillStyle='#8d97ab';g.beginPath();g.arc(0,0,c*.1,0,7);g.fill();g.fillStyle='#5b6478';g.beginPath();g.arc(0,0,c*.05,0,7);g.fill()}}
     else{pipe(t.m,c,col,hi);if(t.fixed){g.fillStyle='#12204f';g.beginPath();g.arc(0,0,c*.07,0,7);g.fill()}}
     g.restore()}
+  // leaks out of the board's edge: on top of the border and the pipes, so the player sees the water escape
+  leaks.forEach((l,j)=>{if(edge(l))spray(l,j,.45)});
   // friends
   cols.forEach((cx,i)=>{const x=gx+cx*c+c/2,y=gy+h*c+36,ok=fed[i];
     g.fillStyle='#12204f';g.fillRect(x-c*.25,gy+h*c,c*.5,14);g.fillStyle=ok?'#59d4ff':'#2f3fb0';g.fillRect(x-c*.19,gy+h*c,c*.38,14);
