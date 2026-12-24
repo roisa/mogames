@@ -105,7 +105,7 @@ Create WebSchemeHandler.swift: a WKURLSchemeHandler for the scheme "mogames" wit
 - Explain how to test: home page appears with game cards; open Nur Connect, Mo Snake, Baby Mo Music (sound and
   voice clips play), Mo Fishing (3D loads); rotate; go back with the orange controller button.
 - Purchase test with MoGames.storekit: Settings (gear) → Unlock all levels → answer the parent multiplication →
-  price shows $4.99 → buy → levels open; then Debug → StoreKit → Manage Transactions → delete → Restore purchase.
+  price shows $7.99 → buy → levels open; then Debug → StoreKit → Manage Transactions → delete → Restore purchase.
 - Do not change any file outside ios/ except to add files to the target. Do not edit the games' HTML/JS.
 Show me the list of files you created or changed and anything I still have to click by hand.
 ```

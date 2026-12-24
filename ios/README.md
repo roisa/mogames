@@ -2,7 +2,7 @@
 
 Start with **`XCODE.md`**: project setup and the prompt for Claude in Xcode. Files here:
 - `MoStore.swift`: the "Unlock all levels" purchase (StoreKit 2)
-- `MoGames.storekit`: StoreKit test file (same product, $4.99, Family Sharing on)
+- `MoGames.storekit`: StoreKit test file (same product, $7.99, Family Sharing on)
 - `PrivacyInfo.xcprivacy`: privacy manifest (no tracking, no data collected)
 
 ## The "Unlock all levels" purchase

@@ -5,7 +5,7 @@
    - a game asks  MoStore.paid(n, free)  before it starts level n (free = how many levels are free in that game),
      and calls  MoStore.open()  when the answer is true: a parent question, then the purchase card,
    - it talks to the App Store through the handler: {cmd:'state'|'buy'|'restore'}.
-   The native side answers with  MoStore.set({owned:true|false, price:'$4.99'})  and  MoStore.fail('cancel'|'pending'|'none'|text).
+   The native side answers with  MoStore.set({owned:true|false, price:'$7.99'})  and  MoStore.fail('cancel'|'pending'|'none'|text).
    To try it in a browser: open the home page with ?store=demo (no real purchase; "buy" just opens the levels).
    The demo stays on while you move between games in that tab; ?store=off ends it. */
 (function(){
@@ -15,12 +15,12 @@ var PRIVACY=(location.protocol==='mogames:'||window.MoGamesApp)?'https://babymo.
     TERMS='https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
 var bridge=null;try{bridge=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.moStore||null}catch(e){}
 var q=new URLSearchParams(location.search),ss={};try{ss=window.sessionStorage}catch(e){}
-try{if(q.get('store')==='demo'){ss.moStoreDemo='1';ss.moStorePrice=q.get('price')||'$4.99';ss.moStoreGate=q.get('gate')==='0'?'0':'1';if(q.get('owned')==='0')localStorage.setItem('moUnlocked','0')}
+try{if(q.get('store')==='demo'){ss.moStoreDemo='1';ss.moStorePrice=q.get('price')||'$7.99';ss.moStoreGate=q.get('gate')==='0'?'0':'1';if(q.get('owned')==='0')localStorage.setItem('moUnlocked','0')}
   if(q.get('store')==='off'){delete ss.moStoreDemo}}catch(e){}
 var demo=!bridge&&ss.moStoreDemo==='1';
 if(!bridge&&!demo)return;
 
-var owned=false,price=demo?(ss.moStorePrice||'$4.99'):'',busy=false,sheet=null,msg='';
+var owned=false,price=demo?(ss.moStorePrice||'$7.99'):'',busy=false,sheet=null,msg='';
 try{owned=localStorage.getItem('moUnlocked')==='1'}catch(e){}
 function id(){return (document.documentElement.lang||'en').slice(0,2)==='id'}
 var TX={

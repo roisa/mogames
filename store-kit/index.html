@@ -103,7 +103,7 @@ pre.code{white-space:pre-wrap;word-break:break-word;background:var(--chip);borde
   <div class="kv" id="iapFacts"></div>
   <div class="tabs" role="group" aria-label="Purchase text language"><button type="button" data-ilang="en" aria-pressed="true">English (U.S.)</button><button type="button" data-ilang="id" aria-pressed="false">Bahasa Indonesia</button></div>
   <div id="iapLoc"></div>
-  <section class="group"><div class="ghead"><div><h3>App Review screenshot for the purchase</h3><p>1320 × 2868 px · the real purchase card (opened from a paid level in Mo Block Pop), price shown as $4.99 · upload the English one under "Review Information → Screenshot"</p></div></div>
+  <section class="group"><div class="ghead"><div><h3>App Review screenshot for the purchase</h3><p>1320 × 2868 px · the real purchase card (opened from a paid level in Mo Block Pop), price shown as $7.99 (Rp 59.000 in the Indonesian one) · upload the English one under "Review Information → Screenshot"</p></div></div>
     <div class="grid" id="iapShots"></div></section>
   <div id="iapReview"></div>
 
@@ -245,7 +245,7 @@ const IAPF=[
  ['Type','Non-Consumable','Create In-App Purchase','Bought once, never used up, restorable. This cannot be changed later.'],
  ['Reference Name','Unlock all levels','Create In-App Purchase','Only you see it (reports and App Store Connect). Up to 64 characters.'],
  ['Product ID',PID,'Create In-App Purchase','Must match ios/MoStore.swift exactly. It cannot be edited or reused after saving.'],
- ['Price','USD 4.99','Pricing → Add Pricing → base country United States','Apple fills in every other country from this, including the rupiah price. Check the Indonesia row in the price table and adjust it there if you want a rounder number.'],
+ ['Price','USD 7.99','Pricing → Add Pricing → base country United States','Apple fills in every other country from this. Then set these by hand in the price table: Indonesia Rp 59.000, Malaysia RM 24.90, and the lowest price Apple offers near USD 2.99 in Turkey, Pakistan, Egypt and Bangladesh. Sales: schedule a temporary USD 4.99 (Rp 39.000) for the first 2 weeks after launch and for Ramadan and Eid (Ramadan 1448 starts around 8 February 2027). Buyers keep the purchase whatever the price later.'],
  ['Availability','All countries or regions','Availability','Same as the app.'],
  ['Family Sharing','On','Family Sharing → Turn On','The purchase card in the app says it works with Family Sharing. Once turned on it cannot be turned off.'],
  ['Tax Category','Match to parent app','Tax Category','Leave as it is unless your accountant says otherwise.'],
