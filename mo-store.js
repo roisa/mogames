@@ -63,6 +63,7 @@ var css=document.createElement('style');css.textContent=
 '._msM{min-height:1.3em;margin-top:8px;font-size:14.5px;font-weight:600;color:#b5370b}'+
 '._msF{margin-top:4px;font-size:13px}._msF a{color:#6b4a22;text-decoration:underline;margin:0 6px}'+
 '._msT{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));font-family:Fredoka,system-ui,sans-serif;transform:translateX(-50%);z-index:2147482001;background:#00aa0c;color:#fff;font:700 17px/1.2 Fredoka,system-ui,sans-serif;padding:12px 20px;border-radius:99px;box-shadow:0 5px 0 #007a09;text-align:center;max-width:90vw}'+
+/* mo-gloss */'._msB{background:radial-gradient(15px 6px at 30px 32%,rgba(255,255,255,.95),rgba(255,255,255,.55) 55%,rgba(255,255,255,0) 100%),radial-gradient(3.5px 3.5px at 17px 52%,rgba(255,255,255,.9),rgba(255,255,255,0) 100%),linear-gradient(180deg,#61ca68 0%,#00aa0c 58%,#008f0a 100%);border:3px solid #005e07;border-radius:999px;box-shadow:inset 0 3px 0 rgba(255,255,255,.38),inset 0 -4px 0 rgba(255,255,255,.2),0 4px 0 #005e07,0 8px 14px rgba(0,0,0,.22);text-shadow:0 2px 0 #005e07,0 0 2px #005e07}._msB:active{transform:translateY(3px);box-shadow:inset 0 3px 0 rgba(255,255,255,.38),inset 0 -4px 0 rgba(255,255,255,.2),0 1px 0 #005e07}'+
 '@media (max-height:620px){._msH{height:96px}._msH img{height:100px}._msC h2{font-size:23px;margin-top:10px}._msC ul{display:none}}';
 document.head.appendChild(css);
 

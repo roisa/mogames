@@ -225,7 +225,7 @@ img{-webkit-user-drag:none}
 .nbm img{display:block;width:clamp(80px,22vw,120px);margin:0 auto -6px;animation:nbTrophy 2.4s cubic-bezier(.3,1.6,.5,1) forwards;filter:drop-shadow(0 6px 10px rgba(20,0,60,.5))}
 .nbm em,.nbm b{display:block;font-style:normal;font-family:"Lilita One",sans-serif;-webkit-text-stroke:2px var(--brown);paint-order:stroke fill;text-shadow:0 4px 0 var(--brown);animation:nbText 2.4s ease forwards}
 .nbm em{font-size:clamp(20px,5vw,30px);color:#ffd84a}
-.nbm b{font-size:clamp(36px,9vw,56px);color:#fff;background:url(art/ribbon.webp) center/100% 100% no-repeat;padding:6px 30px 16px;-webkit-text-stroke:2px #4a1a6e;text-shadow:0 4px 0 #4a1a6e}
+.nbm b{font-size:clamp(36px,9vw,56px);color:#fff;background:url(art/ribbon.webp) center/100% 100% no-repeat;padding:.1em 1.15em .3em;white-space:nowrap;-webkit-text-stroke:2px #4a1a6e;text-shadow:0 4px 0 #4a1a6e}
 @keyframes nbTrophy{0%{transform:scale(0) rotate(-30deg);opacity:1}20%{transform:scale(1.2) rotate(8deg);opacity:1}30%,80%{transform:scale(1) rotate(0);opacity:1}100%{transform:scale(.8) translateY(-20px);opacity:0}}
 @keyframes nbText{0%,10%{opacity:0;transform:scale(.4)}25%,80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-20px)}}
 /* New place banner (Endless background changes every 300 points) */
@@ -366,7 +366,7 @@ img{-webkit-user-drag:none}
 .stars3 i.on{background-image:url(art/star-gold.webp);animation:starIn .5s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes starIn{from{transform:scale(0) rotate(-90deg)}to{transform:scale(1)}}
 .bigscore{font:400 54px/1 "Lilita One",sans-serif;color:#ff8a00;margin-top:6px}
-.ribbon{display:inline-block;background:url(art/ribbon.webp) center/100% 100% no-repeat;color:#fff;font:400 22px "Lilita One",sans-serif;padding:14px 46px 22px;margin-top:4px;text-shadow:0 2px 0 rgba(60,0,100,.6);animation:pulse 1.2s ease-in-out infinite}
+.ribbon{display:inline-block;white-space:nowrap;background:url(art/ribbon.webp) center/100% 100% no-repeat;color:#fff;font:400 22px "Lilita One",sans-serif;padding:14px 46px 22px;margin-top:4px;text-shadow:0 2px 0 rgba(60,0,100,.6);animation:pulse 1.2s ease-in-out infinite}
 .trophy{display:block;width:96px;height:96px;margin:4px auto -4px;animation:bounce 1.2s ease-in-out infinite}
 .moglow{position:relative;width:170px;height:150px;margin:-6px auto 4px}.moglow .rbw{position:absolute;left:50%;top:50%;width:150px;height:150px;transform:translate(-50%,-50%);animation:spin 8s linear infinite;opacity:.9}
 .moglow .mo{position:relative;margin:0 auto}
@@ -433,7 +433,7 @@ img.lmasjid{display:block;width:96px;height:96px;margin:6px auto 0;animation:bou
 .pts{font-size:max(26px,calc(var(--bs,400px)*.06))}
 .nbm img{width:max(clamp(80px,22vw,120px),calc(var(--bs,400px)*.26))}
 .nbm em{font-size:max(clamp(20px,5vw,30px),calc(var(--bs,400px)*.065))}
-.nbm b{font-size:max(clamp(36px,9vw,56px),calc(var(--bs,400px)*.12))}
+.nbm b{font-size:min(max(clamp(36px,9vw,56px),calc(var(--bs,400px)*.12)),11vw)}
 #hint{width:max(64px,calc(var(--bs,400px)*.14));height:max(64px,calc(var(--bs,400px)*.14))}
 #game .rb svg{width:54%;height:54%}
 /* score + next medal */
@@ -2060,6 +2060,12 @@ window.__mbp={rest:sec=>{playSec=sec},fever:()=>startFever(),get feverOn(){retur
 <script src="../mo-time.js?v=1" defer></script>
 <script src="../mo-full.js?v=1" defer></script>
 <script src="../mo-nav.js?v=1" defer></script>
+<style>/* mo-gloss:start (tools/gloss/gloss.py) */
+.bigbtn{background:radial-gradient(15px 6px at 30px 32%,rgba(255,255,255,.95),rgba(255,255,255,.55) 55%,rgba(255,255,255,0) 100%),radial-gradient(3.5px 3.5px at 17px 52%,rgba(255,255,255,.9),rgba(255,255,255,0) 100%),linear-gradient(180deg,#76d7b6 0%,#22bf89 58%,#1da073 100%);border:3px solid #13694b;border-radius:999px;box-shadow:inset 0 3px 0 rgba(255,255,255,.38),inset 0 -4px 0 rgba(255,255,255,.2),0 4px 0 #13694b,0 8px 14px rgba(0,0,0,.22);text-shadow:0 2px 0 #13694b,0 0 2px #13694b}
+.bigbtn:active{transform:translateY(3px);box-shadow:inset 0 3px 0 rgba(255,255,255,.38),inset 0 -4px 0 rgba(255,255,255,.2),0 1px 0 #13694b}
+.bigbtn.y{background:radial-gradient(15px 6px at 30px 32%,rgba(255,255,255,.95),rgba(255,255,255,.55) 55%,rgba(255,255,255,0) 100%),radial-gradient(3.5px 3.5px at 17px 52%,rgba(255,255,255,.9),rgba(255,255,255,0) 100%),linear-gradient(180deg,#ffd974 0%,#ffc21f 58%,#d6a31a 100%);border:3px solid #b06a00;border-radius:999px;box-shadow:inset 0 3px 0 rgba(255,255,255,.38),inset 0 -4px 0 rgba(255,255,255,.2),0 4px 0 #b06a00,0 8px 14px rgba(0,0,0,.22);text-shadow:none;color:#6b3a00}
+.bigbtn.y:active{transform:translateY(3px);box-shadow:inset 0 3px 0 rgba(255,255,255,.38),inset 0 -4px 0 rgba(255,255,255,.2),0 1px 0 #b06a00}
+/* mo-gloss:end */</style>
 <script src="../mo-store.js?v=1" defer></script>
 </body>
 </html>
