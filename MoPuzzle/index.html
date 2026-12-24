@@ -129,6 +129,8 @@ img{-webkit-user-drag:none;pointer-events:none;display:block}
 <style>
 #win{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgba(40,100,150,.4)}
 #win.on{display:grid}
+/* the prayer card (prayer.js) shares the class name: give it the painted frame only, without the square cream background behind the rounded corners */
+#mpLock .card{background:none;border-radius:0;max-width:min(460px,92vw);padding:0 4vmin}
 .card{position:relative;border:7vmin solid transparent;border-image:url(img/ui-card.webp) 110 fill/7vmin stretch;padding:0 5vmin;text-align:center;filter:drop-shadow(0 2vmin 3vmin rgba(40,30,10,.4));animation:in .3s cubic-bezier(.3,1.5,.5,1)}
 @keyframes in{from{transform:scale(.6);opacity:0}}
 .card .st{display:flex;justify-content:center;gap:1.4vmin}

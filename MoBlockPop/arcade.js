@@ -320,11 +320,9 @@ const Crush={
       if(c.sp==='bomb'){cx.save();cx.rotate(T/900);cx.fillStyle='#ffff01';cx.strokeStyle='#4a2c14';cx.lineWidth=Math.max(1.5,s*.04);cx.beginPath();
         for(let i=0;i<16;i++){const a=i*Math.PI/8,r=i%2?s*.44:s*.56;cx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}cx.closePath();cx.fill();cx.stroke();cx.restore()}
       this.tile(c.c,-s/2,-s/2,s);
-      if(c.sp==='h'||c.sp==='v'){cx.save();cx.rotate(c.sp==='h'?0:Math.PI/2);const push=s*(.06+.05*Math.sin(T/160));
-        for(const d of [-1,1]){const tx=d*(s*.44+push),b=s*.17;cx.beginPath();cx.moveTo(tx+d*b,0);cx.lineTo(tx-d*b*.4,-b);cx.lineTo(tx-d*b*.4,b);cx.closePath();
-          cx.fillStyle='#ffff01';cx.fill();cx.lineJoin='round';cx.lineWidth=Math.max(1.5,s*.045);cx.strokeStyle='#4a2c14';cx.stroke();
-          cx.beginPath();cx.moveTo(tx+d*b*.45,-b*.1);cx.lineTo(tx-d*b*.15,-b*.55);cx.strokeStyle='rgba(255,255,255,.85)';cx.lineWidth=Math.max(1,s*.03);cx.stroke()}
-        cx.restore()}
+      /* line power-up: a soft light band across the tile in its direction (no arrows sticking out of the tile) */
+      if(c.sp==='h'||c.sp==='v'){cx.save();cx.rotate(c.sp==='h'?0:Math.PI/2);const p2=.55+.35*Math.sin(T/160),g2=cx.createLinearGradient(0,-s*.14,0,s*.14);
+        g2.addColorStop(0,'rgba(255,255,255,0)');g2.addColorStop(.5,`rgba(255,255,255,${p2})`);g2.addColorStop(1,'rgba(255,255,255,0)');cx.fillStyle=g2;cx.fillRect(-s*.46,-s*.14,s*.92,s*.28);cx.restore()}
       if(c.sp==='bomb'){const k=s*.2;cx.save();cx.translate(s*.3,-s*.3);cx.beginPath();cx.arc(0,0,k,0,7);cx.fillStyle='#ff6a00';cx.fill();cx.lineWidth=Math.max(1.5,s*.04);cx.strokeStyle='#4a2c14';cx.stroke();
         cx.fillStyle='#fff8ee';cx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?k*.32:k*.7;cx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}cx.closePath();cx.fill();cx.restore()}
       cx.restore();
