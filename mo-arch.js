@@ -7,12 +7,13 @@
 'use strict';
 if(window.MoArch)return;
 /* sel: the element with the text; box: the ribbon it sits on (default: the element itself);
-   cy: the middle of the ribbon's front band, as a share of the ribbon's height (measured on its picture) */
+   cy: where the middle of the text goes, as a share of the ribbon's height: the middle of its front band,
+   measured on the rendered ribbon (ink of the letters against the band's edges in the centre column) */
 var ARCH={
   'MoArchery':[{sel:'#win h3',cy:.35}],
-  'MoBlockPop':[{sel:'.ribbon',cy:.36},{sel:'.nbm b',cy:.36}],
-  'MoPipe/twist':[{sel:'#rt',box:'.rib',cy:.38}],
-  'MoJourney':[{sel:'.lrib',cy:.34}]
+  'MoBlockPop':[{sel:'.ribbon',cy:.316},{sel:'.nbm b',cy:.315}],
+  'MoPipe/twist':[{sel:'#rt',box:'.rib',cy:.324}],
+  'MoJourney':[{sel:'.lrib',cy:.265}]
 };
 /* every ribbon: text width at most FW of the ribbon's width, text size at most FH of its height */
 var FW=.54,FH=.4;
@@ -47,12 +48,14 @@ function arch(el,cfg){
     var sw=parseFloat(cs.webkitTextStrokeWidth||cs.getPropertyValue('-webkit-text-stroke-width'))||0,
         sc=cs.webkitTextStrokeColor||cs.getPropertyValue('-webkit-text-stroke-color')||'transparent';
     text.style.cssText='font-family:'+cs.fontFamily+';font-size:'+fs.toFixed(1)+'px;font-weight:'+cs.fontWeight+';letter-spacing:'+cs.letterSpacing+
-      ';fill:'+cs.color+';stroke:'+(sw?sc:'none')+';stroke-width:'+(sw*2*k).toFixed(2)+'px;stroke-linejoin:round;paint-order:stroke fill';
+      ';fill:'+cs.color+';stroke:'+(sw?sc:'none')+';stroke-width:'+Math.min(sw*2*k,fs*.1).toFixed(2)+'px;stroke-linejoin:round;paint-order:stroke fill';
     /* the first text-shadow becomes a drop shadow (SVG text ignores text-shadow) */
     var sh=cs.textShadow&&cs.textShadow!=='none'?cs.textShadow.split(/,(?![^(]*\))/)[0].trim():'';
     var m=sh&&sh.match(/^(rgba?\([^)]*\)|#[0-9a-f]+|[a-z]+)\s+(-?[\d.]+)px\s+(-?[\d.]+)px(?:\s+([\d.]+)px)?/i);
     if(!m&&sh)m=sh.match(/^(-?[\d.]+)px\s+(-?[\d.]+)px(?:\s+([\d.]+)px)?\s+(rgba?\([^)]*\)|#[0-9a-f]+|[a-z]+)/i),m=m&&[0,m[4],m[1],m[2],m[3]];
-    svg.style.filter=m?'drop-shadow('+(m[2]*k).toFixed(1)+'px '+(m[3]*k).toFixed(1)+'px '+((m[4]||0)*k).toFixed(1)+'px '+m[1]+')':''}
+    /* a light shadow: never more than 6% of the text size */
+    var cap=function(v){v=v*k;return Math.max(-fs*.06,Math.min(fs*.06,v)).toFixed(1)};
+    svg.style.filter=m?'drop-shadow('+cap(m[2])+'px '+cap(m[3])+'px '+cap(m[4]||0)+'px '+m[1]+')':''}
   build();
   /* the game replaced the text (textContent = ...): build again; our own text changed: redraw */
   new MutationObserver(function(){if(busy)return;if(!box.contains(svg)||!el.contains(span))build();else if(tp.textContent!==span.textContent){busy=true;tp.textContent=span.textContent;el.setAttribute('aria-label',span.textContent);busy=false;draw()}})
