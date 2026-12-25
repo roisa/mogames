@@ -331,6 +331,9 @@ open(GAMES[0]);requestAnimationFrame(frame);
 </script>
 <style>/* Phones in landscape: the prayer card was taller than the screen, so "I have prayed" sat below it. Make it wide and compact. */
 @media (orientation:landscape) and (max-height:500px){#mpLock{padding:8px!important}#mpLock .card{max-width:min(600px,92vw)!important;width:auto;max-height:calc(100dvh - 16px);overflow-y:auto;padding:10px 22px!important;gap:4px}#mpLock .card>div[style]{font-size:30px!important}#mpLock h2{margin:2px 0!important;font-size:21px!important}#mpLock p{margin:2px 0!important;font-size:14px!important;line-height:1.3!important}#mpLock button{margin-top:4px!important}}</style>
+<style>/* mo-fit:start (tools/fit/fit.py) */
+@media (min-width:700px) and (min-height:700px){.ov .card{zoom:1.45;max-height:calc((100dvh - 24px)/1.45)}}@media (min-width:700px) and (min-height:1000px){.ov .card{zoom:1.65;max-height:calc((100dvh - 24px)/1.65)}}
+/* mo-fit:end */</style>
 <script src="../mo-time.js?v=1" defer></script>
 <script src="../mo-full.js?v=1" defer></script>
 <style>/* mo-gloss:start (tools/gloss/gloss.py) */

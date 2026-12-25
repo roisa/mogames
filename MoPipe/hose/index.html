@@ -310,6 +310,9 @@ function fit(){const s=Math.min(innerWidth/W,innerHeight/H),d=Math.min(devicePix
 ['bg_hose','tank','mud','valve_r','valve_g','socket','stopper','star','star0','lock'].concat(...Object.keys(NEED).map(k=>['f_'+k+'_0','f_'+k+'_1'])).forEach(art);
 addEventListener('resize',fit);fit();load(li);step(0);draw();requestAnimationFrame(tick);
 </script>
+<style>/* mo-fit:start (tools/fit/fit.py) */
+body{background:linear-gradient(rgba(29,42,107,.38),rgba(29,42,107,.38)),#1d2a6b url(../../home/bg-garden-p.webp) center/cover no-repeat}@media (orientation:landscape){body{background-image:linear-gradient(rgba(29,42,107,.38),rgba(29,42,107,.38)),url(../../home/bg-garden.webp)}}canvas{box-shadow:0 10px 30px rgba(0,0,0,.35)}@media (min-width:700px) and (min-height:700px){#start>*{zoom:1.4}}
+/* mo-fit:end */</style>
 <script src="../../mo-time.js?v=1" defer></script>
 <script src="../../mo-full.js?v=1" defer></script>
 <script src="../../mo-nav.js?v=1" defer></script>

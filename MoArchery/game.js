@@ -1466,6 +1466,11 @@ function dailyWin(){G.won=true;G.state='end';const first=!(prog.daily&&prog.dail
 function paintBg(){const c=$('#bg'),d=DPR(),W=innerWidth,H=innerHeight;c.width=Math.round(W*d);c.height=Math.round(H*d);const x=c.getContext('2d');x.scale(d,d);
   paintWorld(x,0,W,H,H*.88,Math.min(W,H)/12,false,true)}
 function renderHomeArt(){
+  /* sharp on phones and tablets: these canvases get twice the pixels, the drawing below still sees the old size */
+  if(!renderHomeArt.sharp){renderHomeArt.sharp=1;const N=DPR()>1?2:1,P=HTMLCanvasElement.prototype,dw=Object.getOwnPropertyDescriptor(P,'width'),dh=Object.getOwnPropertyDescriptor(P,'height');
+    if(N>1)for(const id of ['#cvAdv','#cvVil','#cvMkt']){const c=$(id);if(!c)continue;const bw=c.width,bh=c.height;dw.set.call(c,bw*N);dh.set.call(c,bh*N);
+      Object.defineProperty(c,'width',{get:()=>bw,set(){}});Object.defineProperty(c,'height',{get:()=>bh,set(){}});
+      const g0=c.getContext.bind(c);c.getContext=(t,o)=>{const x=g0(t,o);x.setTransform(N,0,0,N,0,0);return x}}}
   const a=$('#cvAdv');if(a){const x=a.getContext('2d'),W=a.width,H=a.height,s=Math.min(W/7.2,H/3.9);x.clearRect(0,0,W,H);
     const gy=H*.9;x.fillStyle='#7ad35a';x.fillRect(0,gy,W,H-gy);x.strokeStyle=OUT;x.lineWidth=2;x.beginPath();x.moveTo(0,gy);x.lineTo(W,gy);x.stroke();
     x.save();const V=7.2*s;x.translate((W-V)/2,0);const bx=V*.7;const blk=(X,Y,w,h,m)=>{x.save();x.translate(X,Y);drawBlock(x,{w,h,mat:m,dmg:0,hp:1,x:X,y:Y,k:'box'},s);x.restore()};

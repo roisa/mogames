@@ -1143,6 +1143,8 @@ var MUS={on:true,g:null,t:0,i:0,bpm:92,nz:null};try{MUS.on=localStorage.getItem(
 #gearBtn{width:max(2.7em,44px);height:max(2.7em,44px)}
 .pu b{font-size:max(1em,13px)}
 .lv small{font-size:13px}
+@media (min-width:700px) and (min-height:700px){#start .card{zoom:1.25;max-width:calc(94vw/1.25);width:calc(94vw/1.25);max-height:calc((100dvh - 24px)/1.25);display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-content:start}#start .card>*{grid-column:2}#start .card>h2,#start .card>.btns{grid-column:1/-1}#start .card>ol{grid-column:1;grid-row:2/span 30;text-align:left;margin:0;align-self:start}#start .card>ol li{margin-bottom:10px}}
+@media (min-width:1000px) and (min-height:700px){#start .card{max-width:calc(min(1000px,94vw)/1.25)}}
 /* mo-fit:end */</style>
 <script src="../mo-time.js?v=1" defer></script>
 <script src="../mo-full.js?v=1" defer></script>

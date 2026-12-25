@@ -1,5 +1,5 @@
 // Mo Factory: offline support. Bump VERSION when files change.
-const VERSION = 'mofa-v5';
+const VERSION = 'mofa-v6';
 // Needed to open the game at all.
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css', 'css/play.css',

@@ -101,6 +101,9 @@ function upd(){const t=MoPrayer.chip();if(t)chip.textContent='🕌 '+t}
 function tog(e){if(e)e.preventDefault();set.hidden=!set.hidden;if(!set.hidden){MoPrayer.settings(set);set.scrollIntoView({behavior:'smooth',block:'nearest'})}}
 chip.onclick=tog;document.getElementById('pt').onclick=tog;upd();setInterval(upd,20000);
 </script>
+<style>/* mo-fit:start (tools/fit/fit.py) */
+@media (min-width:700px){main{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;max-width:940px;align-items:start}main>*{grid-column:1/-1}main>.card{grid-column:auto;margin:10px 0}main>.card .in{min-height:110px}}@media (min-width:700px) and (min-height:700px){main{min-height:100dvh;align-content:center}h1{font-size:64px}.sub{font-size:19px}.card h2{font-size:30px}.card p{font-size:17px}.card .go{font-size:19px;padding:10px 20px}.chip{font-size:16px;max-width:520px;margin:12px auto 0;min-height:44px}.val{font-size:16px}}
+/* mo-fit:end */</style>
 <script src="../mo-time.js?v=1" defer></script>
 <script src="../mo-full.js?v=1" defer></script>
 <script src="../mo-nav.js?v=1" defer></script>
