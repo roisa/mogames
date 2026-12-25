@@ -178,12 +178,12 @@ function sEat(){const n=performance.now();if(n-lastEat<70)return;lastEat=n;beep(
 function sFanfare(){[523,659,784,1047,784,1047,1319].forEach((f,i)=>setTimeout(()=>beep(f,i===6?.5:.16,'triangle',.13),i*120))}
 /* confetti for a new high score: its own small layer above everything, running only while pieces fall */
 let confs=[],confOn=false;
-function confetti(n){const c=$('fx');c.width=innerWidth;c.height=innerHeight;const col=['#ff5a7a','#ffd400','#3fa7ff','#7be02a','#b46bff','#ff9a3c','#ffffff'];
- for(let i=0;i<n;i++)confs.push({x:Math.random()*c.width,y:-20-Math.random()*c.height*.8,vy:150+Math.random()*220,ph:Math.random()*9,a:Math.random()*6.28,va:(Math.random()-.5)*12,w:8+Math.random()*8,c:col[Math.random()*col.length|0]});
+function confetti(n){const c=$('fx'),R=Math.min(devicePixelRatio||1,3);c.width=innerWidth*R;c.height=innerHeight*R;const col=['#ff5a7a','#ffd400','#3fa7ff','#7be02a','#b46bff','#ff9a3c','#ffffff'];
+ for(let i=0;i<n;i++)confs.push({x:Math.random()*innerWidth,y:-20-Math.random()*innerHeight*.8,vy:150+Math.random()*220,ph:Math.random()*9,a:Math.random()*6.28,va:(Math.random()-.5)*12,w:8+Math.random()*8,c:col[Math.random()*col.length|0]});
  if(confOn)return;confOn=true;let last=performance.now();const g=c.getContext('2d');
- (function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;g.clearRect(0,0,c.width,c.height);
-  for(let i=confs.length-1;i>=0;i--){const p=confs[i];p.y+=p.vy*dt;p.x+=Math.sin(p.y/40+p.ph)*70*dt;p.a+=p.va*dt;if(p.y>c.height+20){confs.splice(i,1);continue}g.save();g.translate(p.x,p.y);g.rotate(p.a);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.w/4,p.w,p.w/2);g.restore()}
-  if(confs.length)requestAnimationFrame(loop);else{confOn=false;g.clearRect(0,0,c.width,c.height)}})(last)}
+ (function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);const k=c.width/innerWidth;g.setTransform(k,0,0,k,0,0);
+  for(let i=confs.length-1;i>=0;i--){const p=confs[i];p.y+=p.vy*dt;p.x+=Math.sin(p.y/40+p.ph)*70*dt;p.a+=p.va*dt;if(p.y>innerHeight+20){confs.splice(i,1);continue}g.save();g.translate(p.x,p.y);g.rotate(p.a);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.w/4,p.w,p.w/2);g.restore()}
+  if(confs.length)requestAnimationFrame(loop);else{confOn=false;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height)}})(last)}
 function sKO(){beep(520,.12,'triangle',.1);setTimeout(()=>beep(780,.18,'triangle',.1),110);setTimeout(()=>beep(1040,.25,'triangle',.1),230)}
 function sWarn(){beep(880,.09,'square',.05);setTimeout(()=>beep(880,.09,'square',.05),130)}
 function sDie(){beep(380,.5,'sawtooth',.09,70)}
@@ -808,6 +808,10 @@ applyLang();hud(false);newWorld();
 window.__mo={get snakes(){return snakes},get player(){return player},get foods(){return foods},step,start,get state(){return state}};
 requestAnimationFrame(frame);
 </script>
+<style>/* mo-fit:start (tools/fit/fit.py) */
+#langB{min-height:44px;padding:8px 18px}
+.tabs button{min-height:44px;padding:8px 14px}
+/* mo-fit:end */</style>
 <script src="../mo-time.js?v=1" defer></script>
 <script src="../mo-full.js?v=1" defer></script>
 <style>/* mo-gloss:start (tools/gloss/gloss.py) */

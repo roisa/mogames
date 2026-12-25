@@ -18,7 +18,7 @@ body{font-family:Fredoka,ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:#f
 button{font-family:inherit;cursor:pointer;border:0}
 #back,#opt{position:fixed;top:calc(6px + env(safe-area-inset-top));height:34px;border-radius:17px;background:rgba(0,0,0,.35);color:#fff;font-size:15px;font-weight:700;padding:0 14px;display:none}
 a.big{display:block;text-decoration:none}
-#back{display:block;left:calc(8px + env(safe-area-inset-left));width:38px;height:38px;border-radius:19px;padding:0;font-size:19px;top:calc(4px + env(safe-area-inset-top))}
+#back{display:block;left:calc(8px + env(safe-area-inset-left));width:44px;height:44px;border-radius:22px;padding:0;font-size:19px;top:calc(4px + env(safe-area-inset-top))}
 #exit{z-index:9}
 #exit .card h2{color:#ff6a00}
 #opt{right:calc(8px + env(safe-area-inset-right))}
@@ -146,7 +146,7 @@ function hud(t,sec,max){if(mute)return;screen();ctx.font='700 20px Fredoka,ui-ro
   ctx.strokeStyle=low?'#ff5a5a':'#7be02a';ctx.lineCap='round';ctx.beginPath();ctx.arc(cx,cy,14,-Math.PI/2,-Math.PI/2+TAU*f);ctx.stroke();ctx.lineCap='butt';
   ctx.font='700 '+(low?15+Math.sin(T*12)*2:14)+'px Fredoka,ui-rounded,sans-serif';ctx.textAlign='center';ctx.fillStyle=low?'#ffb3b3':'#fff';ctx.fillText(Math.max(0,Math.ceil(sec)),cx,cy+5)}
  if(t){ctx.font='700 20px Fredoka,ui-rounded,"Trebuchet MS",sans-serif';ctx.textAlign='left';ctx.fillStyle='#fff';ctx.fillText(t,x+(ring?48:15),31)}ctx.restore()}
-function hudDy(w){const o=document.getElementById('opt'),ow=o&&o.offsetParent?o.getBoundingClientRect().width+16:0;return w>cw-2*Math.max(140,ow)?46:0}
+function hudDy(w){const o=document.getElementById('opt'),ow=o&&o.offsetParent?o.getBoundingClientRect().width+16:0;return w>cw-2*Math.max(160,ow)?50:0}
 function bars(list,unit,low){if(mute)return;screen();const w=Math.min(150,(cw-16)/list.length-8),x0=cw/2-(list.length*(w+8)-8)/2,y=ch-38;let lead=0;list.forEach((p,i)=>{if(low?p.v<list[lead].v:p.v>list[lead].v)lead=i});
  list.forEach((p,i)=>{const x=x0+i*(w+8);ctx.fillStyle='rgba(8,35,65,.7)';rr(ctx,x,y,w,32,16);ctx.fill();ctx.save();rr(ctx,x,y,w,32,16);ctx.clip();const g=ctx.createLinearGradient(0,y,0,y+32);g.addColorStop(0,mix(p.col,1,.25));g.addColorStop(1,mix(p.col,0,.15));ctx.fillStyle=g;ctx.fillRect(x,y,34+(w-34)*clamp(p.f,0,1),32);ctx.restore();
   ctx.strokeStyle=p.me?'#fff':'rgba(255,255,255,.35)';ctx.lineWidth=p.me?3:1.5;rr(ctx,x,y,w,32,16);ctx.stroke();
@@ -271,8 +271,8 @@ function musicTick(){const a=ac;if(!a||a.state!=='running'||!G||!G.tune)return;c
  const u=TUNES[G.tune],E=30/u.bpm;if(mNext<a.currentTime)mNext=a.currentTime+.06;while(mNext<a.currentTime+.35){mSched(u,mSt,mNext);mSt++;mNext+=E}}
 setInterval(musicTick,80);
 /* sound and music buttons, next to the back button */
-{const mk=(id,left)=>{const b=document.createElement('button');b.id=id;b.style.cssText='position:fixed;top:calc(4px + env(safe-area-inset-top));left:calc('+left+'px + env(safe-area-inset-left));width:38px;height:38px;border-radius:19px;background:rgba(0,0,0,.35);color:#fff;font-size:17px;font-weight:700;display:none';document.body.appendChild(b);return b};
- const s=mk('sndB',54),m=mk('musB',96),show=()=>{s.textContent=sound?'🔊':'🔇';m.textContent='♪';m.style.opacity=musicOn?1:.4;m.style.textDecoration=musicOn?'none':'line-through'};
+{const mk=(id,left)=>{const b=document.createElement('button');b.id=id;b.style.cssText='position:fixed;top:calc(4px + env(safe-area-inset-top));left:calc('+left+'px + env(safe-area-inset-left));width:44px;height:44px;border-radius:22px;background:rgba(0,0,0,.35);color:#fff;font-size:17px;font-weight:700;display:none';document.body.appendChild(b);return b};
+ const s=mk('sndB',58),m=mk('musB',108),show=()=>{s.textContent=sound?'🔊':'🔇';m.textContent='♪';m.style.opacity=musicOn?1:.4;m.style.textDecoration=musicOn?'none':'line-through'};
  s.onclick=()=>{sound=!sound;try{localStorage.setItem('mogames:sound',sound?'1':'0')}catch(e){}if(!sound&&window.speechSynthesis)speechSynthesis.cancel();show()};
  m.onclick=()=>{musicOn=!musicOn;try{localStorage.setItem('mogames:music',musicOn?'1':'0')}catch(e){}show()};show()}
 /* flow */
@@ -368,6 +368,9 @@ open(GAMES[0]);requestAnimationFrame(frame);
 </script>
 <style>/* Phones in landscape: the prayer card was taller than the screen, so "I have prayed" sat below it. Make it wide and compact. */
 @media (orientation:landscape) and (max-height:500px){#mpLock{padding:8px!important}#mpLock .card{max-width:min(600px,92vw)!important;width:auto;max-height:calc(100dvh - 16px);overflow-y:auto;padding:10px 22px!important;gap:4px}#mpLock .card>div[style]{font-size:30px!important}#mpLock h2{margin:2px 0!important;font-size:21px!important}#mpLock p{margin:2px 0!important;font-size:14px!important;line-height:1.3!important}#mpLock button{margin-top:4px!important}}</style>
+<style>/* mo-fit:start (tools/fit/fit.py) */
+#opt{height:44px;border-radius:22px}
+/* mo-fit:end */</style>
 <script src="../mo-time.js?v=1" defer></script>
 <script src="../mo-full.js?v=1" defer></script>
 <style>/* mo-gloss:start (tools/gloss/gloss.py) */

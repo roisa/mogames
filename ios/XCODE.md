@@ -83,7 +83,7 @@ Create WebSchemeHandler.swift: a WKURLSchemeHandler for the scheme "mogames" wit
       games' offline-cache code never throws;
   (c) maps navigator.vibrate(ms) to a message handler "haptics" (light impact for < 30 ms, medium otherwise).
   Implement the "haptics" WKScriptMessageHandler with UIImpactFeedbackGenerator.
-- webView.isOpaque = false, backgroundColor = #FF6A00; scrollView.isScrollEnabled = false; bounces = false;
+- webView.isOpaque = false, backgroundColor = #FF6A00; scrollView.isScrollEnabled = true (home and info pages scroll; games lock themselves via mo-full.js); bounces = false;
   contentInsetAdjustmentBehavior = .never; disable link previews and allowsBackForwardNavigationGestures = false;
   isInspectable = true only in DEBUG.
 - Load mogames://app/index.html.

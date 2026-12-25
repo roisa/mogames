@@ -36,7 +36,9 @@ struct GameWebView: UIViewRepresentable {
         webView.isOpaque = false
         webView.backgroundColor = Self.orange
         webView.scrollView.backgroundColor = Self.orange
-        webView.scrollView.isScrollEnabled = false
+        // On: the home, About, Support and Privacy pages and the Mo Pipe menu scroll. Game pages lock
+        // themselves (overflow hidden, from mo-full.js), and bounces stay off so nothing rubber-bands.
+        webView.scrollView.isScrollEnabled = true
         webView.scrollView.bounces = false
         webView.scrollView.contentInsetAdjustmentBehavior = .never
         webView.allowsLinkPreview = false

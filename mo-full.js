@@ -18,4 +18,11 @@ function go(e){
   try{var r=f.call(el,{navigationUI:'hide'});if(r&&r.catch)r.catch(function(){})}catch(x){}
 }
 ['pointerup','touchend','click'].forEach(function(n){addEventListener(n,go,{capture:true,passive:true})});
+/* On every game page: no "Save / Copy / Share" menu when a finger rests on a picture, no text selection and no
+   grey tap flash. In the app, whose page scrolling is on for the home and info pages, a game page never scrolls
+   (a page that must scroll, like the Mo Pipe menu, sets data-scroll on <html>). */
+var css='html{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}'+
+  'img{-webkit-user-drag:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}';
+if(window.MoGamesApp)css+='html:not([data-scroll]),html:not([data-scroll]) body{overflow:hidden;overscroll-behavior:none}';
+var st=d.createElement('style');st.textContent=css;(d.head||el).appendChild(st);
 })();
