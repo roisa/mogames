@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Mo Games Store Kit</title>
 <link rel="icon" href="../NurConnect/assets/favicon-32.png?v=2">
-<script defer src="../NurConnect/store-kit/vendor/jszip-3.10.1.min.js"></script>
+<script defer src="vendor/jszip-3.10.1.min.js"></script>
 <style>@font-face{font-family:Fredoka;font-weight:300 700;src:url(../NurConnect/v1/fonts/fredoka-latin-600-normal.woff2)}
 :root{--bg:#fff8ee;--card:#fff;--chip:#fbeedb;--line:#f0dfc4;--ink:#2e1c0a;--soft:#7a6248;--accent:#d95400;--accent-ink:#fff;--warn:#b5470b;--warn-bg:#fff4e5;--ok:#13895f}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0c1a;--card:#1a1529;--chip:#241d38;--line:#2f2747;--ink:#f3f0ff;--soft:#aaa2c4;--accent:#ff9a4d;--accent-ink:#140b2e;--warn:#ffb46b;--warn-bg:#2d1d10;--ok:#3ad69a}}
@@ -129,6 +129,9 @@ pre.code{white-space:pre-wrap;word-break:break-word;background:var(--chip);borde
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+/* babymo.id publishes this kit without store/raw (the site is near GitHub Pages' 1 GB limit): those plain screens come from GitHub */
+const SRC=f=>(f.startsWith('raw/')&&/babymo\.id$/.test(location.hostname)?'https://raw.githubusercontent.com/roisa/mogames/main/store/':'../store/')+f;
+
 const BASE='https://babymo.id/mogames/';
 const PID='id.babymo.mogames.unlockall';
 const FILES=['01-home','02-bismillah','03-pray','04-nur-connect','05-mo-snake','06-mo-stack','07-mo-billiards','08-snakes-and-ladders','09-play-time','10-settings'];
@@ -145,7 +148,7 @@ const GROUPS=[
 ];
 let SL='en';
 function renderGroups(){document.getElementById('groups').innerHTML=GROUPS.map(g=>`<section class="group" id="g-${g.id}"><div class="ghead"><div><h3>${g.title}</h3><p>${g.size} · ${g.files(SL).length} images · ${g.note}</p></div><button class="btn" data-zip="g-${g.id}" type="button">⬇ Download group (ZIP)</button></div>
- <div class="grid">${g.files(SL).map(([f,name])=>`<div class="tile"><img loading="lazy" src="../store/thumbs/${f.replace(/\.jpg$/,'.webp')}" alt="${name}"><a href="../store/${f}" download="${f.replace(/\//g,'_')}">⬇ ${name}</a></div>`).join('')}</div></section>`).join('')}
+ <div class="grid">${g.files(SL).map(([f,name])=>`<div class="tile"><img loading="lazy" src="../store/thumbs/${f.replace(/\.jpg$/,'.webp')}" alt="${name}"><a href="${SRC(f)}" download="${f.replace(/\//g,'_')}">⬇ ${name}</a></div>`).join('')}</div></section>`).join('')}
 
 const GAMES=["Nur Connect", "Mo Color & Draw", "Mo Block Pop", "Mo Block Go!", "Mo Bubble Shot", "Mo Bubble Caravan", "Mo Archery", "Baby Mo Music", "Mo Factory", "Journey to Jannah", "Mo Fishing", "Mo Pipe", "Mo Puzzle", "Mo Stack", "Mo Fruit Merge", "Snakes and Ladders", "Mo Snake", "Mo Paint Race", "Mo Hungry Fish", "Mo Bumper Cars", "Mo Tag", "Mo Kite Fight", "Mo Bee Garden", "Mo Marble", "Mo Billiards"];
 const DESC={en:`Mo Games is one app full of games for Muslim children and their families, starring Baby Mo and Baby Ais. There are ${GAMES.length} games inside: puzzles, drawing, music, stacking, snakes, fishing, billiards and more. Every game is free to play. Games with levels have their first half free, and one purchase opens all the rest. No ads and no subscription.
@@ -370,7 +373,7 @@ function zip(btn){if(!window.JSZip){say('ZIP tool is still loading. Try again.')
  if(sel==='all'){list=['app-icon-1024.png','app-icon-1024-dark.png','app-icon-1024-tinted.png','iap-review-iphone-6.9-en.jpg','iap-review-iphone-6.9-id.jpg','iap-review-ipad-13-en.jpg','iap-review-ipad-13-id.jpg'];GROUPS.forEach(g=>['en','id'].forEach(l=>g.files(l).forEach(([f])=>list.push(f))))}
  else{const g=GROUPS.find(x=>'g-'+x.id===sel);list=['en','id'].flatMap(l=>g.files(l).map(([f])=>f))}
  const z=new JSZip(),label=btn.textContent;let done=0;btn.disabled=true;
- Promise.all(list.map(name=>fetch('../store/'+name).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{z.file(name,b);btn.textContent='Preparing '+(++done)+'/'+list.length+'…'})))
+ Promise.all(list.map(name=>fetch(SRC(name)).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{z.file(name,b);btn.textContent='Preparing '+(++done)+'/'+list.length+'…'})))
  .then(()=>z.generateAsync({type:'blob'})).then(b=>{const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=(sel==='all'?'mo-games-store-kit':'mo-games-'+sel.slice(2))+'.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)})
  .catch(()=>say('Download failed. Check your connection.')).then(()=>{btn.disabled=false;btn.textContent=label})}
 </script>
