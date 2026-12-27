@@ -1338,6 +1338,41 @@ function fitPaper(){
   E.scale=E.W/w;
   centerDock();
   const ts=(GRAIN/E.scale)+'px';cLive.style.webkitMaskSize=cLive.style.maskSize=ts+' '+ts;
+  // drawings: if the board changed shape (the device was rotated), give the sheet the new shape a moment later
+  if(E.mode==='draw'&&E.ready){const bw=bd.clientWidth,bh=bd.clientHeight;
+    if(bw>50&&bh>50&&Math.abs(Math.log((bw/bh)/a))>.04){clearTimeout(fitPaper.t);fitPaper.t=setTimeout(reshapeSheet,350)}}
+}
+/* drawings after a rotation: a new sheet the size of the board, the drawing kept at the same size in the middle.
+   Only if the drawing itself (not its empty paper) does not fit is it made smaller. */
+function reshapeSheet(){
+  if(cur!=='ed'||E.mode!=='draw'||!E.ready)return;
+  if(S||active!==null){fitPaper.t=setTimeout(reshapeSheet,300);return} // wait until the finger is lifted
+  const bd=$('#board'),bw=bd.clientWidth,bh=bd.clientHeight,oW=E.W,oH=E.H;
+  if(bw<50||bh<50||Math.abs(Math.log((bw/bh)/(oW/oH)))<=.04)return;
+  // same pixels per screen point as before, so lines keep their thickness
+  const k=oW/paper.clientWidth||1;let W=Math.round(bw*k),H=Math.round(bh*k);
+  const cap=2.4e6;if(W*H>cap){const f=Math.sqrt(cap/(W*H));W=Math.round(W*f);H=Math.round(H*f)}
+  W=Math.max(W,300);H=Math.max(H,300);
+  // the part of the old sheet that has drawing on it (anything not white)
+  const d=pctx.getImageData(0,0,oW,oH).data;let x0=oW,y0=oH,x1=-1,y1=-1;
+  for(let y=0;y<oH;y++){let r=y*oW*4;for(let x=0;x<oW;x++,r+=4){if(d[r]<250||d[r+1]<250||d[r+2]<250){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}}
+  const old=document.createElement('canvas');old.width=oW;old.height=oH;old.getContext('2d').drawImage(cPaint,0,0);
+  let f=1,dx=Math.round((W-oW)/2),dy=Math.round((H-oH)/2);
+  if(x1>=0){
+    // keep the drawing where it was on the sheet's centre; slide it in if it would be cut, shrink it only if it is bigger than the sheet
+    const bwD=x1-x0+1,bhD=y1-y0+1;f=Math.min(1,W/bwD,H/bhD);
+    if(f<1){dx=Math.round((W-bwD*f)/2-x0*f);dy=Math.round((H-bhD*f)/2-y0*f)}
+    else{dx=Math.min(Math.max(dx,-x0),W-1-x1);dy=Math.min(Math.max(dy,-y0),H-1-y1)}
+  }
+  E.W=W;E.H=H;
+  for(const c of [cPaint,cLive,cLine,cTmp,cMask]){c.width=W;c.height=H}
+  pctx.fillStyle='#fff';pctx.fillRect(0,0,W,H);
+  pctx.drawImage(old,dx,dy,oW*f,oH*f);
+  // undo steps are pieces of the old sheet: move them with the drawing, or drop them if the drawing was made smaller
+  if(f===1){for(const u of (E.undo||[]).concat(E.redo||[])){u.x+=dx;u.y+=dy}}
+  else{E.undo=[];E.redo=[];E.bytes=0}
+  updUndo();
+  fitPaper();
 }
 /* wide screens: put the tool and colour trays in the middle when there is room beside Mo */
 function centerDock(){
@@ -1354,6 +1389,8 @@ window.addEventListener('resize',()=>{if(cur==='ed')fitPaper()});
 const refit=()=>{if(cur==='ed'){fitPaper();setTimeout(fitPaper,250);setTimeout(fitPaper,700)}};
 window.addEventListener('orientationchange',refit);
 if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(cur==='ed')fitPaper()});
+/* iPad and phone rotation inside the app: the window size can settle after the resize event, so also fit whenever the editor itself changes size */
+if(window.ResizeObserver){let q=0;const ro=new ResizeObserver(()=>{if(cur==='ed'&&!q)q=requestAnimationFrame(()=>{q=0;fitPaper()})});ro.observe($('#ed'));ro.observe($('#stage'))}
 
 /* line art -> dark lines with alpha, then split the picture into regions */
 function prepareLines(img){
@@ -1703,7 +1740,7 @@ $('#pkOk').onclick=()=>{const c=pkHex();color=c;store.set('color',c);if(toolDef(
 /* ---------- editor buttons ---------- */
 $('#magicBtn').onclick=magicFill;$('#undoBtn').onclick=undo;$('#redoBtn').onclick=redo;
 holdable($('#clearBtn'),900,clearAll,()=>{const tp=$('#clearBtn .tip');tp.classList.add('on');setTimeout(()=>tp.classList.remove('on'),1400)});
-$('#bismBtn').onclick=()=>{ac();sfx.bism();say(t('sayBism'));ov('bism',false);E.ready=true};
+$('#bismBtn').onclick=()=>{ac();sfx.bism();say(t('sayBism'));ov('bism',false);E.ready=true;fitPaper()};
 $('#edHome').onclick=()=>goHome();
 $('#saveBtn').onclick=async()=>{if(!E.ready)return;await saveArt();celebrate()};
 
