@@ -800,6 +800,12 @@ function musStop(){if(!musTimer)return;clearInterval(musTimer);musTimer=null;if(
 const bMus=document.getElementById('bMus');function musUI(){bMus.classList.toggle('off',!musOn);bMus.setAttribute('aria-pressed',musOn)}
 bMus.onclick=()=>{musOn=!musOn;try{localStorage.setItem('moHomeMusic',musOn?'1':'0')}catch(e){}musUI();musOn?musStart():musStop();if(window.stReady)stSync()};musUI();
 document.addEventListener('visibilitychange',()=>{document.hidden?musStop():0});addEventListener('pagehide',musStop);
+/* In the iOS app sound may start without a tap (the web view allows it), so the tune starts as soon as the home page
+   opens, when coming back from a game, and when the app returns to the front. On the website browsers still need the
+   first tap, which starts it as before. musStart() does nothing if music is off in Settings or a pause is showing. */
+if(location.protocol==='mogames:'||window.MoGamesApp){const musAuto=()=>{if(!document.hidden)musStart()};
+  if(document.readyState==='complete')musAuto();else addEventListener('load',musAuto);
+  document.addEventListener('visibilitychange',musAuto);addEventListener('pageshow',musAuto)}
 
 /* featured: every game in one stacked carousel. The pictures follow your finger; tap a side picture or use the arrows; tap the front one to play */
 const cf=document.getElementById('cf'),ci=[...cf.querySelectorAll('.ci')],CN=ci.length,cdm=ci.map(e=>e.querySelector('.cdm'));let cur=0,pos=0,AW=260,S=[],X=[];

@@ -25,4 +25,13 @@ var css='html{-webkit-touch-callout:none;-webkit-user-select:none;user-select:no
   'img{-webkit-user-drag:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}';
 if(window.MoGamesApp)css+='html:not([data-scroll]),html:not([data-scroll]) body{overflow:hidden;overscroll-behavior:none}';
 var st=d.createElement('style');st.textContent=css;(d.head||el).appendChild(st);
+/* iOS app only: the web view lets sound play without a tap, but every game starts its sound and music from the
+   first touch (the website needs that). So when the page opens, and when the app comes back to the front, send one
+   touchend to the document: on game pages only the sound starters listen for it there (each game's audio unlock,
+   mo-voice.js), so nothing in the game moves. Not on the website or an installed web app, where a real tap is needed. */
+if(window.MoGamesApp||location.protocol==='mogames:'){
+  var wake=function(){if(d.hidden)return;try{d.dispatchEvent(new Event('touchend',{bubbles:true}))}catch(x){}};
+  if(d.readyState==='complete')setTimeout(wake,60);else addEventListener('load',function(){setTimeout(wake,60)});
+  d.addEventListener('visibilitychange',function(){setTimeout(wake,60)});addEventListener('pageshow',function(e){if(e.persisted)setTimeout(wake,60)});
+}
 })();

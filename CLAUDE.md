@@ -40,6 +40,6 @@ Every game page, and every sub game page inside a game (for example `MoPipe/hose
 - Mo Fashion Show and Mo Ocean Explorer are not ready: their folders stay, but they have no card on the home page.
 
 ## iOS build number (`CURRENT_PROJECT_VERSION` in `ios/MoGames/MoGames.xcodeproj/project.pbxproj`)
-- Builds sent to Apple must go up by exactly one: 6, 7, 8 … The last build archived for upload is **7** (2026-12-28, the one submitted for review); the next is 8.
+- Builds sent to Apple must go up by exactly one: 6, 7, 8 … The last build archived for upload is **8** (2026-12-28; 7 was uploaded before it); the next is 9.
 - Change the number only when archiving a build that the user will upload, and set it to the last uploaded build + 1. Never bump it in an ordinary commit, "just in case", or for a build that is not uploaded.
 - If you are not sure which build was uploaded last, ask the user before archiving. After an upload, update the number above.

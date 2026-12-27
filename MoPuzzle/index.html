@@ -199,6 +199,8 @@ setInterval(()=>{if(!S.music||!ac||ac.state!=='running'||document.hidden||(windo
  while(mNext<ac.currentTime+.4){const n=TUNE[mStep%64];if(n){mNote(N(n),mNext,.5,'triangle',.07);mNote(N(n+12),mNext,.3,'sine',.018)}
   if(mStep%4===0)mNote(N(BASS[(mStep/4|0)%16]),mNext,.9,'sine',.09);mStep++;mNext+=STEP}},120);
 addEventListener('pointerdown',()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}},true);
+/* iOS app: sound may start without a tap, so the music starts as soon as the page opens */
+if(window.MoGamesApp||location.protocol==='mogames:'){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}}
 
 /* ───── screens ───── */
 const show=id=>{['#sHome','#sPick','#sPlay'].forEach(s=>$(s).classList.toggle('on',s===id));$('#win').classList.remove('on')};
