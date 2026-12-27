@@ -435,6 +435,7 @@ html[data-bg=glow] .bgx{inset:-10%}
 @media (min-width:900px) and (min-height:500px) and (min-aspect-ratio:1/1){.mo{height:50vh;left:2.5%;bottom:6px}}
 /* "Coming soon on the App Store" badge (website only; removed inside the app). Not a link until the app is live. */
 .asb{display:flex;justify-content:center;align-items:center;gap:8px;margin:4px auto 0;padding:0 14px;position:relative;z-index:2}
+.asb[hidden]{display:none!important} /* hidden unless the page is sure it is the website, so the iOS app never shows it */
 .asbB{display:inline-flex;align-items:center;gap:8px;background:#000;color:#fff;border:2px solid #a6a6a6;border-radius:12px;padding:5px 14px 5px 10px;line-height:1;box-shadow:0 4px 0 rgba(0,0,0,.25)}
 .asbB svg{width:26px;height:26px;fill:#fff;flex:none}
 .asbB span{display:flex;flex-direction:column;gap:1px;text-align:left}.asbB small{font:600 11px/1.1 -apple-system,system-ui,sans-serif;letter-spacing:.2px}
@@ -456,8 +457,8 @@ html.hasAsb .cf{height:calc(100vh - 160px);height:calc(100svh - 160px)}
   <button class="rb" id="bSet" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.2h-4l-.4 2.7a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.500.4 1.100.7 1.7 1l.4 2.7h4l.4-2.7c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z" transform="translate(-1 0)"/></svg></button>
 </header>
 
-<div class="asb" id="asb" role="note" aria-label="Mo Games is coming soon on the App Store"><div class="asbB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.38-3.69ZM14.1 5.86c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.68-1.09 1.76-.96 2.8 1.02.08 2.05-.52 2.69-1.27Z"/></svg><span><small data-t="asbA">Coming soon on the</small><b>App Store</b></span></div><i data-t="asbS">Soon</i></div>
-<script>if(window.MoGamesApp||location.protocol==='mogames:'){document.getElementById('asb').remove()}else document.documentElement.classList.add('hasAsb')</script>
+<div class="asb" id="asb" hidden role="note" aria-label="Mo Games is coming soon on the App Store"><div class="asbB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.28-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.38-3.69ZM14.1 5.86c.63-.77 1.06-1.83.94-2.9-.91.04-2.02.61-2.67 1.37-.58.68-1.09 1.76-.96 2.8 1.02.08 2.05-.52 2.69-1.27Z"/></svg><span><small data-t="asbA">Coming soon on the</small><b>App Store</b></span></div><i data-t="asbS">Soon</i></div>
+<script>{const b=document.getElementById('asb');if(window.MoGamesApp||location.protocol==='mogames:'||!/^https?:$/.test(location.protocol))b.remove();else{b.hidden=false;document.documentElement.classList.add('hasAsb')}}</script>
 
 <main>
   <div class="cf" id="cf">
