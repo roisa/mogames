@@ -38,3 +38,8 @@ Every game page, and every sub game page inside a game (for example `MoPipe/hose
 - Current rules: Nur Connect worlds 1–6; Mo Block Pop Adventure 1–50; Mo Block Go Adventure first half; Mo Bubble Shot 1–30; Mo Bubble Caravan 1–10; Mo Archery 1–50; Mo Factory 1–15; Journey to Jannah 1–42; Mo Fishing first 3 spots; Mo Pipe Hose 1–50 and Twist 1–100; Mo Fruit Merge levels 1–10. Mo Puzzle and all other games are fully free.
 - When a rule or the game list changes, update `store-kit/index.html` (description, purchase review notes) too. Do not use the class prefix `_ms` in a game.
 - Mo Fashion Show and Mo Ocean Explorer are not ready: their folders stay, but they have no card on the home page.
+
+## iOS build number (`CURRENT_PROJECT_VERSION` in `ios/MoGames/MoGames.xcodeproj/project.pbxproj`)
+- Builds sent to Apple must go up by exactly one: 6, 7, 8 … The last build archived for upload is **7** (2026-12-28, the one submitted for review); the next is 8.
+- Change the number only when archiving a build that the user will upload, and set it to the last uploaded build + 1. Never bump it in an ordinary commit, "just in case", or for a build that is not uploaded.
+- If you are not sure which build was uploaded last, ask the user before archiving. After an upload, update the number above.

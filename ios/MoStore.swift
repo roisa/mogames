@@ -58,9 +58,21 @@ final class MoStore: NSObject, WKScriptMessageHandler {
         }
     }
 
+    /// Returns nil when the App Store has no such product for this build (the in-app purchase is not set up or
+    /// not yet available in App Store Connect, the Paid Apps Agreement is not active) or cannot be reached.
+    /// A nil result is not cached, so the next "state" asks again.
     private func loadProduct() async -> Product? {
         if let product { return product }
-        product = try? await Product.products(for: [Self.productID]).first
+        do {
+            product = try await Product.products(for: [Self.productID]).first
+            #if DEBUG
+            if product == nil { print("MoStore: the App Store returned no product for \(Self.productID)") }
+            #endif
+        } catch {
+            #if DEBUG
+            print("MoStore: loading the product failed: \(error)")
+            #endif
+        }
         return product
     }
 
@@ -75,8 +87,9 @@ final class MoStore: NSObject, WKScriptMessageHandler {
 
     private func sendState() async {
         let owned = await isOwned()
-        let price = await loadProduct()?.displayPrice ?? ""
-        call("MoStore.set", ["owned": owned, "price": price])
+        let product = await loadProduct()
+        // "available": false tells the page to stop showing "Loading the price…" and offer "Try again".
+        call("MoStore.set", ["owned": owned, "price": product?.displayPrice ?? "", "available": product != nil])
     }
 
     private func buy() async {

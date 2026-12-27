@@ -20,7 +20,7 @@ try{if(q.get('store')==='demo'){ss.moStoreDemo='1';ss.moStorePrice=q.get('price'
 var demo=!bridge&&ss.moStoreDemo==='1';
 if(!bridge&&!demo)return;
 
-var owned=false,price=demo?(ss.moStorePrice||'$7.99'):'',busy=false,sheet=null,msg='';
+var owned=false,price=demo?(ss.moStorePrice||'$7.99'):'',busy=false,sheet=null,msg='',noPrice=false,waitT=0;
 try{owned=localStorage.getItem('moUnlocked')==='1'}catch(e){}
 function id(){return (document.documentElement.lang||'en').slice(0,2)==='id'}
 var TX={
@@ -30,7 +30,8 @@ var TX={
  p2:['No ads, no subscription','Tanpa iklan, tanpa langganan'],
  p3:['Works with Family Sharing','Bisa dengan Keluarga Berbagi'],
  buy:['Unlock for {p}','Buka seharga {p}'],
- wait:['Loading the price…','Memuat harga…'],
+ wait:['Loading the price…','Memuat harga…'],retry:['Try again','Coba lagi'],
+  noprice:['The App Store did not answer. Check the internet connection and try again.','App Store belum menjawab. Periksa koneksi internet lalu coba lagi.'],
  restore:['Restore purchase','Pulihkan pembelian'],later:['Not now','Nanti saja'],
  privacy:['Privacy Policy','Kebijakan Privasi'],terms:['Terms of Use','Ketentuan Penggunaan'],
  gT:['For parents','Untuk orang tua'],gP:['Answer the question to see the purchase.','Jawab soal ini untuk melihat pembelian.'],
@@ -73,14 +74,17 @@ function draw(){if(!sheet)return;
   sheet.querySelector('._msC').innerHTML='<div class="_msH"><img src="'+BASE+'home/mo-present.webp" alt=""></div>'+
    '<h2>'+t('title')+'</h2><p>'+t('lead')+'</p>'+
    '<ul><li>'+t('p1')+'</li><li>'+t('p2')+'</li><li>'+t('p3')+'</li></ul>'+
-   '<button class="_msB" type="button" data-a="buy"'+(busy||!price?' disabled':'')+'>'+(price?esc(t('buy').replace('{p}',price)):t('wait'))+'</button>'+
+   (price?'<button class="_msB" type="button" data-a="buy"'+(busy?' disabled':'')+'>'+esc(t('buy').replace('{p}',price))+'</button>'
+    :noPrice&&!busy?'<button class="_msB" type="button" data-a="state">'+t('retry')+'</button>'
+    :'<button class="_msB" type="button" disabled>'+t('wait')+'</button>')+
    '<div class="_msR"><button type="button" data-a="restore"'+(busy?' disabled':'')+'>'+t('restore')+'</button><button type="button" data-a="x">'+t('later')+'</button></div>'+
-   '<div class="_msM" role="status">'+esc(msg)+'</div>'+
+   '<div class="_msM" role="status">'+esc(msg||(noPrice&&!price&&!busy?t('noprice'):''))+'</div>'+
    '<div class="_msF"><a href="'+PRIVACY+'" target="_blank" rel="noopener">'+t('privacy')+'</a><a href="'+TERMS+'" target="_blank" rel="noopener">'+t('terms')+'</a></div>'}
 function open(){if(sheet||owned)return;msg='';busy=false;sheet=document.createElement('div');sheet.className='_msS';sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');sheet.setAttribute('aria-label',t('title'));
-  sheet.innerHTML='<div class="_msC"></div>';document.body.appendChild(sheet);draw();if(!price)send('state');
+  sheet.innerHTML='<div class="_msC"></div>';document.body.appendChild(sheet);draw();if(!price)askPrice();
   sheet.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(e.target===sheet||(b&&b.dataset.a==='x'))return close();if(!b||busy)return;
-    busy=true;msg='';draw();send(b.dataset.a)})}
+    busy=true;msg='';if(b.dataset.a==='state'){noPrice=false;busy=false;draw();askPrice();return}draw();send(b.dataset.a)})}
+function askPrice(){noPrice=false;clearTimeout(waitT);waitT=setTimeout(function(){if(!price){noPrice=true;busy=false;draw()}},15000);send('state')}
 function close(){if(sheet){sheet.remove();sheet=null}}
 function ask(){if(owned)return;var go=function(){open()};if(demo&&ss.moStoreGate==='0')return go();
   if(window.MoTime&&MoTime.gate)MoTime.gate(go,t('gT'),t('gP'));else go()}
@@ -91,7 +95,8 @@ var api=window.MoStore={
   active:true,
   /* is level n (counting from 1) behind the purchase, in a game whose first `free` levels are free? */
   paid:function(n,free){return !owned&&n>free},
-  set:function(o){o=o||{};if(typeof o.price==='string'&&o.price)price=o.price;
+  set:function(o){o=o||{};if(typeof o.price==='string'&&o.price){price=o.price;noPrice=false;clearTimeout(waitT)}
+     if(o.available===false&&!price){noPrice=true;clearTimeout(waitT)}
     if(typeof o.owned==='boolean'){var was=owned;owned=o.owned;try{localStorage.setItem('moUnlocked',owned?'1':'0')}catch(e){}
       if(owned&&!was){close();toast(t('done'))}if(owned!==was)tell()}
     busy=false;paint();draw()},

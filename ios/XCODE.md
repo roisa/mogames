@@ -34,7 +34,9 @@ existing "Unlock all levels" In-App Purchase working through ios/MoStore.swift. 
 - Status bar hidden, and hide the home indicator automatically (prefersHomeIndicatorAutoHidden) with
   deferred system gestures on the bottom edge so kids don't swipe out by accident.
 - Info.plist: ITSAppUsesNonExemptEncryption = NO; UIStatusBarHidden = YES; UIViewControllerBasedStatusBarAppearance = NO;
-  CFBundleLocalizations = [en, id]; CFBundleDevelopmentRegion = en. No location, camera, mic or tracking keys.
+  CFBundleLocalizations = [en, id]; CFBundleDevelopmentRegion = en. No camera, mic or tracking keys.
+  Location (added later, ios/MoLocation.swift): NSLocationWhenInUseUsageDescription (Indonesian in MoGames/InfoPlist.xcstrings)
+  and NSLocationDefaultAccuracyReduced = YES, used only by Settings → Prayer city → "Use my location".
 - Signing & Capabilities: add In-App Purchase.
 - Build Settings: ENABLE_USER_SCRIPT_SANDBOXING = NO (the copy script below reads the repo folder).
 

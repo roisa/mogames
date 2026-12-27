@@ -14,6 +14,8 @@
 		B127C2DCD24751C6748DDBE7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CFF88C20731CB51C5740FC87 /* Assets.xcassets */; };
 		D5C753DC3CF88455CC2A891D /* MoGamesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3384DB559BA6C045B7935CE /* MoGamesApp.swift */; };
 		E6B45BBF761F3CA332082365 /* MoStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7683916A541A3D74D8482A5B /* MoStore.swift */; };
+		5A1C0D0E2F3B4C5D6E7F8A01 /* MoLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A1C0D0E2F3B4C5D6E7F8A02 /* MoLocation.swift */; };
+		5A1C0D0E2F3B4C5D6E7F8A03 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 5A1C0D0E2F3B4C5D6E7F8A04 /* InfoPlist.xcstrings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -27,6 +29,8 @@
 		A3384DB559BA6C045B7935CE /* MoGamesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoGamesApp.swift; sourceTree = "<group>"; };
 		CFF88C20731CB51C5740FC87 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		D02523EF97018FD13D512049 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		5A1C0D0E2F3B4C5D6E7F8A02 /* MoLocation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoLocation.swift; sourceTree = "<group>"; };
+		5A1C0D0E2F3B4C5D6E7F8A04 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -54,6 +58,7 @@
 				D02523EF97018FD13D512049 /* ContentView.swift */,
 				97AAD297B0F87A04A412E033 /* GameWebView.swift */,
 				5C4E0D13166A5BCF05441AFF /* Info.plist */,
+				5A1C0D0E2F3B4C5D6E7F8A04 /* InfoPlist.xcstrings */,
 				A3384DB559BA6C045B7935CE /* MoGamesApp.swift */,
 				46842585A7DCB1399AFF166D /* WebSchemeHandler.swift */,
 			);
@@ -64,6 +69,7 @@
 			isa = PBXGroup;
 			children = (
 				6F272FB4EF2766051ED0060F /* MoGames.storekit */,
+				5A1C0D0E2F3B4C5D6E7F8A02 /* MoLocation.swift */,
 				7683916A541A3D74D8482A5B /* MoStore.swift */,
 				4184D5010C3FE231633279A5 /* PrivacyInfo.xcprivacy */,
 			);
@@ -119,6 +125,7 @@
 			knownRegions = (
 				Base,
 				en,
+				id,
 			);
 			mainGroup = 65A36FCAA077D4C1C647453B;
 			minimizedProjectReferenceProxies = 1;
@@ -139,6 +146,7 @@
 			files = (
 				B127C2DCD24751C6748DDBE7 /* Assets.xcassets in Resources */,
 				1B85DC9F402D9E2BD2F8F0BE /* PrivacyInfo.xcprivacy in Resources */,
+				5A1C0D0E2F3B4C5D6E7F8A03 /* InfoPlist.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -175,6 +183,7 @@
 				701B9C5F3D1150524094E31C /* GameWebView.swift in Sources */,
 				D5C753DC3CF88455CC2A891D /* MoGamesApp.swift in Sources */,
 				E6B45BBF761F3CA332082365 /* MoStore.swift in Sources */,
+				5A1C0D0E2F3B4C5D6E7F8A01 /* MoLocation.swift in Sources */,
 				73423D10A74305E9ED33C27C /* WebSchemeHandler.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -250,7 +259,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 7;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -276,7 +285,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 7;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;

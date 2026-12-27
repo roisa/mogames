@@ -31,6 +31,8 @@ struct GameWebView: UIViewRepresentable {
 
         // The "Unlock all levels" purchase; must be installed before the web view is created.
         MoStore.install(on: configuration)
+        // "Use my location" for the prayer times (home page Settings, behind the parent question).
+        MoLocation.install(on: configuration)
 
         let webView = WKWebView(frame: .zero, configuration: configuration)
         webView.isOpaque = false

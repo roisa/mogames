@@ -168,7 +168,7 @@ MADE FOR PARENTS TOO
 • Play time limit: 60 minutes by default, and you can change it or turn it off. A reminder shows at 10 and 5 minutes left.
 • When time is up, a parent types the answer to a multiplication question to add more time.
 • The purchase, the privacy and help pages and email sit behind the same parent question.
-• Pick your city for the prayer pause. Times are worked out on the device; the app does not ask for your location.
+• Pick your city for the prayer pause, or let a parent tap "Use my location". Times are worked out on the device; the approximate location never leaves it.
 
 SAFE FOR KIDS
 • No ads
@@ -200,7 +200,7 @@ DIBUAT JUGA UNTUK ORANG TUA
 • Batas waktu bermain: 60 menit secara bawaan, bisa diubah atau dimatikan. Pengingat muncul saat sisa 10 dan 5 menit.
 • Saat waktu habis, orang tua mengetik jawaban satu soal perkalian untuk menambah waktu.
 • Pembelian berada di balik soal orang tua yang sama.
-• Pilih kotamu untuk jeda salat. Waktu dihitung di perangkat; aplikasi tidak meminta lokasimu.
+• Pilih kotamu untuk jeda salat, atau orang tua mengetuk "Pakai lokasi saya". Waktu dihitung di perangkat; perkiraan lokasi tidak pernah keluar dari perangkat.
 
 AMAN UNTUK ANAK
 • Tanpa iklan
@@ -230,7 +230,7 @@ const FACTS=[
  ['Primary language','English (U.S.)','App Information','Add Indonesian as a second localization.'],
  ['Bundle ID','id.babymo.mogames','Xcode → Signing & Capabilities','A proposal that follows Baby Mo (id.babymo.app). If the Xcode project already has one, use that and change the product ID below to match. It can never change after the first upload.'],
  ['SKU','mogames-ios-001','New App form','Any unique code you like.'],
- ['Version','1.0 (build 1)','Xcode → General → Identity',''],
+ ['Version','1.0 (build 7)','Xcode → General → Identity','Build 7 is the one to submit (archived 28 Dec 2026). Builds go up by one per upload: the next is 8.'],
  ['Primary category','Games → Family','App Information → Category','Second game subcategory: Puzzle.'],
  ['Secondary category','Education','App Information → Category',''],
  ['Price','Free','Pricing and Availability','The app is free to download. The money comes from the one In-App Purchase below.'],
@@ -273,7 +273,7 @@ After the purchase every level opens. Nothing else is sold in the app.
 
 Links out of the app: Privacy Policy, Help & Support and the email address (in the Parents section and at the bottom of the home screen, and Privacy Policy on the purchase card) first show the same parent question, then open babymo.id/mogames/privacy/ or /support/ in a Safari sheet, or the Mail app.`;
 const AGE=[['Cartoon or fantasy violence','None (see Heads-up)'],['Realistic violence','None'],['Prolonged graphic or sadistic violence','None'],['Profanity or crude humor','None'],['Mature or suggestive themes','None'],['Horror or fear themes','None'],['Medical or treatment information','None'],['Alcohol, tobacco or drug use or references','None'],['Sexual content or nudity','None'],['Simulated gambling','None'],['Contests','None'],['Unrestricted web access','No'],['User-generated content','No'],['Messaging and chat','No'],['Advertising','No'],['In-App Purchases','Yes'],['Parental controls','Yes: play time limit, and a parent question before the purchase'],['Age assurance','No'],['Loot boxes / paid random items','No']];
-const PRIV=[['Do you or your third-party partners collect data from this app?','No'],['Resulting label','Data Not Collected'],['Tracking (App Tracking Transparency)','No: no tracking and no ATT prompt'],['Where progress and settings are stored','Only on the device (web storage inside the app)'],['Third-party SDKs','None (no analytics, ads or crash reporting)'],['Location','Not requested. Prayer times come from the city picked in Settings'],['Purchases','Handled by Apple (StoreKit). The app has no server and stores only "unlocked" on the device']];
+const PRIV=[['Do you or your third-party partners collect data from this app?','No'],['Resulting label','Data Not Collected'],['Tracking (App Tracking Transparency)','No: no tracking and no ATT prompt'],['Where progress and settings are stored','Only on the device (web storage inside the app)'],['Third-party SDKs','None (no analytics, ads or crash reporting)'],['Location','Optional, approximate, When In Use: only if a parent taps "Use my location" in Settings (behind the parent question). Used on the device to calculate prayer times and never sent anywhere, so it is not "collected": the App Privacy answer stays Data Not Collected'],['Purchases','Handled by Apple (StoreKit). The app has no server and stores only "unlocked" on the device']];
 const REVIEW=`Mo Games is a collection of 25 small games for Muslim children (ages 3 and up; one music game suits toddlers) and their families. There are no accounts, ads, chat, online players or third-party SDKs.
 
 How to test:
@@ -289,7 +289,7 @@ In-App Purchase (one non-consumable, "Unlock all levels"):
 • After buying, every level in every game is open.
 
 Prayer-time pause:
-• At each prayer time for the city chosen in Settings, games pause with a "Time to pray" card. This is intended behaviour, not a freeze. Prayer times are calculated on the device from the chosen city; the app does not request location.
+• At each prayer time for the city chosen in Settings, games pause with a "Time to pray" card. This is intended behaviour, not a freeze. Prayer times are calculated on the device from the chosen city. Optional: Settings → Prayer city → "Use my location" (behind the parent question) asks for When In Use, approximate location once, to calculate prayer times for where the family is. The coordinates are rounded to about 1 km, stored only on the device and never sent anywhere; if location is refused, the city list keeps working. The app never asks for location by itself.
 
 Play time limit:
 • After 60 minutes of play (the default; change it or turn it off in Settings → Play time limit) a "Time's up" card covers the game. A parent types the answer to one multiplication question to add 15, 30 or 60 minutes.
@@ -302,7 +302,7 @@ const CHECK=[
  ['Add the purchase code','Drag <code>ios/MoStore.swift</code> into the Xcode project. Where the <code>WKWebViewConfiguration</code> is created add <code>MoStore.install(on: configuration)</code>. Target → Signing & Capabilities → + Capability → In-App Purchase. Steps: <code>ios/README.md</code>.'],
  ['Privacy manifest','Add <code>ios/PrivacyInfo.xcprivacy</code> to the app target: no tracking, no data collected, and the reason code for UserDefaults (CA92.1). Apple asks for this file on every new app.'],
  ['StoreKit test file','Add <code>ios/MoGames.storekit</code> to the project and pick it under Product → Scheme → Edit Scheme → Run → Options → StoreKit Configuration. The purchase then works in the Simulator with no App Store Connect setup.'],
- ['Info.plist','Add <code>ITSAppUsesNonExemptEncryption</code> = NO (Boolean). No location, camera or microphone strings are needed.'],
+ ['Info.plist','Add <code>ITSAppUsesNonExemptEncryption</code> = NO (Boolean), <code>NSLocationWhenInUseUsageDescription</code> (English, with the Indonesian text in <code>InfoPlist.xcstrings</code>) and <code>NSLocationDefaultAccuracyReduced</code> = YES for "Use my location". No camera or microphone strings are needed.'],
  ['Web view fills the screen','On the WKWebView: <code>scrollView.contentInsetAdjustmentBehavior = .never</code>, <code>isScrollEnabled = false</code>, <code>bounces = false</code>, pinned to the screen edges. Allow inline media playback without a user gesture so music and voices play.'],
  ['Orientation and iPad','The games work upright and sideways, so keep all orientations. If you offer the app on iPad, upload the iPad 13" set; if not, remove iPad under Supported Destinations.'],
  ['Paid Apps agreement','App Store Connect → Business: the Paid Apps agreement, bank account and tax forms must be active, or the purchase never loads (the button stays on "Loading the price…").'],
@@ -313,7 +313,7 @@ const CHECK=[
  ['Support email works','Send a test message to hello@babymo.id and check it arrives. The support and privacy pages, and the App Review contact, point to it.'],
  ['Archive and upload','Xcode → Product → Archive → Distribute App → App Store Connect. New app record with the name, SKU, language and bundle ID above.'],
  ['Fill in the listing','Paste the English text, add Indonesian and paste its text, upload the 6.9" screenshots for both languages, and add URLs, categories and copyright.'],
- ['Attach the purchase to the version','Version page → In-App Purchases and Subscriptions → select "Unlock all levels". A first In-App Purchase must be submitted together with an app version.'],
+ ['Attach the purchase to the version','Version page → In-App Purchases and Subscriptions → select "Unlock all levels". A first In-App Purchase must be submitted together with an app version. Until then TestFlight may not show the price: the purchase card then says the App Store did not answer and offers Try again.'], ['Pick build 7','Version page → Build → choose 1.0 (7). Before submitting, try Settings → Prayer city → Use my location once on a real iPhone (allow and refuse).'],
  ['Age Rating and App Privacy','Use the answers above. Rating 4+, label Data Not Collected.'],
  ['App Review details','Your name, phone and email, then paste the review notes.'],
  ['Choose manual release','Version Release → Manually release this version.'],
