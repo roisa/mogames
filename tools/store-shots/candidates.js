@@ -1,0 +1,30 @@
+// Candidate scenes, tried before choosing the final ten (see scenes.js).
+const T0=Date.parse('2026-12-24T03:10:00Z');
+const timeUp={moTimeRun:{used:3700,extra:0,last:T0-2000,w10:1,w5:1}};
+module.exports=[
+ {name:'home',url:''},
+ {name:'home-games',url:'',final:()=>{const y=document.getElementById('games').getBoundingClientRect().top+scrollY-8;scrollTo({top:y,behavior:'instant'})}},
+ {name:'bp-bism',url:'MoBlockPop/',steps:[{eval:()=>startGame('adv',3),wait:1500}]},
+ {name:'bp-play',url:'MoBlockPop/',steps:[{eval:()=>startGame('adv',3),wait:1500},{click:'#bismBtn',wait:1800}]},
+ {name:'bp-crush',url:'MoBlockPop/',steps:[{click:'#goCrush',wait:1800},{click:'#bismBtn',wait:1800}]},
+ {name:'bs-bism',url:'MoBubbleShot/',steps:[{eval:()=>startGame('adv',4),wait:1500}]},
+ {name:'bs-play',url:'MoBubbleShot/',steps:[{eval:()=>startGame('adv',4),wait:1500},{click:'#bismBtn',wait:1800}]},
+ {name:'bg-play',url:'MoBlockGo/',steps:[{eval:()=>startGame('adv',6),wait:1500},{click:'#bismBtn',wait:1800}]},
+ {name:'ar-play',url:'MoArchery/',steps:[{eval:()=>startGame(4),wait:2500},{click:'#bism button',wait:2500}]},
+ {name:'ar-pray',url:'MoArchery/',time:'2026-12-24T04:33:00Z',keepLock:true,wait:3000},
+ {name:'bp-pray',url:'MoBlockPop/',time:'2026-12-24T04:33:00Z',keepLock:true,wait:3000},
+ {name:'bs-pray',url:'MoBubbleShot/',time:'2026-12-24T04:33:00Z',keepLock:true,wait:3000},
+ {name:'pipe-twist',url:'MoPipe/twist/',steps:[{click:'#go',wait:1500}]},
+ {name:'pipe-hose',url:'MoPipe/hose/',steps:[{click:'#go',wait:1500}]},
+ {name:'journey',url:'MoJourney/'},
+ {name:'color',url:'MoColorAndDraw/'},
+ {name:'music',url:'BabyMoMusic/'},
+ {name:'fruit',url:'MoFruitMerge/'},
+ {name:'puzzle',url:'MoPuzzle/'},
+ {name:'factory',url:'MoFactory/'},
+ {name:'fishing',url:'MoFishing/'},
+ {name:'caravan',url:'MoBubbleCaravan/'},
+ {name:'nur',url:'NurConnect/'},
+ {name:'snl',url:'SnakesAndLadders/'},
+ {name:'quiz-bs',url:'MoBubbleShot/',storage:timeUp,steps:[{eval:()=>startGame('adv',4),wait:1500},{click:'#bismBtn',wait:1500},{tick:3000,wait:1500}]},
+];

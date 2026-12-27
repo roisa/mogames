@@ -1,0 +1,19 @@
+# App Store screenshots (store kit)
+
+Makes the 10 captioned App Store pictures and the plain screens in `store/`, for iPhone 6.9", iPhone 6.3" and
+iPad 13", in English and Indonesian. Every page runs in **app mode** (`window.MoGamesApp`), so the website-only
+"Coming soon on the App Store" badge and install buttons never show.
+
+- `scenes.js`: the ten scenes in App Store order (the first three show in search results), with the steps to reach
+  each screen and both captions. Use free levels only.
+- `cap.js`: captures one device and language. `compose.js` + `compose.html`: caption, colour and phone frame,
+  drawn with the games' own font. `finish.py`: JPEGs, the 6.3" size and thumbnails into `store/`.
+- `candidates.js`, `candidates2.js`: other screens that were tried.
+
+```bash
+cd ~/mogames && python3 -m http.server 8765 &        # repo root
+cd tools/store-shots
+for d in iphone ipad; do for l in en id; do node cap.js scenes.js _out/raw/$d/$l $d $l; node compose.js _out/raw/$d/$l _out/cap/$d/$l $d $l; done; done
+python3 finish.py
+```
+If you change the scenes or captions, the store kit reads them from `FILES`, `CAPS` and `RAW` in `store-kit/index.html`: keep those equal.

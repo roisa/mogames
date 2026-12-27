@@ -134,10 +134,10 @@ const SRC=f=>(f.startsWith('raw/')&&/babymo\.id$/.test(location.hostname)?'https
 
 const BASE='https://babymo.id/mogames/';
 const PID='id.babymo.mogames.unlockall';
-const FILES=['01-home','02-bismillah','03-pray','04-nur-connect','05-mo-snake','06-mo-stack','07-mo-billiards','08-snakes-and-ladders','09-play-time','10-settings'];
-const CAPS={en:['25 games in one happy app','Every game starts with Bismillah','Play pauses at prayer time','Match, think and learn','Grow the longest snake','Stack it high with Baby Mo','A rainbow table for little hands','Game night for the whole family','Parents set the play time','Pick a wallpaper and a friend'],
- id:['25 game dalam satu aplikasi','Mulai dengan Bismillah','Game berhenti saat waktu salat','Cocokkan, berpikir, dan belajar','Jadilah ular terpanjang','Susun yang tinggi bersama Baby Mo','Meja pelangi untuk tangan mungil','Seru bermain sekeluarga','Orang tua atur waktu bermain','Pilih latar dan temanmu']};
-const RAW=['home','bismillah','prayer-pause','nur-connect','nur-connect-worlds','mo-snake','mo-stack','mo-billiards','mo-billiards-menu','snakes-and-ladders','play-time-limit','settings'];
+const FILES=['01-games', '02-bismillah', '03-pray', '04-block-crush', '05-bubble-shot', '06-journey', '07-color', '08-block-go', '09-snakes-and-ladders', '10-play-time'];
+const CAPS={en:['25 games in one happy app', 'Every game starts with Bismillah', 'Play pauses at prayer time', 'Match the sweets, win the stars', 'Aim, shoot and pop the bubbles', 'Walk with Baby Mo to the masjid', 'Colour the masjid, Ramadan and more', 'Puzzles that make them think', 'Game night for the whole family', 'No ads. Parents set the play time'],
+ id:['25 game dalam satu aplikasi', 'Setiap game dimulai dengan Bismillah', 'Game berhenti saat waktu salat', 'Cocokkan permen, raih bintang', 'Bidik dan letuskan gelembung', 'Jalan bersama Baby Mo ke masjid', 'Warnai masjid, Ramadan, dan lainnya', 'Teka-teki yang melatih berpikir', 'Seru bermain sekeluarga', 'Tanpa iklan. Orang tua atur waktu main']};
+const RAW=['games', 'bismillah', 'prayer-pause', 'block-crush', 'bubble-shot', 'journey', 'color', 'block-go', 'snakes-and-ladders', 'play-time-limit', 'home'];
 const cap=d=>l=>FILES.map((f,i)=>[`screens/${d}/${l}/${f}.jpg`,`${f.slice(0,2)} ${CAPS[l][i]}`]);
 const GROUPS=[
  {id:'iphone-69',title:'iPhone 6.9" display (captioned)',size:'1320 × 2868 px',note:'Upload this set. App Store Connect scales it down for smaller iPhones.',files:cap('iphone-6.9')},
@@ -330,7 +330,7 @@ const NOTES=[
  '<b>Nur Connect is also its own app.</b> Here its worlds 7 to 12 are paid. If the separate Nur Connect app sells the same worlds, think about whether buyers of one should have to pay again in the other.',
  '<b>Cartoon violence answer.</b> Mo Bumper Cars (bumping cars into water), Mo Kite Fight (cutting strings), Mo Hungry Fish (fish eat fish) and Mo Archery (arrows at barriers) are gentle, with no people hurt. "None" is a fair answer; if a reviewer disagrees, "Infrequent/Mild" still gives 4+.',
  '<b>Kids Category.</b> The app qualifies to be listed "Made for Kids" (no ads, no tracking, parent question before the purchase and before links out). It is optional and brings stricter review. Once chosen it is hard to leave.',
- '<b>Some screens stay in English.</b> In the Indonesian screenshot set, Mo Stack and Mo Billiards show English words, because those games have little or no Indonesian text yet.',
+ '<b>Some words stay in English.</b> In the Indonesian screenshot set, game logos such as Journey to Jannah and Mo Archery stay in English, because they are part of the artwork.',
  '<b>Review during prayer time or after 60 minutes.</b> The review notes explain the prayer pause and the play time card, so a reviewer who meets one won\'t report a freeze.',
  '<b>Religious content.</b> Have an ustadz check the Arabic phrases, the Prophet stories in Nur Connect and the "Holy Mosques" wallpaper before release.',
  '<b>Name check.</b> Search the App Store for "Mo Games" before creating the app record. If the name is taken, try "Baby Mo Games".',
