@@ -66,7 +66,7 @@ pre.code{white-space:pre-wrap;word-break:break-word;background:var(--chip);borde
 <body>
 <main class="w">
   <div class="top">
-    <img src="../store/app-icon-1024.png" alt="Mo Games app icon" width="84" height="84">
+    <img data-st-src="app-icon-1024.png" alt="Mo Games app icon" width="84" height="84">
     <div>
       <h1>Mo Games · App Store Kit</h1>
       <p class="lead">Everything for the App Store Connect submission of the all-in-one Mo Games app (25 games): screenshots at Apple's sizes, listing text with live character counts, the In-App Purchase form, questionnaire answers, review notes and a checklist. The single-game kit for Nur Connect is still <a href="../NurConnect/store-kit/">here</a>.</p>
@@ -74,9 +74,9 @@ pre.code{white-space:pre-wrap;word-break:break-word;background:var(--chip);borde
   </div>
   <div class="bar">
     <button class="btn pri" data-zip="all" type="button">⬇ Download everything (ZIP)</button>
-    <a class="btn" href="../store/app-icon-1024.png" download="mo-games-app-icon-1024.png">App icon 1024</a>
-    <a class="btn" href="../store/app-icon-1024-dark.png" download="mo-games-app-icon-1024-dark.png">Dark icon</a>
-    <a class="btn" href="../store/app-icon-1024-tinted.png" download="mo-games-app-icon-1024-tinted.png">Tinted icon</a>
+    <a class="btn" data-st-href="app-icon-1024.png" download="mo-games-app-icon-1024.png">App icon 1024</a>
+    <a class="btn" data-st-href="app-icon-1024-dark.png" download="mo-games-app-icon-1024-dark.png">Dark icon</a>
+    <a class="btn" data-st-href="app-icon-1024-tinted.png" download="mo-games-app-icon-1024-tinted.png">Tinted icon</a>
     <a class="btn" href="../?store=demo">Try the purchase screen ↗</a>
   </div>
   <nav class="toc" aria-label="Sections">
@@ -129,8 +129,16 @@ pre.code{white-space:pre-wrap;word-break:break-word;background:var(--chip);borde
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-/* The kit is opened from a copy of the repo; if it is ever served from babymo.id, the plain screens (store/raw) come from GitHub */
-const SRC=f=>(f.startsWith('raw/')&&/babymo\.id$/.test(location.hostname)?'https://raw.githubusercontent.com/roisa/mogames/main/store/':'../store/')+f;
+/* babymo.id/mogames/store-kit/ publishes only this page: every picture in store/ (about 50 MB) stays in the repo and loads from
+   GitHub, like babymo.id/app-store-kit. Opened from a copy of the repo, the kit uses ../store/ as before. */
+const ST=/babymo\.id$/.test(location.hostname)?'https://raw.githubusercontent.com/roisa/mogames/main/store/':'../store/';
+const SRC=f=>ST+f;
+document.querySelectorAll('[data-st-src]').forEach(e=>e.src=ST+e.dataset.stSrc);
+document.querySelectorAll('[data-st-href]').forEach(e=>e.href=ST+e.dataset.stHref);
+/* a browser ignores "download" on a link to another site, so fetch the picture and save it under its name */
+document.addEventListener('click',e=>{const a=e.target.closest('a[download]');if(!a||!/^https:\/\/raw\.githubusercontent\.com\//.test(a.href))return;
+  e.preventDefault();fetch(a.href).then(r=>r.blob()).then(b=>{const u=URL.createObjectURL(b),t=document.createElement('a');t.href=u;t.download=a.getAttribute('download')||'';
+  document.body.appendChild(t);t.click();t.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}).catch(()=>{location.href=a.href})});
 
 const BASE='https://babymo.id/mogames/';
 const PID='id.babymo.mogames.unlockall';
@@ -148,7 +156,7 @@ const GROUPS=[
 ];
 let SL='en';
 function renderGroups(){document.getElementById('groups').innerHTML=GROUPS.map(g=>`<section class="group" id="g-${g.id}"><div class="ghead"><div><h3>${g.title}</h3><p>${g.size} · ${g.files(SL).length} images · ${g.note}</p></div><button class="btn" data-zip="g-${g.id}" type="button">⬇ Download group (ZIP)</button></div>
- <div class="grid">${g.files(SL).map(([f,name])=>`<div class="tile"><img loading="lazy" src="../store/thumbs/${f.replace(/\.jpg$/,'.webp')}" alt="${name}"><a href="${SRC(f)}" download="${f.replace(/\//g,'_')}">⬇ ${name}</a></div>`).join('')}</div></section>`).join('')}
+ <div class="grid">${g.files(SL).map(([f,name])=>`<div class="tile"><img loading="lazy" src="${ST}thumbs/${f.replace(/\.jpg$/,'.webp')}" alt="${name}"><a href="${SRC(f)}" download="${f.replace(/\//g,'_')}">⬇ ${name}</a></div>`).join('')}</div></section>`).join('')}
 
 const GAMES=["Nur Connect", "Mo Color & Draw", "Mo Block Pop", "Mo Block Go!", "Mo Bubble Shot", "Mo Bubble Caravan", "Mo Archery", "Baby Mo Music", "Mo Factory", "Journey to Jannah", "Mo Fishing", "Mo Pipe", "Mo Puzzle", "Mo Stack", "Mo Fruit Merge", "Snakes and Ladders", "Mo Snake", "Mo Paint Race", "Mo Hungry Fish", "Mo Bumper Cars", "Mo Tag", "Mo Kite Fight", "Mo Bee Garden", "Mo Marble", "Mo Billiards"];
 const DESC={en:`Mo Games is one app full of games for Muslim children and their families, starring Baby Mo and Baby Ais. There are ${GAMES.length} games inside: puzzles, drawing, music, stacking, snakes, fishing, billiards and more. Every game is free to play. Games with levels have their first half free, and one purchase opens all the rest. No ads and no subscription.
@@ -237,9 +245,9 @@ const FACTS=[
  ['Primary category','Games → Family','App Information → Category','Second game subcategory: Puzzle.'],
  ['Secondary category','Education','App Information → Category',''],
  ['Price','Free','Pricing and Availability','The app is free to download. The money comes from the one In-App Purchase below.'],
- ['Support URL',BASE+'support/','Version → Support URL (required)','New page in this update.'],
- ['Marketing URL',BASE,'Version → Marketing URL (optional)',''],
- ['Privacy Policy URL',BASE+'privacy/','App Privacy → Privacy Policy URL (required)','New page in this update. It covers every game.'],
+ ['Support URL',BASE+'support/','Version → Support URL (required)','Live: help, questions and answers, and the email address hello@babymo.id.'],
+ ['Marketing URL',BASE,'Version → Marketing URL (optional)','Live: the Mo Games home page, with all 25 games and the "Coming soon on the App Store" badge (only on the website, never in the app).'],
+ ['Privacy Policy URL',BASE+'privacy/','App Privacy → Privacy Policy URL (required)','Live: covers every game, the purchase and "Use my location" for prayer times (rounded, kept on the device). Check it opens before you press Submit.'],
  ['Copyright','2026 IBRAZ Group','Version → Copyright','Apple adds the © sign. The Baby Mo app uses "2026 Ibra Creative": use whichever company holds the developer account.'],
  ['Sign-in required for review','No: the app has no accounts','App Review Information → Sign-In Information (uncheck)',''],
  ['Content rights','No third-party content','App Information → Content Rights','The art, music and sounds are your own or generated for you. The Fredoka font is open-licensed (SIL OFL).'],
@@ -346,7 +354,7 @@ function renderFields(l){document.getElementById('fields').innerHTML=fields(l).m
 function renderIap(l){document.getElementById('iapLoc').innerHTML=IAPL[l].map(([a,v,n],i)=>fieldHTML('il'+i,[a,v,n,0,'In-App Purchase → App Store Localization → '+(l==='en'?'English (U.S.)':'Indonesian')])).join('')}
 document.getElementById('facts').innerHTML=factHTML('k',FACTS);
 document.getElementById('iapFacts').innerHTML=factHTML('i',IAPF);
-document.getElementById('iapShots').innerHTML=['iphone-6.9-en','iphone-6.9-id','ipad-13-en','ipad-13-id'].map(n=>`<div class="tile"><img loading="lazy" src="../store/thumbs/iap-review-${n}.webp" alt="Purchase card ${n}"><a href="../store/iap-review-${n}.jpg" download="mo-games-iap-review-${n}.jpg">⬇ ${n}</a></div>`).join('');
+document.getElementById('iapShots').innerHTML=['iphone-6.9-en','iphone-6.9-id','ipad-13-en','ipad-13-id'].map(n=>`<div class="tile"><img loading="lazy" src="${ST}thumbs/iap-review-${n}.webp" alt="Purchase card ${n}"><a href="${ST}iap-review-${n}.jpg" download="mo-games-iap-review-${n}.jpg">⬇ ${n}</a></div>`).join('');
 document.getElementById('iapReview').innerHTML=fieldHTML('ir',['Review Notes',IAPR,4000,0,'In-App Purchase → Review Information → Review Notes']);
 const rows=a=>a.map(([q,v])=>`<tr><td>${q}</td><td>${v}</td></tr>`).join('');
 document.getElementById('ageT').innerHTML=rows(AGE);document.getElementById('privT').innerHTML=rows(PRIV);
