@@ -30,6 +30,7 @@ const SC=require(path.resolve(scenesFile));
     if(st.pull){const [x1,y1,x2,y2]=st.pull;await p.mouse.move(x1*DEV.w,y1*DEV.h);await p.mouse.down();for(let i=1;i<=12;i++)await p.mouse.move((x1+(x2-x1)*i/12)*DEV.w,(y1+(y2-y1)*i/12)*DEV.h)}
     if(st.eval)await p.evaluate(st.eval);
     if(st.tick)await p.clock.runFor(st.tick);
+    if(st.jump)await p.clock.setSystemTime(new Date(st.jump));   // move the clock (e.g. to prayer time) after setting a scene up
     await p.waitForTimeout(st.wait||700)}catch(e){errs.push('step '+JSON.stringify(st).slice(0,60)+': '+e.message.split('\n')[0].slice(0,80))}}
   if(sc.final)await p.evaluate(sc.final);await p.waitForTimeout(400);
   const bad=await p.evaluate(()=>!!document.getElementById('asb'));if(bad)errs.push('COMING-SOON BADGE VISIBLE');

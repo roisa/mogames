@@ -148,10 +148,10 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[download]');if
 
 const BASE='https://babymo.id/mogames/';
 const PID='id.babymo.mogames.unlockall';
-const FILES=['01-home', '02-bismillah', '03-pray', '04-play-time', '05-family', '06-archery', '07-nur-connect', '08-color', '09-block-pop', '10-ice-cream'];
-const CAPS={en:['25 games in one happy app', 'Every game starts with Bismillah', 'Play pauses at prayer time', 'No ads. Parents set the play time', 'Fun for the whole family', 'Archery, a Sunnah sport for kids', 'Match tiles, learn about Islam', 'Colour the masjid, Ramadan and more', 'Block puzzles full of treasure', 'Stack the ice cream sky high'],
- id:['25 game dalam satu aplikasi', 'Setiap game dimulai dengan Bismillah', 'Game berhenti saat waktu salat', 'Tanpa iklan. Orang tua atur waktu main', 'Seru bermain bersama sekeluarga', 'Memanah, olahraga sunnah untuk anak', 'Cocokkan ubin, kenali Islam', 'Warnai masjid, Ramadan, dan lainnya', 'Puzzle balok penuh harta karun', 'Susun es krim setinggi langit']};
-const RAW=['home', 'bismillah', 'prayer-pause', 'play-time-limit', 'family', 'archery', 'nur-connect', 'color', 'block-pop', 'ice-cream', 'games', 'piano', 'block-crush', 'archery-play'];
+const FILES=['01-home', '02-bismillah', '03-pray', '04-play-time', '05-family', '06-archery', '07-nur-connect', '08-color', '09-block-pop', '10-games'];
+const CAPS={en:['25 games in one happy app', 'Every game starts with Bismillah', 'Play pauses at prayer time', 'No ads. Parents set the play time', 'Fun for the whole family', 'Archery, a Sunnah sport for kids', 'Match tiles, learn about Islam', 'Colour the masjid, Ramadan and more', 'Block puzzles full of treasure', 'Puzzles, music, colouring and more'],
+ id:['25 game dalam satu aplikasi', 'Setiap game dimulai dengan Bismillah', 'Game berhenti saat waktu salat', 'Tanpa iklan. Orang tua atur waktu main', 'Seru bermain bersama sekeluarga', 'Memanah, olahraga sunnah untuk anak', 'Cocokkan ubin, kenali Islam', 'Warnai masjid, Ramadan, dan lainnya', 'Puzzle balok penuh harta karun', 'Puzzle, musik, mewarnai, dan lainnya']};
+const RAW=['home', 'bismillah', 'prayer-pause', 'play-time-limit', 'family', 'archery', 'nur-connect', 'color', 'block-pop', 'games', 'ice-cream', 'piano', 'block-crush', 'archery-home'];
 const cap=d=>l=>FILES.map((f,i)=>[`screens/${d}/${l}/${f}.jpg`,`${f.slice(0,2)} ${CAPS[l][i]}`]);
 const GROUPS=[
  {id:'iphone-69',title:'iPhone 6.9" display (captioned)',size:'1320 × 2868 px',note:'Upload this set. App Store Connect scales it down for smaller iPhones.',files:cap('iphone-6.9')},
