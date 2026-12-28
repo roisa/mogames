@@ -1,0 +1,48 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- App Store product page header / search results art. Rendered by header.js at 5244 x 2950 and 3840 x 1646.
+     Sized in vh so both shapes match; the name and the two friends stay in the middle (safe in any crop),
+     the game icons and the sunburst fill the sides and may be cut off. No words except the app name. -->
+<link rel="stylesheet" href="../../NurConnect/fonts/fonts.css">
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{position:relative;background:radial-gradient(ellipse 70vh 60vh at 50% 42%,#fff8b8 0%,#ffd84a 38%,transparent 100%),linear-gradient(180deg,#ffb224 0%,#ff8a0c 55%,#ff6a00 100%)}
+.rays{position:absolute;left:50%;top:42%;width:400vh;height:400vh;transform:translate(-50%,-50%);
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.2) 0 6deg,rgba(255,255,255,0) 6deg 15deg);
+  -webkit-mask:radial-gradient(circle,#000 0,#000 12%,transparent 36%);mask:radial-gradient(circle,#000 0,#000 12%,transparent 36%)}
+.hill{position:absolute;left:-10%;right:-10%;bottom:-38vh;height:62vh;border-radius:50%;background:radial-gradient(ellipse at 50% 0%,#8ee05a 0,#3fb52f 45%,#1f9a22 100%);box-shadow:0 -1.2vh 0 rgba(255,255,255,.35) inset}
+.hill.b{bottom:-44vh;height:60vh;left:-30%;right:40%;background:radial-gradient(ellipse at 50% 0%,#a6ea6c 0,#55c23a 50%,#2aa52a 100%);opacity:.9}
+.hill.c{bottom:-44vh;height:60vh;left:40%;right:-30%;background:radial-gradient(ellipse at 50% 0%,#a6ea6c 0,#55c23a 50%,#2aa52a 100%);opacity:.9}
+.cloud{position:absolute;height:9vh;border-radius:9vh;background:#fff;opacity:.9;box-shadow:4vh -3vh 0 1vh #fff,-4vh -2vh 0 .5vh #fff}
+.tile{position:absolute;width:21vh;height:21vh;border-radius:5vh;overflow:hidden;border:1vh solid #fff8ee;box-shadow:0 1.1vh 0 rgba(150,60,0,.3),0 2vh 3.5vh rgba(120,40,0,.25)}
+.tile img{width:100%;height:100%;display:block}
+.glow{position:absolute;left:50%;top:40%;width:120vh;height:60vh;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,230,.9) 0,rgba(255,240,160,.55) 40%,rgba(255,230,120,0) 70%)}
+h1{position:absolute;left:50%;top:27%;transform:translate(-50%,-50%);margin:0;white-space:nowrap;font:400 14.5vh/1 'Lilita One','Baloo 2',sans-serif;color:#ffff01;letter-spacing:.4vh;
+  -webkit-text-stroke:1.9vh #00860a;paint-order:stroke fill;text-shadow:0 1.6vh 0 #006b08,0 3vh 4vh rgba(0,60,0,.35)}
+.kid{position:absolute;bottom:-2vh;height:68vh;filter:drop-shadow(0 1.6vh 2vh rgba(90,40,0,.35))}
+.spark{position:absolute;width:5vh;height:5vh}
+</style></head><body>
+<div class="rays"></div>
+<div class="cloud" style="left:8%;top:12%;width:16vh"></div><div class="cloud" style="right:9%;top:9%;width:20vh"></div>
+<div class="cloud" style="left:30%;top:4%;width:12vh;opacity:.7"></div><div class="cloud" style="right:30%;top:3%;width:11vh;opacity:.7"></div>
+<div id="tiles"></div>
+<div class="hill b"></div><div class="hill c"></div><div class="hill"></div>
+<div class="glow"></div>
+<h1>Mo Games</h1>
+<img class="kid" src="../../home/mo-present.webp" style="left:calc(50% - 41vh);transform:scaleX(-1)">
+<img class="kid" src="../../home/ais-present.webp" style="left:calc(50% - 3vh)">
+<script>
+// game icons on two arcs behind the name; the outer ones spread to the edges of the wider picture
+const G=['nurconnect','mocoloranddraw','moblockpop','mobubbleshot','moarchery','babymomusic','mojourney','mopipe','mostack','mofactory',
+ 'moblockgo','mofruitmerge','mopuzzle','mofishing','snakesandladders','mosnake','mobubblecaravan','mohungryfish','mobilliards','motag'];
+const W=innerWidth,H=innerHeight,vh=H/100,cx=W/2,cy=H*.6;let html='',k=0;
+const ring=(n,rx,ry,a0,a1,s)=>{for(let i=0;i<n;i++){const a=(a0+(a1-a0)*i/(n-1))*Math.PI/180,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a),rot=(a*180/Math.PI+90)*.25;
+  html+=`<div class="tile" style="left:${x-10.5*vh*s}px;top:${y-10.5*vh*s}px;transform:rotate(${rot}deg) scale(${s})"><img src="../../home/ic/${G[k++%G.length]}.webp"></div>`}};
+ring(11,80*vh,50*vh,-172,-8,.95);                     // one arc behind the name, inside the 16:9 picture
+// the wider picture: three more down each side, outside the arc
+if(W/H>1.9){const side=[[104,30],[112,58],[100,84]];for(const [dx,y] of side)for(const sg of [-1,1]){
+  html+=`<div class="tile" style="left:${cx+sg*dx*vh-10.5*vh}px;top:${y*vh-10.5*vh}px;transform:rotate(${sg*6}deg) scale(.9)"><img src="../../home/ic/${G[k++%G.length]}.webp"></div>`}}
+document.getElementById('tiles').innerHTML=html;
+const S=[[.2,.3,1],[.78,.26,.9],[.38,.12,.7],[.62,.12,.8],[.5,.78,.6],[.14,.62,.7],[.86,.6,.7]];
+document.body.insertAdjacentHTML('beforeend',S.map(([x,y,s])=>`<svg class="spark" style="left:${x*W}px;top:${y*H}px;transform:scale(${s})" viewBox="0 0 24 24"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="#fff"/></svg>`).join(''));
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>document.body.dataset.ready=1);
+</script></body></html>
