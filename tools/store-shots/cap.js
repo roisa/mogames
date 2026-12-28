@@ -12,6 +12,9 @@ const SC=require(path.resolve(scenesFile));
   const ctx=await b.newContext({viewport:{width:DEV.w,height:DEV.h},deviceScaleFactor:DEV.s,isMobile:true,hasTouch:true,locale:lang==='id'?'id-ID':'en-US',
     userAgent:device.startsWith('ipad')?'Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148':'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148'});
   const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+  // patch: [[find, replace]] applied to the scene's page as it loads (capture-only helpers; the game files are not changed)
+  if(sc.patch)await p.route(u=>u.pathname==='/'+sc.url||u.pathname==='/'+sc.url+'index.html',async r=>{const res=await r.fetch();let t=await res.text();
+    for(const [a,b] of sc.patch)t=t.replace(a,b);await r.fulfill({response:res,body:t})});
   await p.addInitScript(([l,st])=>{window.MoGamesApp={};try{localStorage.setItem('moLang',l);localStorage.setItem('bm_lang',l);
     for(const [k,v] of Object.entries(st||{}))localStorage.setItem(k,typeof v==='string'?v:JSON.stringify(v))}catch(e){}},[lang,sc.storage]);
   // 10:10 in Malang: no prayer time, unless the scene asks for one
@@ -24,6 +27,7 @@ const SC=require(path.resolve(scenesFile));
     if(st.tap)await p.mouse.click(st.tap[0]*DEV.w,st.tap[1]*DEV.h);
     if(st.drag){const [x1,y1,x2,y2]=st.drag;await p.mouse.move(x1*DEV.w,y1*DEV.h);await p.mouse.down();for(let i=1;i<=12;i++)await p.mouse.move((x1+(x2-x1)*i/12)*DEV.w,(y1+(y2-y1)*i/12)*DEV.h);await p.waitForTimeout(st.hold||0);await p.mouse.up()}
     if(st.press)await p.evaluate(q=>{const e=document.querySelector(q);if(!e)throw new Error('no '+q);e.click()},st.press);
+    if(st.pull){const [x1,y1,x2,y2]=st.pull;await p.mouse.move(x1*DEV.w,y1*DEV.h);await p.mouse.down();for(let i=1;i<=12;i++)await p.mouse.move((x1+(x2-x1)*i/12)*DEV.w,(y1+(y2-y1)*i/12)*DEV.h)}
     if(st.eval)await p.evaluate(st.eval);
     if(st.tick)await p.clock.runFor(st.tick);
     await p.waitForTimeout(st.wait||700)}catch(e){errs.push('step '+JSON.stringify(st).slice(0,60)+': '+e.message.split('\n')[0].slice(0,80))}}

@@ -8,7 +8,8 @@ iPad 13", in English and Indonesian. Every page runs in **app mode** (`window.Mo
   each screen and both captions. Use free levels only.
 - `cap.js`: captures one device and language. `compose.js` + `compose.html`: caption, colour and phone frame,
   drawn with the games' own font. `finish.py`: JPEGs, the 6.3" size and thumbnails into `store/`.
-- `candidates.js`, `candidates2.js`: other screens that were tried.
+- `candidates*.js`: other screens that were tried; `candidates-set1.js` is the first set of ten (Dec 27).
+- A scene can set `patch` to add a capture-only line to its page as it loads (Mo Stack uses it to line up each scoop).
 
 ```bash
 cd ~/mogames && python3 -m http.server 8765 &        # repo root
