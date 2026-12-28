@@ -157,8 +157,11 @@ const GROUPS=[
  {id:'iphone-69',title:'iPhone 6.9" display (captioned)',size:'1320 × 2868 px',note:'Upload this set. App Store Connect scales it down for smaller iPhones.',files:cap('iphone-6.9')},
  {id:'iphone-63',title:'iPhone 6.3" display (captioned)',size:'1206 × 2622 px',note:'Only if App Store Connect asks for this slot. Same pictures, resized.',files:cap('iphone-6.3')},
  {id:'ipad-13',title:'iPad 13" display (captioned)',size:'2064 × 2752 px',note:'Needed only if the app is offered on iPad.',files:cap('ipad-13')},
+ {id:'iphone-duo',title:'iPhone Duo (captioned)',size:'2007 × 2853 px',note:'For the iPhone Duo slot. Upload these, or the 1398 × 2034 ones below: one size is enough.',files:cap('iphone-duo')},
+ {id:'iphone-duo-small',title:'iPhone Duo, smaller size (captioned)',size:'1398 × 2034 px',note:'The other size App Store Connect accepts for iPhone Duo. Same scenes.',files:cap('iphone-duo-small')},
  {id:'raw-iphone',title:'Plain iPhone screens (no caption)',size:'1320 × 2868 px',note:'For social posts, the website or another caption style.',files:l=>RAW.map(s=>[`raw/iphone-6.9/${l}/${s}.jpg`,s])},
  {id:'raw-ipad',title:'Plain iPad screens (no caption)',size:'2064 × 2752 px',note:'Same scenes at iPad size.',files:l=>RAW.map(s=>[`raw/ipad-13/${l}/${s}.jpg`,s])},
+ {id:'raw-duo',title:'Plain iPhone Duo screens (no caption)',size:'2007 × 2853 px',note:'Same scenes at iPhone Duo size.',files:l=>RAW.map(s=>[`raw/iphone-duo/${l}/${s}.jpg`,s])},
 ];
 let SL='en';
 function renderGroups(){document.getElementById('groups').innerHTML=GROUPS.map(g=>`<section class="group" id="g-${g.id}"><div class="ghead"><div><h3>${g.title}</h3><p>${g.size} · ${g.files(SL).length} images · ${g.note}</p></div><button class="btn" data-zip="g-${g.id}" type="button">⬇ Download group (ZIP)</button></div>

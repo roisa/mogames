@@ -20,3 +20,4 @@ python3 finish.py
 If you change the scenes or captions, the store kit reads them from `FILES`, `CAPS` and `RAW` in `store-kit/index.html`: keep those equal.
 - `iap-promo.html` + `iap-promo.js`: the 1024 × 1024 In-App Purchase picture (`store/iap-promo-1024.png`).
 - `header.html` + `header.js`: the product page Header and Search Results art (`store/header-5244x2950.png`, `store/header-3840x1646.png`); `store/header-preview.jpg` marks the square and 3:4 crops.
+- iPhone Duo: `node cap.js scenes.js _out/raw/duo/en duo en`, then `node compose.js ... duo en` (2007 × 2853) and `... duo2 en` (1398 × 2034).

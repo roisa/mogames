@@ -1,11 +1,11 @@
 // Mo Games App Store captures. Runs every page in app mode (window.MoGamesApp), so the website-only
 // "Coming soon on the App Store" badge and the install buttons never appear.
 // usage: node cap.js <scenes.js> <outDir> <device> <lang> [only1,only2]
-//   device: iphone (440x956 @3 = 1320x2868) | ipad (1032x1376 @2 = 2064x2752) | test (440x956 @1)
+//   device: iphone (440x956 @3 = 1320x2868) | ipad (1032x1376 @2 = 2064x2752) | duo (669x951 @3 = 2007x2853, iPhone Duo) | test (440x956 @1) | duotest
 // Needs a local server on :8765 serving the repo root (python3 -m http.server 8765).
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 const [scenesFile,out,device,lang,only]=process.argv.slice(2);
-const DEV={iphone:{w:440,h:956,s:3},ipad:{w:1032,h:1376,s:2},test:{w:440,h:956,s:1},ipadtest:{w:1032,h:1376,s:.6}}[device];
+const DEV={iphone:{w:440,h:956,s:3},ipad:{w:1032,h:1376,s:2},test:{w:440,h:956,s:1},duo:{w:669,h:951,s:3},duotest:{w:669,h:951,s:1},ipadtest:{w:1032,h:1376,s:.6}}[device];
 const SC=require(path.resolve(scenesFile));
 (async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});fs.mkdirSync(out,{recursive:true});
  for(const sc of SC.filter(s=>!only||only.split(',').includes(s.name))){

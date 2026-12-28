@@ -13,14 +13,14 @@ h1{margin:0;padding:0 6%;height:var(--capH);display:flex;align-items:center;just
 </style></head><body>
 <h1 id="cap"></h1><div class="dev"><img id="shot"></div>
 <script>
-const q=new URLSearchParams(location.search),ipad=q.get('d')==='ipad';
+const q=new URLSearchParams(location.search),dv=q.get('d'),ipad=dv==='ipad',duo=dv==='duo'||dv==='duo2';
 const r=document.documentElement.style;r.setProperty('--a',q.get('a'));r.setProperty('--b',q.get('b'));
 // sizes in vh of the final picture: caption band, then the device; screen width follows from its height
-const capH=ipad?19:20.5,bottom=ipad?3.2:2.6,bz=ipad?1.1:1.05,aspect=ipad?1032/1376:440/956;
+const capH=ipad?19:duo?19.5:20.5,bottom=ipad?3.2:duo?3:2.6,bz=ipad?1.1:duo?1.1:1.05,aspect=ipad?1032/1376:duo?669/951:440/956;
 const devH=100-capH-bottom,scrH=devH-2*bz;
-r.setProperty('--capH',capH+'vh');r.setProperty('--bz',bz+'vh');r.setProperty('--r',(ipad?3.2:5.6)+'vh');
-r.setProperty('--sw',`calc(${scrH}vh * ${aspect})`);r.setProperty('--fs',(ipad?5.3:4.6)+'vh');
+r.setProperty('--capH',capH+'vh');r.setProperty('--bz',bz+'vh');r.setProperty('--r',(ipad?3.2:duo?3.6:5.6)+'vh');
+r.setProperty('--sw',`calc(${scrH}vh * ${aspect})`);r.setProperty('--fs',(ipad?5.3:duo?5.1:4.6)+'vh');
 document.getElementById('cap').textContent=q.get('cap');
-if(q.get('badge')){const d=document.createElement('div');d.className='badge';if(ipad){d.style.width='19%';d.style.left='60%';d.style.transform='translate(-50%,-22%) rotate(-4deg)'}d.innerHTML=`<img src="/${q.get('badge')}">`;document.querySelector('.dev').appendChild(d)}
+if(q.get('badge')){const d=document.createElement('div');d.className='badge';if(ipad||duo){d.style.width=ipad?'19%':'22%';d.style.left='60%';d.style.transform='translate(-50%,-22%) rotate(-4deg)'}d.innerHTML=`<img src="/${q.get('badge')}">`;document.querySelector('.dev').appendChild(d)}
 const im=document.getElementById('shot');im.onload=()=>document.fonts.ready.then(()=>document.body.dataset.ready=1);im.src=q.get('img');
 </script></body></html>
