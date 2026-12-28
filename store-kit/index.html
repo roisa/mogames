@@ -114,7 +114,7 @@ pre.code{white-space:pre-wrap;word-break:break-word;background:var(--chip);borde
     <div class="tile"><img loading="lazy" data-st-src="header-preview.jpg" alt="Header crop preview"><a data-st-href="header-preview.jpg" download="mo-games-header-crop-preview.jpg">⬇ Crop preview</a></div></div></section>
 
   <h2 id="age">Age rating</h2>
-  <p class="lead">App Information → Age Rating. With these answers the rating comes out as <b>4+</b>.</p>
+  <p class="lead">App Information → Age Ratings → Edit. Apple asks in 7 steps: Features (in-app controls and capabilities), then mature themes, medical or wellness, sexuality or nudity, violence, chance-based activities, and the result. Answers in the order Apple asks; with them the rating comes out as <b>4+</b>. Apple may word a question slightly differently or move it to another step.</p>
   <div class="tbl"><table id="ageT"></table></div>
 
   <h2 id="privacy">App privacy</h2>
@@ -292,7 +292,31 @@ Fastest way to see it: Settings (gear, top right of the home screen) → Unlock 
 After the purchase every level opens. Nothing else is sold in the app.
 
 Links out of the app: Privacy Policy, Help & Support and the email address (in the Parents section and at the bottom of the home screen, and Privacy Policy on the purchase card) first show the same parent question, then open babymo.id/mogames/privacy/ or /support/ in a Safari sheet, or the Mail app.`;
-const AGE=[['Cartoon or fantasy violence','None (see Heads-up)'],['Realistic violence','None'],['Prolonged graphic or sadistic violence','None'],['Profanity or crude humor','None'],['Mature or suggestive themes','None'],['Horror or fear themes','None'],['Medical or treatment information','None'],['Alcohol, tobacco or drug use or references','None'],['Sexual content or nudity','None'],['Simulated gambling','None'],['Contests','None'],['Unrestricted web access','No'],['User-generated content','No'],['Messaging and chat','No'],['Advertising','No'],['In-App Purchases','Yes'],['Parental controls','Yes: play time limit, and a parent question before the purchase'],['Age assurance','No'],['Loot boxes / paid random items','No']];
+const AGE=[
+ ['<b>Step 1 · In-App Controls</b>',''],
+ ['Parental Controls','<b>Yes.</b> Parents set a daily play time limit (Settings, 60 minutes by default); when time is up a parent must answer a sum to continue. Parents also set the prayer pause (city or "Use my location", how long). Settings, the purchase and links that leave the games all sit behind the parent question.'],
+ ['Age Assurance','<b>No.</b> The app never checks anyone\'s age. The parent question only keeps young children out of settings and the purchase.'],
+ ['<b>Step 1 · Capabilities</b>',''],
+ ['Unrestricted Web Access','<b>No.</b> There is no browser. The only links (privacy, support, email) open outside the app, and only after the parent question.'],
+ ['User-Generated Content','<b>No.</b> Drawings in Mo Color &amp; Draw stay on the device; nothing is shared or published.'],
+ ['Social Media','<b>No.</b> No feeds, profiles or sharing.'],
+ ['Social Media Disabled for Users Under 13','<b>No</b> (there is no social media to disable).'],
+ ['Messaging and Chat','<b>No.</b> No chat, no online players. Family games are played on one device.'],
+ ['Advertising','<b>No.</b> No ads of any kind.'],
+ ['<b>Mature themes</b>',''],
+ ['Profanity or Crude Humor','None'],['Horror/Fear Themes','None'],['Alcohol, Tobacco, or Drug Use or References','None'],
+ ['<b>Medical or wellness</b>',''],
+ ['Medical or Treatment Information','None'],['Health or Wellness Topics','None (the "rest your eyes" message at time-up is a break reminder, not health content)'],
+ ['<b>Sexuality or nudity</b>',''],
+ ['Mature or Suggestive Themes','None'],['Sexual Content or Nudity','None'],['Graphic Sexual Content and Nudity','None'],
+ ['<b>Violence</b>',''],
+ ['Cartoon or Fantasy Violence','None (see Heads-up)'],['Realistic Violence','None'],['Prolonged Graphic or Sadistic Realistic Violence','None'],
+ ['Guns or Other Weapons','None. Mo Archery is target archery as a sport: arrows hit targets, prizes and barriers, never people or animals. If a reviewer disagrees, "Infrequent" is the honest fallback.'],
+ ['<b>Chance-based activities</b>',''],
+ ['Simulated Gambling','None'],['Contests','None'],['Gambling (real money)','No'],['Loot Boxes','No. The one purchase unlocks all levels; nothing is random.'],
+ ['<b>Also asked</b>',''],
+ ['In-App Purchases','Yes: one non-consumable, "Unlock all levels"'],
+ ['Expected result','<b>4+</b>']];
 const PRIV=[['Do you or your third-party partners collect data from this app?','No'],['Resulting label','Data Not Collected'],['Tracking (App Tracking Transparency)','No: no tracking and no ATT prompt'],['Where progress and settings are stored','Only on the device (web storage inside the app)'],['Third-party SDKs','None (no analytics, ads or crash reporting)'],['Location','Optional, approximate, When In Use: only if a parent taps "Use my location" in Settings (behind the parent question). Used on the device to calculate prayer times and never sent anywhere, so it is not "collected": the App Privacy answer stays Data Not Collected'],['Purchases','Handled by Apple (StoreKit). The app has no server and stores only "unlocked" on the device']];
 const REVIEW=`Mo Games is a collection of 25 small games for Muslim children (ages 3 and up; one music game suits toddlers) and their families. There are no accounts, ads, chat, online players or third-party SDKs.
 
