@@ -4,5 +4,5 @@ const {chromium}=require('playwright');const path=require('path');
 (async()=>{const b=await chromium.launch();
  for(const [w,h] of [[5244,2950],[3840,1646]]){const p=await b.newPage({viewport:{width:w/2,height:h/2},deviceScaleFactor:2});
   await p.goto('http://localhost:8765/tools/store-shots/header.html');await p.waitForSelector('body[data-ready]');await p.waitForTimeout(300);
-  const out=path.resolve(__dirname,`../../store/header-${w}x${h}.png`);await p.screenshot({path:out.replace(/png$/,'jpg'),type:'jpeg',quality:92});console.log(out);await p.close()}
+  const out=path.resolve(__dirname,`../../store/header-${w}x${h}.png`);await p.screenshot({path:out});console.log(out);await p.close()}
  await b.close()})();
