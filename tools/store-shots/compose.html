@@ -7,7 +7,9 @@ body::before{content:"";position:fixed;inset:0;background:radial-gradient(60% 40
 h1{margin:0;padding:0 6%;height:var(--capH);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-weight:400;
   font-size:var(--fs);line-height:1.08;letter-spacing:.3px;text-shadow:0 .06em 0 rgba(0,0,0,.18),0 .1em .3em rgba(0,0,0,.18);text-wrap:balance;position:relative}
 .dev{position:relative;background:#fff;border-radius:var(--r);padding:var(--bz);box-shadow:0 1.2vh 3vh rgba(0,0,0,.25),0 0 0 .25vh rgba(0,0,0,.06)}
-.dev img{display:block;width:var(--sw);height:auto;border-radius:calc(var(--r) - var(--bz))}
+.badge{position:absolute;left:50%;top:0;width:31%;aspect-ratio:1;transform:translate(-50%,-38%) rotate(-4deg);border-radius:22%;border:.9vh solid #fff;box-shadow:0 .9vh 0 rgba(0,0,0,.12),0 1.4vh 2.6vh rgba(0,0,0,.3);overflow:hidden;z-index:2}
+.badge img{width:100%;height:100%;border-radius:0}
+#shot{display:block;width:var(--sw);height:auto;border-radius:calc(var(--r) - var(--bz))}
 </style></head><body>
 <h1 id="cap"></h1><div class="dev"><img id="shot"></div>
 <script>
@@ -19,5 +21,6 @@ const devH=100-capH-bottom,scrH=devH-2*bz;
 r.setProperty('--capH',capH+'vh');r.setProperty('--bz',bz+'vh');r.setProperty('--r',(ipad?3.2:5.6)+'vh');
 r.setProperty('--sw',`calc(${scrH}vh * ${aspect})`);r.setProperty('--fs',(ipad?5.3:4.6)+'vh');
 document.getElementById('cap').textContent=q.get('cap');
+if(q.get('badge')){const d=document.createElement('div');d.className='badge';if(ipad){d.style.width='19%';d.style.left='60%';d.style.transform='translate(-50%,-22%) rotate(-4deg)'}d.innerHTML=`<img src="/${q.get('badge')}">`;document.querySelector('.dev').appendChild(d)}
 const im=document.getElementById('shot');im.onload=()=>document.fonts.ready.then(()=>document.body.dataset.ready=1);im.src=q.get('img');
 </script></body></html>
