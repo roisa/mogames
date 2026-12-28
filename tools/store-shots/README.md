@@ -18,3 +18,4 @@ for d in iphone ipad; do for l in en id; do node cap.js scenes.js _out/raw/$d/$l
 python3 finish.py
 ```
 If you change the scenes or captions, the store kit reads them from `FILES`, `CAPS` and `RAW` in `store-kit/index.html`: keep those equal.
+- `iap-promo.html` + `iap-promo.js`: the 1024 × 1024 In-App Purchase picture (`store/iap-promo-1024.png`).
