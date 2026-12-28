@@ -310,14 +310,14 @@ const AGE=[
  ['Medical or Treatment Information','None'],['Health or Wellness Topics','<b>No</b> (the "rest your eyes" message at time-up is a break reminder, not self-care advice)'],
  ['<b>Sexuality or nudity</b>',''],
  ['Mature or Suggestive Themes','None'],['Sexual Content or Nudity','None'],['Graphic Sexual Content and Nudity','None'],
- ['<b>Violence</b>',''],
+ ['<b>Step 5 · Violence</b>',''],
  ['Cartoon or Fantasy Violence','None (see Heads-up)'],['Realistic Violence','None'],['Prolonged Graphic or Sadistic Realistic Violence','None'],
- ['Guns or Other Weapons','None. Mo Archery is target archery as a sport: arrows hit targets, prizes and barriers, never people or animals. If a reviewer disagrees, "Infrequent" is the honest fallback.'],
+ ['Guns or Other Weapons','<b>Infrequent.</b> Apple counts "objects that may cause bodily harm": Mo Archery\'s bow and arrow fits, even though it only hits targets and prizes, and it is one game of 25. This may make the rating 9+ (Apple: 9+ = mild or infrequent violence); check the result on Step 7.'],
  ['<b>Chance-based activities</b>',''],
  ['Simulated Gambling','None'],['Contests','None'],['Gambling (real money)','No'],['Loot Boxes','No. The one purchase unlocks all levels; nothing is random.'],
  ['<b>Also asked</b>',''],
  ['In-App Purchases','Yes: one non-consumable, "Unlock all levels"'],
- ['Expected result','<b>4+</b>']];
+ ['Expected result','<b>4+ or 9+</b>: Infrequent weapons (Mo Archery) may give 9+. Step 7 shows the result.']];
 const PRIV=[['Do you or your third-party partners collect data from this app?','No'],['Resulting label','Data Not Collected'],['Tracking (App Tracking Transparency)','No: no tracking and no ATT prompt'],['Where progress and settings are stored','Only on the device (web storage inside the app)'],['Third-party SDKs','None (no analytics, ads or crash reporting)'],['Location','Optional, approximate, When In Use: only if a parent taps "Use my location" in Settings (behind the parent question). Used on the device to calculate prayer times and never sent anywhere, so it is not "collected": the App Privacy answer stays Data Not Collected'],['Purchases','Handled by Apple (StoreKit). The app has no server and stores only "unlocked" on the device']];
 const REVIEW=`Mo Games is a collection of 25 small games for Muslim children (ages 3 and up; one music game suits toddlers) and their families. There are no accounts, ads, chat, online players or third-party SDKs.
 
@@ -370,7 +370,7 @@ const NOTES=[
  '<b>The purchase code is not tested on an iPhone.</b> The purchase card and the half-free rule were checked in a browser with a pretend store (<code>?store=demo</code>), level by level in all 12 games that have levels. <code>ios/MoStore.swift</code> was written without a compiler here, so build it in Xcode and run the purchase tests in the checklist before submitting.',
  '<b>Bundle ID and product ID are proposals.</b> <code>id.babymo.mogames</code> and <code>id.babymo.mogames.unlockall</code> follow the Baby Mo app. If you pick other IDs, change <code>productID</code> in <code>ios/MoStore.swift</code> too.',
  '<b>Nur Connect is also its own app.</b> Here its worlds 7 to 12 are paid. If the separate Nur Connect app sells the same worlds, think about whether buyers of one should have to pay again in the other.',
- '<b>Cartoon violence answer.</b> Mo Bumper Cars (bumping cars into water), Mo Kite Fight (cutting strings), Mo Hungry Fish (fish eat fish) and Mo Archery (arrows at barriers) are gentle, with no people hurt. "None" is a fair answer; if a reviewer disagrees, "Infrequent/Mild" still gives 4+.',
+ '<b>Cartoon violence answer.</b> Mo Bumper Cars (bumping cars into water), Mo Kite Fight (cutting strings), Mo Hungry Fish (fish eat fish) and Mo Archery (arrows at barriers) are gentle, with no people hurt. "None" is a fair answer for cartoon violence. Mo Archery\'s bow counts under "Guns or Other Weapons" (Infrequent), which may make the rating 9+.',
  '<b>Kids Category.</b> The app qualifies to be listed "Made for Kids" (no ads, no tracking, parent question before the purchase and before links out). It is optional and brings stricter review. Once chosen it is hard to leave.',
  '<b>Some words stay in English.</b> In the Indonesian screenshot set, game names such as Nur Connect and Mo Archery stay in English, because they are part of the artwork.',
  '<b>Review during prayer time or after 60 minutes.</b> The review notes explain the prayer pause and the play time card, so a reviewer who meets one won\'t report a freeze.',
